@@ -512,6 +512,24 @@ public class DatabaseCoordinator {
             self.preferences.remove(key: .isBalanceHidden)
         }
 
+        migrator.registerMigration("move exchangeRateWindow to libwallet storage") { _ in
+            let window: ExchangeRateWindow? = self.preferences.object(forKey: .exchangeRateWindow)
+            guard let window = window else {
+                return
+            }
+
+            do {
+                try self.walletService.saveExchangeRateWindow(window)
+            } catch {
+                // If the copy fails the repository reads no window and forces a
+                // refetch, the same path as a fresh install.
+                Logger.log(error: error)
+            }
+            // The UserDefaults value is deliberately not deleted: if the user
+            // downgrades to an older app version, that build still reads the
+            // window from UserDefaults, so rates keep working after the downgrade.
+        }
+
         return migrator
     }
     // swiftlint:enable function_body_length

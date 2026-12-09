@@ -19,9 +19,7 @@ extension Environment {
 
     public var txExplorer: String {
         switch self {
-        case .dev:
-            return "https://mempool.space/testnet/tx/"
-        case .debug, .regtest:
+        case .debug:
             return "http://totally-explorer/tx/"
         case .prod:
             return "https://mempool.space/tx/"
@@ -30,9 +28,7 @@ extension Environment {
 
     public var addressExplorer: String {
         switch self {
-        case .dev:
-            return "https://mempool.space/testnet/address/"
-        case .debug, .regtest:
+        case .debug:
             return "http://totally-explorer/address/"
         case .prod:
             return "https://mempool.space/address/"
@@ -41,10 +37,8 @@ extension Environment {
 
     public  var nodeExplorer: String {
         switch self {
-        case .debug, .regtest:
+        case .debug:
             return "http://totally-1ml/node/"
-        case .dev:
-            return "https://1ml.com/testnet/node/"
         case .prod:
             return "https://1ml.com/node/"
         }

@@ -61,18 +61,17 @@ final class RecoveryViewPage: UIElementPage<UIElements.CustomViews.RecoveryViewP
 
     private func set(_ value: String, for segment: Int) {
         let segmentElement = element(for: segment)
-        if !segmentElement.focused {
-            segmentElement.tap()
-        }
-
-        for _ in 0..<4 {
-            // Check that text isn't empty and isn't the placeholder
-            if let text = segmentElement.value as? String, text != "", text != "XXXX" {
-                segmentElement.typeText(XCUIKeyboardKey.delete.rawValue)
+        if self.value(for: segment).isEmpty {
+            if !segmentElement.focused {
+                segmentElement.tap()
             }
+        } else {
+            // Emptying a segment with delete moves focus to the previous one mid-keystroke,
+            // which can hang event synthesis, so type over the selected text instead.
+            segmentElement.doubleTap()
         }
 
-        return segmentElement.typeText(value)
+        segmentElement.typeText(value)
     }
 
     func inputInvalidCode(realCode: [String]) {

@@ -8,8 +8,9 @@
 
 import UIKit
 import GoogleSignIn
-import GoogleAPIClientForREST
-import AppAuth
+import GoogleAPIClientForRESTCore
+import GoogleAPIClientForREST_Drive
+import AppAuthCore
 
 class ShareEmergencyKitViewController: MUViewController {
 
@@ -318,6 +319,9 @@ extension ShareEmergencyKitViewController: ShareEmergencyKitPresenterDelegate {
             title: L10n.ShareEmergencyKitViewController.alertRetry,
             style: .default,
             handler: { _ in
+                // TODO(#18442): when implementing the upgrade flow, handle generation errors
+                // here for the case where SecurityCenterViewController is not in the navigation
+                // stack, since this pop will have nowhere to go.
                 self.navigationController?.popTo(type: SecurityCenterViewController.self)
             }
         )

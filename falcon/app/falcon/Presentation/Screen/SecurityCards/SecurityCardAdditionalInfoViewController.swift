@@ -97,11 +97,12 @@ final class SecurityCardAdditionalInfoViewController: UIViewController {
                 equalTo: view.trailingAnchor,
                 constant: -MuunTheme.Spacing.xl
             ),
-            // Anchored to view.bottomAnchor (not safeArea) so preferredContentSize captures
-            // the full intrinsic height including bottom padding for the home indicator.
+            // The sheet's custom detent is measured above the bottom safe area,
+            // so the system already reserves the home-indicator space; this is
+            // plain content padding.
             stack.bottomAnchor.constraint(
                 equalTo: view.bottomAnchor,
-                constant: -MuunTheme.Spacing.xl3
+                constant: -MuunTheme.Spacing.md
             )
         ])
     }
@@ -138,7 +139,7 @@ final class SecurityCardAdditionalInfoViewController: UIViewController {
         }
 
         let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.alignment = .center
+        paragraphStyle.alignment = .natural
         paragraphStyle.lineSpacing = MuunTheme.Spacing.xs2
         paragraphStyle.paragraphSpacing = MuunTheme.Spacing.md
 

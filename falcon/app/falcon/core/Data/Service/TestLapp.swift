@@ -10,13 +10,7 @@ import Foundation
 import UIKit
 
 public class TestLapp {
-    private static let lappUrl = { () -> String in
-        if Environment.current == .regtest {
-            return "https://pub.reg.api.muun.wtf/lapp/"
-        } else {
-            return "http://\(Environment.getLocalhostByIp()):7080/"
-        }
-    }()
+    private static let lappUrl = "http://\(Environment.getLocalhostByIp()):7080/"
 
     private static func request<T>(
         _ urlString: String,
@@ -88,6 +82,12 @@ public class TestLapp {
         return request("mempoolSize", { body in
             let str = String(data: body, encoding: .utf8)!
             return Int(str)!
+        })
+    }
+
+    public static func isSynced() -> Bool {
+        return request("isSynced", timeout: 10, { body in
+            String(data: body, encoding: .utf8)! == "true"
         })
     }
 

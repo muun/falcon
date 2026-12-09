@@ -16,20 +16,10 @@ internal protocol Rpc_WalletServiceClientProtocol: GRPCClient {
   var serviceName: String { get }
   var interceptors: Rpc_WalletServiceClientInterceptorFactoryProtocol? { get }
 
-  func setupSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse>
-
   func signMessageSecurityCard(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions?
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func signMessageSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse>
 
   func pairRequestChallenge(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
@@ -78,10 +68,10 @@ internal protocol Rpc_WalletServiceClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> UnaryCall<Rpc_FinishRecoveryCodeSetupRequest, SwiftProtobuf.Google_Protobuf_Empty>
 
-  func populateEncryptedMuunKey(
-    _ request: Rpc_PopulateEncryptedMuunKeyRequest,
+  func populateEncryptedCosignerKey(
+    _ request: Rpc_PopulateEncryptedCosignerKeyRequest,
     callOptions: CallOptions?
-  ) -> UnaryCall<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
+  ) -> UnaryCall<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
 
   func save(
     _ request: Rpc_SaveRequest,
@@ -113,15 +103,15 @@ internal protocol Rpc_WalletServiceClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> UnaryCall<Rpc_GetByPrefixRequest, Rpc_GetBatchResponse>
 
-  func getSecurityCardsMarketplace(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>
-
   func fetchSecurityCardsCountries(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions?
   ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMCountriesResponse>
+
+  func fetchSecurityCardsCountriesByProvider(
+    _ request: Rpc_SCMCountriesByProviderRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse>
 
   func fetchSecurityCardsMarketplaceByCountry(
     _ request: Rpc_SCMMarketplaceRequest,
@@ -138,10 +128,55 @@ internal protocol Rpc_WalletServiceClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> UnaryCall<Rpc_SCMFullSpecsRequest, Rpc_SCMFullSpecsResponse>
 
+  func fetchSecurityCardShippingMethods(
+    _ request: Rpc_SCMShippingMethodsRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse>
+
+  func refreshSecurityCardsMarketplaceCards(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func refreshSecurityCardsMarketplacePrices(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func saveSecurityCardsMarketplaceControlPlane(
+    _ request: Rpc_SCMSaveControlPlaneRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
   func generateEmergencyKitPDF(
     _ request: Rpc_GenerateEmergencyKitPDFRequest,
     callOptions: CallOptions?
   ) -> UnaryCall<Rpc_GenerateEmergencyKitPDFRequest, Rpc_GenerateEmergencyKitPDFResponse>
+
+  func runDueBackgroundActions(
+    _ request: Rpc_RunDueBackgroundActionsRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse>
+
+  func saveLightningServerPublicKey(
+    _ request: Rpc_SaveLightningServerPublicKeyRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func getLightningServerPublicKey(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse>
+
+  func saveExchangeRateWindow(
+    _ request: Rpc_SaveExchangeRateWindowRequest,
+    callOptions: CallOptions?
+  ) -> UnaryCall<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func getExchangeRateWindow(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse>
 
   func resetData(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
@@ -152,26 +187,6 @@ internal protocol Rpc_WalletServiceClientProtocol: GRPCClient {
     _ request: Rpc_ZipDataDirRequest,
     callOptions: CallOptions?
   ) -> UnaryCall<Rpc_ZipDataDirRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func secureKeyValueStoragePut(
-    _ request: Rpc_SecureKeyValueStoragePutRequest,
-    callOptions: CallOptions?
-  ) -> UnaryCall<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func secureKeyValueStorageGet(
-    _ request: Rpc_SecureKeyValueStorageGetRequest,
-    callOptions: CallOptions?
-  ) -> UnaryCall<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse>
-
-  func secureKeyValueStorageDelete(
-    _ request: Rpc_SecureKeyValueStorageDeleteRequest,
-    callOptions: CallOptions?
-  ) -> UnaryCall<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func secureKeyValueStorageWipe(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
 }
 
 extension Rpc_WalletServiceClientProtocol {
@@ -180,23 +195,6 @@ extension Rpc_WalletServiceClientProtocol {
   }
 
   /// NFC security cards Native->Libwallet API
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SetupSecurityCardV2.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func setupSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.setupSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSetupSecurityCardV2Interceptors() ?? []
-    )
-  }
-
   /// Signs with whichever security card version the user taps, so the client
   /// no longer picks the protocol.
   ///
@@ -207,31 +205,12 @@ extension Rpc_WalletServiceClientProtocol {
   internal func signMessageSecurityCard(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions? = nil
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse> {
     return self.makeUnaryCall(
       path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCard.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeSignMessageSecurityCardInterceptors() ?? []
-    )
-  }
-
-  /// Deprecated: use SignMessageSecurityCard. Kept while apollo and falcon still call
-  /// this name; remove it once both moved over.
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SignMessageSecurityCardV2.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func signMessageSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSignMessageSecurityCardV2Interceptors() ?? []
     )
   }
 
@@ -403,21 +382,21 @@ extension Rpc_WalletServiceClientProtocol {
     )
   }
 
-  /// Unary call to PopulateEncryptedMuunKey
+  /// Unary call to PopulateEncryptedCosignerKey
   ///
   /// - Parameters:
-  ///   - request: Request to send to PopulateEncryptedMuunKey.
+  ///   - request: Request to send to PopulateEncryptedCosignerKey.
   ///   - callOptions: Call options.
   /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func populateEncryptedMuunKey(
-    _ request: Rpc_PopulateEncryptedMuunKeyRequest,
+  internal func populateEncryptedCosignerKey(
+    _ request: Rpc_PopulateEncryptedCosignerKeyRequest,
     callOptions: CallOptions? = nil
-  ) -> UnaryCall<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+  ) -> UnaryCall<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
     return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedMuunKey.path,
+      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedCosignerKey.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makePopulateEncryptedMuunKeyInterceptors() ?? []
+      interceptors: self.interceptors?.makePopulateEncryptedCosignerKeyInterceptors() ?? []
     )
   }
 
@@ -529,24 +508,6 @@ extension Rpc_WalletServiceClientProtocol {
     )
   }
 
-  /// Marketplace (deprecated: use screen-specific endpoints below)
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to GetSecurityCardsMarketplace.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func getSecurityCardsMarketplace(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.getSecurityCardsMarketplace.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeGetSecurityCardsMarketplaceInterceptors() ?? []
-    )
-  }
-
   /// SCM (Security Cards Marketplace) — screen-specific endpoints
   ///
   /// - Parameters:
@@ -562,6 +523,26 @@ extension Rpc_WalletServiceClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeFetchSecurityCardsCountriesInterceptors() ?? []
+    )
+  }
+
+  /// Filters the available countries down to the ones the given provider
+  /// serves. A known provider serving none of them returns an empty list; an
+  /// unknown or empty provider_uuid is an error.
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to FetchSecurityCardsCountriesByProvider.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func fetchSecurityCardsCountriesByProvider(
+    _ request: Rpc_SCMCountriesByProviderRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsCountriesByProvider.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardsCountriesByProviderInterceptors() ?? []
     )
   }
 
@@ -619,6 +600,82 @@ extension Rpc_WalletServiceClientProtocol {
     )
   }
 
+  /// Asks the card's provider which shipping methods it offers to the given
+  /// country. Provider refusals (out of stock, deprecated card, unreachable
+  /// country) and failures come back as their own libwallet error codes.
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to FetchSecurityCardShippingMethods.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func fetchSecurityCardShippingMethods(
+    _ request: Rpc_SCMShippingMethodsRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardShippingMethods.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardShippingMethodsInterceptors() ?? []
+    )
+  }
+
+  /// Unary call to RefreshSecurityCardsMarketplaceCards
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to RefreshSecurityCardsMarketplaceCards.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func refreshSecurityCardsMarketplaceCards(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplaceCards.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplaceCardsInterceptors() ?? []
+    )
+  }
+
+  /// Unary call to RefreshSecurityCardsMarketplacePrices
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to RefreshSecurityCardsMarketplacePrices.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func refreshSecurityCardsMarketplacePrices(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplacePrices.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplacePricesInterceptors() ?? []
+    )
+  }
+
+  /// Validates and persists the marketplace control plane the app sourced
+  /// from RealTimeData, replacing the stored one. Until the first push the
+  /// marketplace fails closed and shows nothing.
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to SaveSecurityCardsMarketplaceControlPlane.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func saveSecurityCardsMarketplaceControlPlane(
+    _ request: Rpc_SCMSaveControlPlaneRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveSecurityCardsMarketplaceControlPlane.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() ?? []
+    )
+  }
+
   /// Emergency Kit PDF Generation
   ///
   /// - Parameters:
@@ -634,6 +691,96 @@ extension Rpc_WalletServiceClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeGenerateEmergencyKitPDFInterceptors() ?? []
+    )
+  }
+
+  /// Background Actions subsystem
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to RunDueBackgroundActions.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func runDueBackgroundActions(
+    _ request: Rpc_RunDueBackgroundActionsRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.runDueBackgroundActions.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRunDueBackgroundActionsInterceptors() ?? []
+    )
+  }
+
+  /// Lightning server public key
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to SaveLightningServerPublicKey.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func saveLightningServerPublicKey(
+    _ request: Rpc_SaveLightningServerPublicKeyRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  /// Unary call to GetLightningServerPublicKey
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to GetLightningServerPublicKey.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func getLightningServerPublicKey(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  /// Exchange rates
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to SaveExchangeRateWindow.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func saveExchangeRateWindow(
+    _ request: Rpc_SaveExchangeRateWindowRequest,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveExchangeRateWindowInterceptors() ?? []
+    )
+  }
+
+  /// Unary call to GetExchangeRateWindow
+  ///
+  /// - Parameters:
+  ///   - request: Request to send to GetExchangeRateWindow.
+  ///   - callOptions: Call options.
+  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
+  internal func getExchangeRateWindow(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse> {
+    return self.makeUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetExchangeRateWindowInterceptors() ?? []
     )
   }
 
@@ -670,78 +817,6 @@ extension Rpc_WalletServiceClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeZipDataDirInterceptors() ?? []
-    )
-  }
-
-  /// Secure Key-Value Storage (native hardware-encrypted storage bridge)
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SecureKeyValueStoragePut.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func secureKeyValueStoragePut(
-    _ request: Rpc_SecureKeyValueStoragePutRequest,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStoragePut.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStoragePutInterceptors() ?? []
-    )
-  }
-
-  /// Unary call to SecureKeyValueStorageGet
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SecureKeyValueStorageGet.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func secureKeyValueStorageGet(
-    _ request: Rpc_SecureKeyValueStorageGetRequest,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageGet.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageGetInterceptors() ?? []
-    )
-  }
-
-  /// Unary call to SecureKeyValueStorageDelete
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SecureKeyValueStorageDelete.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func secureKeyValueStorageDelete(
-    _ request: Rpc_SecureKeyValueStorageDeleteRequest,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageDelete.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageDeleteInterceptors() ?? []
-    )
-  }
-
-  /// Unary call to SecureKeyValueStorageWipe
-  ///
-  /// - Parameters:
-  ///   - request: Request to send to SecureKeyValueStorageWipe.
-  ///   - callOptions: Call options.
-  /// - Returns: A `UnaryCall` with futures for the metadata, status and response.
-  internal func secureKeyValueStorageWipe(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> UnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageWipe.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageWipeInterceptors() ?? []
     )
   }
 }
@@ -808,20 +883,10 @@ internal protocol Rpc_WalletServiceAsyncClientProtocol: GRPCClient {
   static var serviceDescriptor: GRPCServiceDescriptor { get }
   var interceptors: Rpc_WalletServiceClientInterceptorFactoryProtocol? { get }
 
-  func makeSetupSecurityCardV2Call(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse>
-
   func makeSignMessageSecurityCardCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func makeSignMessageSecurityCardV2Call(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse>
 
   func makePairRequestChallengeCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
@@ -868,10 +933,10 @@ internal protocol Rpc_WalletServiceAsyncClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<Rpc_FinishRecoveryCodeSetupRequest, SwiftProtobuf.Google_Protobuf_Empty>
 
-  func makePopulateEncryptedMuunKeyCall(
-    _ request: Rpc_PopulateEncryptedMuunKeyRequest,
+  func makePopulateEncryptedCosignerKeyCall(
+    _ request: Rpc_PopulateEncryptedCosignerKeyRequest,
     callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
+  ) -> GRPCAsyncUnaryCall<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
 
   func makeSaveCall(
     _ request: Rpc_SaveRequest,
@@ -903,15 +968,15 @@ internal protocol Rpc_WalletServiceAsyncClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<Rpc_GetByPrefixRequest, Rpc_GetBatchResponse>
 
-  func makeGetSecurityCardsMarketplaceCall(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>
-
   func makeFetchSecurityCardsCountriesCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMCountriesResponse>
+
+  func makeFetchSecurityCardsCountriesByProviderCall(
+    _ request: Rpc_SCMCountriesByProviderRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse>
 
   func makeFetchSecurityCardsMarketplaceByCountryCall(
     _ request: Rpc_SCMMarketplaceRequest,
@@ -928,10 +993,55 @@ internal protocol Rpc_WalletServiceAsyncClientProtocol: GRPCClient {
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<Rpc_SCMFullSpecsRequest, Rpc_SCMFullSpecsResponse>
 
+  func makeFetchSecurityCardShippingMethodsCall(
+    _ request: Rpc_SCMShippingMethodsRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse>
+
+  func makeRefreshSecurityCardsMarketplaceCardsCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func makeRefreshSecurityCardsMarketplacePricesCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func makeSaveSecurityCardsMarketplaceControlPlaneCall(
+    _ request: Rpc_SCMSaveControlPlaneRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
   func makeGenerateEmergencyKitPdfCall(
     _ request: Rpc_GenerateEmergencyKitPDFRequest,
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<Rpc_GenerateEmergencyKitPDFRequest, Rpc_GenerateEmergencyKitPDFResponse>
+
+  func makeRunDueBackgroundActionsCall(
+    _ request: Rpc_RunDueBackgroundActionsRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse>
+
+  func makeSaveLightningServerPublicKeyCall(
+    _ request: Rpc_SaveLightningServerPublicKeyRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func makeGetLightningServerPublicKeyCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse>
+
+  func makeSaveExchangeRateWindowCall(
+    _ request: Rpc_SaveExchangeRateWindowRequest,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty>
+
+  func makeGetExchangeRateWindowCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions?
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse>
 
   func makeResetDataCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
@@ -942,26 +1052,6 @@ internal protocol Rpc_WalletServiceAsyncClientProtocol: GRPCClient {
     _ request: Rpc_ZipDataDirRequest,
     callOptions: CallOptions?
   ) -> GRPCAsyncUnaryCall<Rpc_ZipDataDirRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func makeSecureKeyValueStoragePutCall(
-    _ request: Rpc_SecureKeyValueStoragePutRequest,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func makeSecureKeyValueStorageGetCall(
-    _ request: Rpc_SecureKeyValueStorageGetRequest,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse>
-
-  func makeSecureKeyValueStorageDeleteCall(
-    _ request: Rpc_SecureKeyValueStorageDeleteRequest,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty>
-
-  func makeSecureKeyValueStorageWipeCall(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions?
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>
 }
 
 @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -974,39 +1064,15 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     return nil
   }
 
-  internal func makeSetupSecurityCardV2Call(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.setupSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSetupSecurityCardV2Interceptors() ?? []
-    )
-  }
-
   internal func makeSignMessageSecurityCardCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse> {
     return self.makeAsyncUnaryCall(
       path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCard.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeSignMessageSecurityCardInterceptors() ?? []
-    )
-  }
-
-  internal func makeSignMessageSecurityCardV2Call(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSignMessageSecurityCardV2Interceptors() ?? []
     )
   }
 
@@ -1118,15 +1184,15 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
-  internal func makePopulateEncryptedMuunKeyCall(
-    _ request: Rpc_PopulateEncryptedMuunKeyRequest,
+  internal func makePopulateEncryptedCosignerKeyCall(
+    _ request: Rpc_PopulateEncryptedCosignerKeyRequest,
     callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+  ) -> GRPCAsyncUnaryCall<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
     return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedMuunKey.path,
+      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedCosignerKey.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makePopulateEncryptedMuunKeyInterceptors() ?? []
+      interceptors: self.interceptors?.makePopulateEncryptedCosignerKeyInterceptors() ?? []
     )
   }
 
@@ -1202,18 +1268,6 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
-  internal func makeGetSecurityCardsMarketplaceCall(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.getSecurityCardsMarketplace.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeGetSecurityCardsMarketplaceInterceptors() ?? []
-    )
-  }
-
   internal func makeFetchSecurityCardsCountriesCall(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions? = nil
@@ -1223,6 +1277,18 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeFetchSecurityCardsCountriesInterceptors() ?? []
+    )
+  }
+
+  internal func makeFetchSecurityCardsCountriesByProviderCall(
+    _ request: Rpc_SCMCountriesByProviderRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsCountriesByProvider.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardsCountriesByProviderInterceptors() ?? []
     )
   }
 
@@ -1262,6 +1328,54 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
+  internal func makeFetchSecurityCardShippingMethodsCall(
+    _ request: Rpc_SCMShippingMethodsRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardShippingMethods.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardShippingMethodsInterceptors() ?? []
+    )
+  }
+
+  internal func makeRefreshSecurityCardsMarketplaceCardsCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplaceCards.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplaceCardsInterceptors() ?? []
+    )
+  }
+
+  internal func makeRefreshSecurityCardsMarketplacePricesCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplacePrices.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplacePricesInterceptors() ?? []
+    )
+  }
+
+  internal func makeSaveSecurityCardsMarketplaceControlPlaneCall(
+    _ request: Rpc_SCMSaveControlPlaneRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveSecurityCardsMarketplaceControlPlane.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() ?? []
+    )
+  }
+
   internal func makeGenerateEmergencyKitPdfCall(
     _ request: Rpc_GenerateEmergencyKitPDFRequest,
     callOptions: CallOptions? = nil
@@ -1271,6 +1385,66 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeGenerateEmergencyKitPDFInterceptors() ?? []
+    )
+  }
+
+  internal func makeRunDueBackgroundActionsCall(
+    _ request: Rpc_RunDueBackgroundActionsRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.runDueBackgroundActions.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRunDueBackgroundActionsInterceptors() ?? []
+    )
+  }
+
+  internal func makeSaveLightningServerPublicKeyCall(
+    _ request: Rpc_SaveLightningServerPublicKeyRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  internal func makeGetLightningServerPublicKeyCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  internal func makeSaveExchangeRateWindowCall(
+    _ request: Rpc_SaveExchangeRateWindowRequest,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveExchangeRateWindowInterceptors() ?? []
+    )
+  }
+
+  internal func makeGetExchangeRateWindowCall(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse> {
+    return self.makeAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetExchangeRateWindowInterceptors() ?? []
     )
   }
 
@@ -1297,91 +1471,19 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       interceptors: self.interceptors?.makeZipDataDirInterceptors() ?? []
     )
   }
-
-  internal func makeSecureKeyValueStoragePutCall(
-    _ request: Rpc_SecureKeyValueStoragePutRequest,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStoragePut.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStoragePutInterceptors() ?? []
-    )
-  }
-
-  internal func makeSecureKeyValueStorageGetCall(
-    _ request: Rpc_SecureKeyValueStorageGetRequest,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageGet.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageGetInterceptors() ?? []
-    )
-  }
-
-  internal func makeSecureKeyValueStorageDeleteCall(
-    _ request: Rpc_SecureKeyValueStorageDeleteRequest,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageDelete.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageDeleteInterceptors() ?? []
-    )
-  }
-
-  internal func makeSecureKeyValueStorageWipeCall(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) -> GRPCAsyncUnaryCall<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty> {
-    return self.makeAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageWipe.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageWipeInterceptors() ?? []
-    )
-  }
 }
 
 @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
 extension Rpc_WalletServiceAsyncClientProtocol {
-  internal func setupSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) async throws -> Rpc_SetupSecurityCardResponse {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.setupSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSetupSecurityCardV2Interceptors() ?? []
-    )
-  }
-
   internal func signMessageSecurityCard(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions? = nil
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+  ) async throws -> Rpc_SignMessageSecurityCardResponse {
     return try await self.performAsyncUnaryCall(
       path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCard.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeSignMessageSecurityCardInterceptors() ?? []
-    )
-  }
-
-  internal func signMessageSecurityCardV2(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCardV2.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSignMessageSecurityCardV2Interceptors() ?? []
     )
   }
 
@@ -1493,15 +1595,15 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
-  internal func populateEncryptedMuunKey(
-    _ request: Rpc_PopulateEncryptedMuunKeyRequest,
+  internal func populateEncryptedCosignerKey(
+    _ request: Rpc_PopulateEncryptedCosignerKeyRequest,
     callOptions: CallOptions? = nil
   ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
     return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedMuunKey.path,
+      path: Rpc_WalletServiceClientMetadata.Methods.populateEncryptedCosignerKey.path,
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makePopulateEncryptedMuunKeyInterceptors() ?? []
+      interceptors: self.interceptors?.makePopulateEncryptedCosignerKeyInterceptors() ?? []
     )
   }
 
@@ -1577,18 +1679,6 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
-  internal func getSecurityCardsMarketplace(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) async throws -> Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.getSecurityCardsMarketplace.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeGetSecurityCardsMarketplaceInterceptors() ?? []
-    )
-  }
-
   internal func fetchSecurityCardsCountries(
     _ request: SwiftProtobuf.Google_Protobuf_Empty,
     callOptions: CallOptions? = nil
@@ -1598,6 +1688,18 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeFetchSecurityCardsCountriesInterceptors() ?? []
+    )
+  }
+
+  internal func fetchSecurityCardsCountriesByProvider(
+    _ request: Rpc_SCMCountriesByProviderRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> Rpc_SCMCountriesResponse {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsCountriesByProvider.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardsCountriesByProviderInterceptors() ?? []
     )
   }
 
@@ -1637,6 +1739,54 @@ extension Rpc_WalletServiceAsyncClientProtocol {
     )
   }
 
+  internal func fetchSecurityCardShippingMethods(
+    _ request: Rpc_SCMShippingMethodsRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> Rpc_SCMShippingMethodsResponse {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardShippingMethods.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeFetchSecurityCardShippingMethodsInterceptors() ?? []
+    )
+  }
+
+  internal func refreshSecurityCardsMarketplaceCards(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplaceCards.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplaceCardsInterceptors() ?? []
+    )
+  }
+
+  internal func refreshSecurityCardsMarketplacePrices(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplacePrices.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplacePricesInterceptors() ?? []
+    )
+  }
+
+  internal func saveSecurityCardsMarketplaceControlPlane(
+    _ request: Rpc_SCMSaveControlPlaneRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveSecurityCardsMarketplaceControlPlane.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() ?? []
+    )
+  }
+
   internal func generateEmergencyKitPDF(
     _ request: Rpc_GenerateEmergencyKitPDFRequest,
     callOptions: CallOptions? = nil
@@ -1646,6 +1796,66 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       request: request,
       callOptions: callOptions ?? self.defaultCallOptions,
       interceptors: self.interceptors?.makeGenerateEmergencyKitPDFInterceptors() ?? []
+    )
+  }
+
+  internal func runDueBackgroundActions(
+    _ request: Rpc_RunDueBackgroundActionsRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> Rpc_RunDueBackgroundActionsResponse {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.runDueBackgroundActions.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeRunDueBackgroundActionsInterceptors() ?? []
+    )
+  }
+
+  internal func saveLightningServerPublicKey(
+    _ request: Rpc_SaveLightningServerPublicKeyRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  internal func getLightningServerPublicKey(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) async throws -> Rpc_GetLightningServerPublicKeyResponse {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getLightningServerPublicKey.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetLightningServerPublicKeyInterceptors() ?? []
+    )
+  }
+
+  internal func saveExchangeRateWindow(
+    _ request: Rpc_SaveExchangeRateWindowRequest,
+    callOptions: CallOptions? = nil
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.saveExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeSaveExchangeRateWindowInterceptors() ?? []
+    )
+  }
+
+  internal func getExchangeRateWindow(
+    _ request: SwiftProtobuf.Google_Protobuf_Empty,
+    callOptions: CallOptions? = nil
+  ) async throws -> Rpc_GetExchangeRateWindowResponse {
+    return try await self.performAsyncUnaryCall(
+      path: Rpc_WalletServiceClientMetadata.Methods.getExchangeRateWindow.path,
+      request: request,
+      callOptions: callOptions ?? self.defaultCallOptions,
+      interceptors: self.interceptors?.makeGetExchangeRateWindowInterceptors() ?? []
     )
   }
 
@@ -1672,54 +1882,6 @@ extension Rpc_WalletServiceAsyncClientProtocol {
       interceptors: self.interceptors?.makeZipDataDirInterceptors() ?? []
     )
   }
-
-  internal func secureKeyValueStoragePut(
-    _ request: Rpc_SecureKeyValueStoragePutRequest,
-    callOptions: CallOptions? = nil
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStoragePut.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStoragePutInterceptors() ?? []
-    )
-  }
-
-  internal func secureKeyValueStorageGet(
-    _ request: Rpc_SecureKeyValueStorageGetRequest,
-    callOptions: CallOptions? = nil
-  ) async throws -> Rpc_SecureKeyValueStorageGetResponse {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageGet.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageGetInterceptors() ?? []
-    )
-  }
-
-  internal func secureKeyValueStorageDelete(
-    _ request: Rpc_SecureKeyValueStorageDeleteRequest,
-    callOptions: CallOptions? = nil
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageDelete.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageDeleteInterceptors() ?? []
-    )
-  }
-
-  internal func secureKeyValueStorageWipe(
-    _ request: SwiftProtobuf.Google_Protobuf_Empty,
-    callOptions: CallOptions? = nil
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty {
-    return try await self.performAsyncUnaryCall(
-      path: Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageWipe.path,
-      request: request,
-      callOptions: callOptions ?? self.defaultCallOptions,
-      interceptors: self.interceptors?.makeSecureKeyValueStorageWipeInterceptors() ?? []
-    )
-  }
 }
 
 @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1741,14 +1903,8 @@ internal struct Rpc_WalletServiceAsyncClient: Rpc_WalletServiceAsyncClientProtoc
 
 internal protocol Rpc_WalletServiceClientInterceptorFactoryProtocol: Sendable {
 
-  /// - Returns: Interceptors to use when invoking 'setupSecurityCardV2'.
-  func makeSetupSecurityCardV2Interceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse>]
-
   /// - Returns: Interceptors to use when invoking 'signMessageSecurityCard'.
-  func makeSignMessageSecurityCardInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when invoking 'signMessageSecurityCardV2'.
-  func makeSignMessageSecurityCardV2Interceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+  func makeSignMessageSecurityCardInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse>]
 
   /// - Returns: Interceptors to use when invoking 'pairRequestChallenge'.
   func makePairRequestChallengeInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
@@ -1777,8 +1933,8 @@ internal protocol Rpc_WalletServiceClientInterceptorFactoryProtocol: Sendable {
   /// - Returns: Interceptors to use when invoking 'finishRecoveryCodeSetup'.
   func makeFinishRecoveryCodeSetupInterceptors() -> [ClientInterceptor<Rpc_FinishRecoveryCodeSetupRequest, SwiftProtobuf.Google_Protobuf_Empty>]
 
-  /// - Returns: Interceptors to use when invoking 'populateEncryptedMuunKey'.
-  func makePopulateEncryptedMuunKeyInterceptors() -> [ClientInterceptor<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+  /// - Returns: Interceptors to use when invoking 'populateEncryptedCosignerKey'.
+  func makePopulateEncryptedCosignerKeyInterceptors() -> [ClientInterceptor<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
 
   /// - Returns: Interceptors to use when invoking 'save'.
   func makeSaveInterceptors() -> [ClientInterceptor<Rpc_SaveRequest, SwiftProtobuf.Google_Protobuf_Empty>]
@@ -1798,11 +1954,11 @@ internal protocol Rpc_WalletServiceClientInterceptorFactoryProtocol: Sendable {
   /// - Returns: Interceptors to use when invoking 'getByPrefix'.
   func makeGetByPrefixInterceptors() -> [ClientInterceptor<Rpc_GetByPrefixRequest, Rpc_GetBatchResponse>]
 
-  /// - Returns: Interceptors to use when invoking 'getSecurityCardsMarketplace'.
-  func makeGetSecurityCardsMarketplaceInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>]
-
   /// - Returns: Interceptors to use when invoking 'fetchSecurityCardsCountries'.
   func makeFetchSecurityCardsCountriesInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMCountriesResponse>]
+
+  /// - Returns: Interceptors to use when invoking 'fetchSecurityCardsCountriesByProvider'.
+  func makeFetchSecurityCardsCountriesByProviderInterceptors() -> [ClientInterceptor<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse>]
 
   /// - Returns: Interceptors to use when invoking 'fetchSecurityCardsMarketplaceByCountry'.
   func makeFetchSecurityCardsMarketplaceByCountryInterceptors() -> [ClientInterceptor<Rpc_SCMMarketplaceRequest, Rpc_SCMMarketplaceResponse>]
@@ -1813,26 +1969,41 @@ internal protocol Rpc_WalletServiceClientInterceptorFactoryProtocol: Sendable {
   /// - Returns: Interceptors to use when invoking 'fetchSecurityCardFullSpecs'.
   func makeFetchSecurityCardFullSpecsInterceptors() -> [ClientInterceptor<Rpc_SCMFullSpecsRequest, Rpc_SCMFullSpecsResponse>]
 
+  /// - Returns: Interceptors to use when invoking 'fetchSecurityCardShippingMethods'.
+  func makeFetchSecurityCardShippingMethodsInterceptors() -> [ClientInterceptor<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse>]
+
+  /// - Returns: Interceptors to use when invoking 'refreshSecurityCardsMarketplaceCards'.
+  func makeRefreshSecurityCardsMarketplaceCardsInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when invoking 'refreshSecurityCardsMarketplacePrices'.
+  func makeRefreshSecurityCardsMarketplacePricesInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when invoking 'saveSecurityCardsMarketplaceControlPlane'.
+  func makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() -> [ClientInterceptor<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
   /// - Returns: Interceptors to use when invoking 'generateEmergencyKitPDF'.
   func makeGenerateEmergencyKitPDFInterceptors() -> [ClientInterceptor<Rpc_GenerateEmergencyKitPDFRequest, Rpc_GenerateEmergencyKitPDFResponse>]
+
+  /// - Returns: Interceptors to use when invoking 'runDueBackgroundActions'.
+  func makeRunDueBackgroundActionsInterceptors() -> [ClientInterceptor<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse>]
+
+  /// - Returns: Interceptors to use when invoking 'saveLightningServerPublicKey'.
+  func makeSaveLightningServerPublicKeyInterceptors() -> [ClientInterceptor<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when invoking 'getLightningServerPublicKey'.
+  func makeGetLightningServerPublicKeyInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse>]
+
+  /// - Returns: Interceptors to use when invoking 'saveExchangeRateWindow'.
+  func makeSaveExchangeRateWindowInterceptors() -> [ClientInterceptor<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when invoking 'getExchangeRateWindow'.
+  func makeGetExchangeRateWindowInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse>]
 
   /// - Returns: Interceptors to use when invoking 'resetData'.
   func makeResetDataInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
 
   /// - Returns: Interceptors to use when invoking 'zipDataDir'.
   func makeZipDataDirInterceptors() -> [ClientInterceptor<Rpc_ZipDataDirRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when invoking 'secureKeyValueStoragePut'.
-  func makeSecureKeyValueStoragePutInterceptors() -> [ClientInterceptor<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when invoking 'secureKeyValueStorageGet'.
-  func makeSecureKeyValueStorageGetInterceptors() -> [ClientInterceptor<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse>]
-
-  /// - Returns: Interceptors to use when invoking 'secureKeyValueStorageDelete'.
-  func makeSecureKeyValueStorageDeleteInterceptors() -> [ClientInterceptor<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when invoking 'secureKeyValueStorageWipe'.
-  func makeSecureKeyValueStorageWipeInterceptors() -> [ClientInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
 }
 
 internal enum Rpc_WalletServiceClientMetadata {
@@ -1840,9 +2011,7 @@ internal enum Rpc_WalletServiceClientMetadata {
     name: "WalletService",
     fullName: "rpc.WalletService",
     methods: [
-      Rpc_WalletServiceClientMetadata.Methods.setupSecurityCardV2,
       Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCard,
-      Rpc_WalletServiceClientMetadata.Methods.signMessageSecurityCardV2,
       Rpc_WalletServiceClientMetadata.Methods.pairRequestChallenge,
       Rpc_WalletServiceClientMetadata.Methods.pairSignAndSubmitChallenge,
       Rpc_WalletServiceClientMetadata.Methods.startDiagnosticSession,
@@ -1852,44 +2021,37 @@ internal enum Rpc_WalletServiceClientMetadata {
       Rpc_WalletServiceClientMetadata.Methods.signAndBroadcastSweepTx,
       Rpc_WalletServiceClientMetadata.Methods.startChallengeSetup,
       Rpc_WalletServiceClientMetadata.Methods.finishRecoveryCodeSetup,
-      Rpc_WalletServiceClientMetadata.Methods.populateEncryptedMuunKey,
+      Rpc_WalletServiceClientMetadata.Methods.populateEncryptedCosignerKey,
       Rpc_WalletServiceClientMetadata.Methods.save,
       Rpc_WalletServiceClientMetadata.Methods.get,
       Rpc_WalletServiceClientMetadata.Methods.delete,
       Rpc_WalletServiceClientMetadata.Methods.saveBatch,
       Rpc_WalletServiceClientMetadata.Methods.getBatch,
       Rpc_WalletServiceClientMetadata.Methods.getByPrefix,
-      Rpc_WalletServiceClientMetadata.Methods.getSecurityCardsMarketplace,
       Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsCountries,
+      Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsCountriesByProvider,
       Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardsMarketplaceByCountry,
       Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardDetail,
       Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardFullSpecs,
+      Rpc_WalletServiceClientMetadata.Methods.fetchSecurityCardShippingMethods,
+      Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplaceCards,
+      Rpc_WalletServiceClientMetadata.Methods.refreshSecurityCardsMarketplacePrices,
+      Rpc_WalletServiceClientMetadata.Methods.saveSecurityCardsMarketplaceControlPlane,
       Rpc_WalletServiceClientMetadata.Methods.generateEmergencyKitPDF,
+      Rpc_WalletServiceClientMetadata.Methods.runDueBackgroundActions,
+      Rpc_WalletServiceClientMetadata.Methods.saveLightningServerPublicKey,
+      Rpc_WalletServiceClientMetadata.Methods.getLightningServerPublicKey,
+      Rpc_WalletServiceClientMetadata.Methods.saveExchangeRateWindow,
+      Rpc_WalletServiceClientMetadata.Methods.getExchangeRateWindow,
       Rpc_WalletServiceClientMetadata.Methods.resetData,
       Rpc_WalletServiceClientMetadata.Methods.zipDataDir,
-      Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStoragePut,
-      Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageGet,
-      Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageDelete,
-      Rpc_WalletServiceClientMetadata.Methods.secureKeyValueStorageWipe,
     ]
   )
 
   internal enum Methods {
-    internal static let setupSecurityCardV2 = GRPCMethodDescriptor(
-      name: "SetupSecurityCardV2",
-      path: "/rpc.WalletService/SetupSecurityCardV2",
-      type: GRPCCallType.unary
-    )
-
     internal static let signMessageSecurityCard = GRPCMethodDescriptor(
       name: "SignMessageSecurityCard",
       path: "/rpc.WalletService/SignMessageSecurityCard",
-      type: GRPCCallType.unary
-    )
-
-    internal static let signMessageSecurityCardV2 = GRPCMethodDescriptor(
-      name: "SignMessageSecurityCardV2",
-      path: "/rpc.WalletService/SignMessageSecurityCardV2",
       type: GRPCCallType.unary
     )
 
@@ -1947,9 +2109,9 @@ internal enum Rpc_WalletServiceClientMetadata {
       type: GRPCCallType.unary
     )
 
-    internal static let populateEncryptedMuunKey = GRPCMethodDescriptor(
-      name: "PopulateEncryptedMuunKey",
-      path: "/rpc.WalletService/PopulateEncryptedMuunKey",
+    internal static let populateEncryptedCosignerKey = GRPCMethodDescriptor(
+      name: "PopulateEncryptedCosignerKey",
+      path: "/rpc.WalletService/PopulateEncryptedCosignerKey",
       type: GRPCCallType.unary
     )
 
@@ -1989,15 +2151,15 @@ internal enum Rpc_WalletServiceClientMetadata {
       type: GRPCCallType.unary
     )
 
-    internal static let getSecurityCardsMarketplace = GRPCMethodDescriptor(
-      name: "GetSecurityCardsMarketplace",
-      path: "/rpc.WalletService/GetSecurityCardsMarketplace",
-      type: GRPCCallType.unary
-    )
-
     internal static let fetchSecurityCardsCountries = GRPCMethodDescriptor(
       name: "FetchSecurityCardsCountries",
       path: "/rpc.WalletService/FetchSecurityCardsCountries",
+      type: GRPCCallType.unary
+    )
+
+    internal static let fetchSecurityCardsCountriesByProvider = GRPCMethodDescriptor(
+      name: "FetchSecurityCardsCountriesByProvider",
+      path: "/rpc.WalletService/FetchSecurityCardsCountriesByProvider",
       type: GRPCCallType.unary
     )
 
@@ -2019,9 +2181,63 @@ internal enum Rpc_WalletServiceClientMetadata {
       type: GRPCCallType.unary
     )
 
+    internal static let fetchSecurityCardShippingMethods = GRPCMethodDescriptor(
+      name: "FetchSecurityCardShippingMethods",
+      path: "/rpc.WalletService/FetchSecurityCardShippingMethods",
+      type: GRPCCallType.unary
+    )
+
+    internal static let refreshSecurityCardsMarketplaceCards = GRPCMethodDescriptor(
+      name: "RefreshSecurityCardsMarketplaceCards",
+      path: "/rpc.WalletService/RefreshSecurityCardsMarketplaceCards",
+      type: GRPCCallType.unary
+    )
+
+    internal static let refreshSecurityCardsMarketplacePrices = GRPCMethodDescriptor(
+      name: "RefreshSecurityCardsMarketplacePrices",
+      path: "/rpc.WalletService/RefreshSecurityCardsMarketplacePrices",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveSecurityCardsMarketplaceControlPlane = GRPCMethodDescriptor(
+      name: "SaveSecurityCardsMarketplaceControlPlane",
+      path: "/rpc.WalletService/SaveSecurityCardsMarketplaceControlPlane",
+      type: GRPCCallType.unary
+    )
+
     internal static let generateEmergencyKitPDF = GRPCMethodDescriptor(
       name: "GenerateEmergencyKitPDF",
       path: "/rpc.WalletService/GenerateEmergencyKitPDF",
+      type: GRPCCallType.unary
+    )
+
+    internal static let runDueBackgroundActions = GRPCMethodDescriptor(
+      name: "RunDueBackgroundActions",
+      path: "/rpc.WalletService/RunDueBackgroundActions",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveLightningServerPublicKey = GRPCMethodDescriptor(
+      name: "SaveLightningServerPublicKey",
+      path: "/rpc.WalletService/SaveLightningServerPublicKey",
+      type: GRPCCallType.unary
+    )
+
+    internal static let getLightningServerPublicKey = GRPCMethodDescriptor(
+      name: "GetLightningServerPublicKey",
+      path: "/rpc.WalletService/GetLightningServerPublicKey",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveExchangeRateWindow = GRPCMethodDescriptor(
+      name: "SaveExchangeRateWindow",
+      path: "/rpc.WalletService/SaveExchangeRateWindow",
+      type: GRPCCallType.unary
+    )
+
+    internal static let getExchangeRateWindow = GRPCMethodDescriptor(
+      name: "GetExchangeRateWindow",
+      path: "/rpc.WalletService/GetExchangeRateWindow",
       type: GRPCCallType.unary
     )
 
@@ -2036,30 +2252,6 @@ internal enum Rpc_WalletServiceClientMetadata {
       path: "/rpc.WalletService/ZipDataDir",
       type: GRPCCallType.unary
     )
-
-    internal static let secureKeyValueStoragePut = GRPCMethodDescriptor(
-      name: "SecureKeyValueStoragePut",
-      path: "/rpc.WalletService/SecureKeyValueStoragePut",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageGet = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageGet",
-      path: "/rpc.WalletService/SecureKeyValueStorageGet",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageDelete = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageDelete",
-      path: "/rpc.WalletService/SecureKeyValueStorageDelete",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageWipe = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageWipe",
-      path: "/rpc.WalletService/SecureKeyValueStorageWipe",
-      type: GRPCCallType.unary
-    )
   }
 }
 
@@ -2068,15 +2260,9 @@ internal protocol Rpc_WalletServiceProvider: CallHandlerProvider {
   var interceptors: Rpc_WalletServiceServerInterceptorFactoryProtocol? { get }
 
   /// NFC security cards Native->Libwallet API
-  func setupSecurityCardV2(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SetupSecurityCardResponse>
-
   /// Signs with whichever security card version the user taps, so the client
   /// no longer picks the protocol.
-  func signMessageSecurityCard(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
-
-  /// Deprecated: use SignMessageSecurityCard. Kept while apollo and falcon still call
-  /// this name; remove it once both moved over.
-  func signMessageSecurityCardV2(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+  func signMessageSecurityCard(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SignMessageSecurityCardResponse>
 
   func pairRequestChallenge(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
 
@@ -2097,7 +2283,7 @@ internal protocol Rpc_WalletServiceProvider: CallHandlerProvider {
 
   func finishRecoveryCodeSetup(request: Rpc_FinishRecoveryCodeSetupRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
 
-  func populateEncryptedMuunKey(request: Rpc_PopulateEncryptedMuunKeyRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+  func populateEncryptedCosignerKey(request: Rpc_PopulateEncryptedCosignerKeyRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
 
   /// Key-Value Storage
   func save(request: Rpc_SaveRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
@@ -2112,11 +2298,13 @@ internal protocol Rpc_WalletServiceProvider: CallHandlerProvider {
 
   func getByPrefix(request: Rpc_GetByPrefixRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_GetBatchResponse>
 
-  /// Marketplace (deprecated: use screen-specific endpoints below)
-  func getSecurityCardsMarketplace(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>
-
   /// SCM (Security Cards Marketplace) — screen-specific endpoints
   func fetchSecurityCardsCountries(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMCountriesResponse>
+
+  /// Filters the available countries down to the ones the given provider
+  /// serves. A known provider serving none of them returns an empty list; an
+  /// unknown or empty provider_uuid is an error.
+  func fetchSecurityCardsCountriesByProvider(request: Rpc_SCMCountriesByProviderRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMCountriesResponse>
 
   func fetchSecurityCardsMarketplaceByCountry(request: Rpc_SCMMarketplaceRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMMarketplaceResponse>
 
@@ -2124,23 +2312,41 @@ internal protocol Rpc_WalletServiceProvider: CallHandlerProvider {
 
   func fetchSecurityCardFullSpecs(request: Rpc_SCMFullSpecsRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMFullSpecsResponse>
 
+  /// Asks the card's provider which shipping methods it offers to the given
+  /// country. Provider refusals (out of stock, deprecated card, unreachable
+  /// country) and failures come back as their own libwallet error codes.
+  func fetchSecurityCardShippingMethods(request: Rpc_SCMShippingMethodsRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SCMShippingMethodsResponse>
+
+  func refreshSecurityCardsMarketplaceCards(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+
+  func refreshSecurityCardsMarketplacePrices(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+
+  /// Validates and persists the marketplace control plane the app sourced
+  /// from RealTimeData, replacing the stored one. Until the first push the
+  /// marketplace fails closed and shows nothing.
+  func saveSecurityCardsMarketplaceControlPlane(request: Rpc_SCMSaveControlPlaneRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+
   /// Emergency Kit PDF Generation
   func generateEmergencyKitPDF(request: Rpc_GenerateEmergencyKitPDFRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_GenerateEmergencyKitPDFResponse>
+
+  /// Background Actions subsystem
+  func runDueBackgroundActions(request: Rpc_RunDueBackgroundActionsRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_RunDueBackgroundActionsResponse>
+
+  /// Lightning server public key
+  func saveLightningServerPublicKey(request: Rpc_SaveLightningServerPublicKeyRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+
+  func getLightningServerPublicKey(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_GetLightningServerPublicKeyResponse>
+
+  /// Exchange rates
+  func saveExchangeRateWindow(request: Rpc_SaveExchangeRateWindowRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
+
+  func getExchangeRateWindow(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_GetExchangeRateWindowResponse>
 
   /// Reset all data from the local SQLite database
   func resetData(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
 
   /// Zip all regular files in the libwallet data directory for debug extraction
   func zipDataDir(request: Rpc_ZipDataDirRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
-
-  /// Secure Key-Value Storage (native hardware-encrypted storage bridge)
-  func secureKeyValueStoragePut(request: Rpc_SecureKeyValueStoragePutRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
-
-  func secureKeyValueStorageGet(request: Rpc_SecureKeyValueStorageGetRequest, context: StatusOnlyCallContext) -> EventLoopFuture<Rpc_SecureKeyValueStorageGetResponse>
-
-  func secureKeyValueStorageDelete(request: Rpc_SecureKeyValueStorageDeleteRequest, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
-
-  func secureKeyValueStorageWipe(request: SwiftProtobuf.Google_Protobuf_Empty, context: StatusOnlyCallContext) -> EventLoopFuture<SwiftProtobuf.Google_Protobuf_Empty>
 }
 
 extension Rpc_WalletServiceProvider {
@@ -2155,31 +2361,13 @@ extension Rpc_WalletServiceProvider {
     context: CallHandlerContext
   ) -> GRPCServerHandlerProtocol? {
     switch name {
-    case "SetupSecurityCardV2":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<Rpc_SetupSecurityCardResponse>(),
-        interceptors: self.interceptors?.makeSetupSecurityCardV2Interceptors() ?? [],
-        userFunction: self.setupSecurityCardV2(request:context:)
-      )
-
     case "SignMessageSecurityCard":
       return UnaryServerHandler(
         context: context,
         requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_SignMessageSecurityCardResponse>(),
         interceptors: self.interceptors?.makeSignMessageSecurityCardInterceptors() ?? [],
         userFunction: self.signMessageSecurityCard(request:context:)
-      )
-
-    case "SignMessageSecurityCardV2":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSignMessageSecurityCardV2Interceptors() ?? [],
-        userFunction: self.signMessageSecurityCardV2(request:context:)
       )
 
     case "PairRequestChallenge":
@@ -2263,13 +2451,13 @@ extension Rpc_WalletServiceProvider {
         userFunction: self.finishRecoveryCodeSetup(request:context:)
       )
 
-    case "PopulateEncryptedMuunKey":
+    case "PopulateEncryptedCosignerKey":
       return UnaryServerHandler(
         context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_PopulateEncryptedMuunKeyRequest>(),
+        requestDeserializer: ProtobufDeserializer<Rpc_PopulateEncryptedCosignerKeyRequest>(),
         responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makePopulateEncryptedMuunKeyInterceptors() ?? [],
-        userFunction: self.populateEncryptedMuunKey(request:context:)
+        interceptors: self.interceptors?.makePopulateEncryptedCosignerKeyInterceptors() ?? [],
+        userFunction: self.populateEncryptedCosignerKey(request:context:)
       )
 
     case "Save":
@@ -2326,15 +2514,6 @@ extension Rpc_WalletServiceProvider {
         userFunction: self.getByPrefix(request:context:)
       )
 
-    case "GetSecurityCardsMarketplace":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>(),
-        interceptors: self.interceptors?.makeGetSecurityCardsMarketplaceInterceptors() ?? [],
-        userFunction: self.getSecurityCardsMarketplace(request:context:)
-      )
-
     case "FetchSecurityCardsCountries":
       return UnaryServerHandler(
         context: context,
@@ -2342,6 +2521,15 @@ extension Rpc_WalletServiceProvider {
         responseSerializer: ProtobufSerializer<Rpc_SCMCountriesResponse>(),
         interceptors: self.interceptors?.makeFetchSecurityCardsCountriesInterceptors() ?? [],
         userFunction: self.fetchSecurityCardsCountries(request:context:)
+      )
+
+    case "FetchSecurityCardsCountriesByProvider":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMCountriesByProviderRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_SCMCountriesResponse>(),
+        interceptors: self.interceptors?.makeFetchSecurityCardsCountriesByProviderInterceptors() ?? [],
+        userFunction: self.fetchSecurityCardsCountriesByProvider(request:context:)
       )
 
     case "FetchSecurityCardsMarketplaceByCountry":
@@ -2371,6 +2559,42 @@ extension Rpc_WalletServiceProvider {
         userFunction: self.fetchSecurityCardFullSpecs(request:context:)
       )
 
+    case "FetchSecurityCardShippingMethods":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMShippingMethodsRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_SCMShippingMethodsResponse>(),
+        interceptors: self.interceptors?.makeFetchSecurityCardShippingMethodsInterceptors() ?? [],
+        userFunction: self.fetchSecurityCardShippingMethods(request:context:)
+      )
+
+    case "RefreshSecurityCardsMarketplaceCards":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplaceCardsInterceptors() ?? [],
+        userFunction: self.refreshSecurityCardsMarketplaceCards(request:context:)
+      )
+
+    case "RefreshSecurityCardsMarketplacePrices":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplacePricesInterceptors() ?? [],
+        userFunction: self.refreshSecurityCardsMarketplacePrices(request:context:)
+      )
+
+    case "SaveSecurityCardsMarketplaceControlPlane":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMSaveControlPlaneRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() ?? [],
+        userFunction: self.saveSecurityCardsMarketplaceControlPlane(request:context:)
+      )
+
     case "GenerateEmergencyKitPDF":
       return UnaryServerHandler(
         context: context,
@@ -2378,6 +2602,51 @@ extension Rpc_WalletServiceProvider {
         responseSerializer: ProtobufSerializer<Rpc_GenerateEmergencyKitPDFResponse>(),
         interceptors: self.interceptors?.makeGenerateEmergencyKitPDFInterceptors() ?? [],
         userFunction: self.generateEmergencyKitPDF(request:context:)
+      )
+
+    case "RunDueBackgroundActions":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_RunDueBackgroundActionsRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_RunDueBackgroundActionsResponse>(),
+        interceptors: self.interceptors?.makeRunDueBackgroundActionsInterceptors() ?? [],
+        userFunction: self.runDueBackgroundActions(request:context:)
+      )
+
+    case "SaveLightningServerPublicKey":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SaveLightningServerPublicKeyRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveLightningServerPublicKeyInterceptors() ?? [],
+        userFunction: self.saveLightningServerPublicKey(request:context:)
+      )
+
+    case "GetLightningServerPublicKey":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_GetLightningServerPublicKeyResponse>(),
+        interceptors: self.interceptors?.makeGetLightningServerPublicKeyInterceptors() ?? [],
+        userFunction: self.getLightningServerPublicKey(request:context:)
+      )
+
+    case "SaveExchangeRateWindow":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SaveExchangeRateWindowRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveExchangeRateWindowInterceptors() ?? [],
+        userFunction: self.saveExchangeRateWindow(request:context:)
+      )
+
+    case "GetExchangeRateWindow":
+      return UnaryServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_GetExchangeRateWindowResponse>(),
+        interceptors: self.interceptors?.makeGetExchangeRateWindowInterceptors() ?? [],
+        userFunction: self.getExchangeRateWindow(request:context:)
       )
 
     case "ResetData":
@@ -2398,42 +2667,6 @@ extension Rpc_WalletServiceProvider {
         userFunction: self.zipDataDir(request:context:)
       )
 
-    case "SecureKeyValueStoragePut":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStoragePutRequest>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStoragePutInterceptors() ?? [],
-        userFunction: self.secureKeyValueStoragePut(request:context:)
-      )
-
-    case "SecureKeyValueStorageGet":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStorageGetRequest>(),
-        responseSerializer: ProtobufSerializer<Rpc_SecureKeyValueStorageGetResponse>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageGetInterceptors() ?? [],
-        userFunction: self.secureKeyValueStorageGet(request:context:)
-      )
-
-    case "SecureKeyValueStorageDelete":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStorageDeleteRequest>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageDeleteInterceptors() ?? [],
-        userFunction: self.secureKeyValueStorageDelete(request:context:)
-      )
-
-    case "SecureKeyValueStorageWipe":
-      return UnaryServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageWipeInterceptors() ?? [],
-        userFunction: self.secureKeyValueStorageWipe(request:context:)
-      )
-
     default:
       return nil
     }
@@ -2447,24 +2680,12 @@ internal protocol Rpc_WalletServiceAsyncProvider: CallHandlerProvider, Sendable 
   var interceptors: Rpc_WalletServiceServerInterceptorFactoryProtocol? { get }
 
   /// NFC security cards Native->Libwallet API
-  func setupSecurityCardV2(
-    request: SwiftProtobuf.Google_Protobuf_Empty,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> Rpc_SetupSecurityCardResponse
-
   /// Signs with whichever security card version the user taps, so the client
   /// no longer picks the protocol.
   func signMessageSecurityCard(
     request: SwiftProtobuf.Google_Protobuf_Empty,
     context: GRPCAsyncServerCallContext
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
-
-  /// Deprecated: use SignMessageSecurityCard. Kept while apollo and falcon still call
-  /// this name; remove it once both moved over.
-  func signMessageSecurityCardV2(
-    request: SwiftProtobuf.Google_Protobuf_Empty,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+  ) async throws -> Rpc_SignMessageSecurityCardResponse
 
   func pairRequestChallenge(
     request: SwiftProtobuf.Google_Protobuf_Empty,
@@ -2514,8 +2735,8 @@ internal protocol Rpc_WalletServiceAsyncProvider: CallHandlerProvider, Sendable 
     context: GRPCAsyncServerCallContext
   ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
 
-  func populateEncryptedMuunKey(
-    request: Rpc_PopulateEncryptedMuunKeyRequest,
+  func populateEncryptedCosignerKey(
+    request: Rpc_PopulateEncryptedCosignerKeyRequest,
     context: GRPCAsyncServerCallContext
   ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
 
@@ -2550,15 +2771,17 @@ internal protocol Rpc_WalletServiceAsyncProvider: CallHandlerProvider, Sendable 
     context: GRPCAsyncServerCallContext
   ) async throws -> Rpc_GetBatchResponse
 
-  /// Marketplace (deprecated: use screen-specific endpoints below)
-  func getSecurityCardsMarketplace(
-    request: SwiftProtobuf.Google_Protobuf_Empty,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse
-
   /// SCM (Security Cards Marketplace) — screen-specific endpoints
   func fetchSecurityCardsCountries(
     request: SwiftProtobuf.Google_Protobuf_Empty,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> Rpc_SCMCountriesResponse
+
+  /// Filters the available countries down to the ones the given provider
+  /// serves. A known provider serving none of them returns an empty list; an
+  /// unknown or empty provider_uuid is an error.
+  func fetchSecurityCardsCountriesByProvider(
+    request: Rpc_SCMCountriesByProviderRequest,
     context: GRPCAsyncServerCallContext
   ) async throws -> Rpc_SCMCountriesResponse
 
@@ -2577,11 +2800,65 @@ internal protocol Rpc_WalletServiceAsyncProvider: CallHandlerProvider, Sendable 
     context: GRPCAsyncServerCallContext
   ) async throws -> Rpc_SCMFullSpecsResponse
 
+  /// Asks the card's provider which shipping methods it offers to the given
+  /// country. Provider refusals (out of stock, deprecated card, unreachable
+  /// country) and failures come back as their own libwallet error codes.
+  func fetchSecurityCardShippingMethods(
+    request: Rpc_SCMShippingMethodsRequest,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> Rpc_SCMShippingMethodsResponse
+
+  func refreshSecurityCardsMarketplaceCards(
+    request: SwiftProtobuf.Google_Protobuf_Empty,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+
+  func refreshSecurityCardsMarketplacePrices(
+    request: SwiftProtobuf.Google_Protobuf_Empty,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+
+  /// Validates and persists the marketplace control plane the app sourced
+  /// from RealTimeData, replacing the stored one. Until the first push the
+  /// marketplace fails closed and shows nothing.
+  func saveSecurityCardsMarketplaceControlPlane(
+    request: Rpc_SCMSaveControlPlaneRequest,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+
   /// Emergency Kit PDF Generation
   func generateEmergencyKitPDF(
     request: Rpc_GenerateEmergencyKitPDFRequest,
     context: GRPCAsyncServerCallContext
   ) async throws -> Rpc_GenerateEmergencyKitPDFResponse
+
+  /// Background Actions subsystem
+  func runDueBackgroundActions(
+    request: Rpc_RunDueBackgroundActionsRequest,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> Rpc_RunDueBackgroundActionsResponse
+
+  /// Lightning server public key
+  func saveLightningServerPublicKey(
+    request: Rpc_SaveLightningServerPublicKeyRequest,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+
+  func getLightningServerPublicKey(
+    request: SwiftProtobuf.Google_Protobuf_Empty,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> Rpc_GetLightningServerPublicKeyResponse
+
+  /// Exchange rates
+  func saveExchangeRateWindow(
+    request: Rpc_SaveExchangeRateWindowRequest,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
+
+  func getExchangeRateWindow(
+    request: SwiftProtobuf.Google_Protobuf_Empty,
+    context: GRPCAsyncServerCallContext
+  ) async throws -> Rpc_GetExchangeRateWindowResponse
 
   /// Reset all data from the local SQLite database
   func resetData(
@@ -2592,27 +2869,6 @@ internal protocol Rpc_WalletServiceAsyncProvider: CallHandlerProvider, Sendable 
   /// Zip all regular files in the libwallet data directory for debug extraction
   func zipDataDir(
     request: Rpc_ZipDataDirRequest,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
-
-  /// Secure Key-Value Storage (native hardware-encrypted storage bridge)
-  func secureKeyValueStoragePut(
-    request: Rpc_SecureKeyValueStoragePutRequest,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
-
-  func secureKeyValueStorageGet(
-    request: Rpc_SecureKeyValueStorageGetRequest,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> Rpc_SecureKeyValueStorageGetResponse
-
-  func secureKeyValueStorageDelete(
-    request: Rpc_SecureKeyValueStorageDeleteRequest,
-    context: GRPCAsyncServerCallContext
-  ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
-
-  func secureKeyValueStorageWipe(
-    request: SwiftProtobuf.Google_Protobuf_Empty,
     context: GRPCAsyncServerCallContext
   ) async throws -> SwiftProtobuf.Google_Protobuf_Empty
 }
@@ -2636,31 +2892,13 @@ extension Rpc_WalletServiceAsyncProvider {
     context: CallHandlerContext
   ) -> GRPCServerHandlerProtocol? {
     switch name {
-    case "SetupSecurityCardV2":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<Rpc_SetupSecurityCardResponse>(),
-        interceptors: self.interceptors?.makeSetupSecurityCardV2Interceptors() ?? [],
-        wrapping: { try await self.setupSecurityCardV2(request: $0, context: $1) }
-      )
-
     case "SignMessageSecurityCard":
       return GRPCAsyncServerHandler(
         context: context,
         requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_SignMessageSecurityCardResponse>(),
         interceptors: self.interceptors?.makeSignMessageSecurityCardInterceptors() ?? [],
         wrapping: { try await self.signMessageSecurityCard(request: $0, context: $1) }
-      )
-
-    case "SignMessageSecurityCardV2":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSignMessageSecurityCardV2Interceptors() ?? [],
-        wrapping: { try await self.signMessageSecurityCardV2(request: $0, context: $1) }
       )
 
     case "PairRequestChallenge":
@@ -2744,13 +2982,13 @@ extension Rpc_WalletServiceAsyncProvider {
         wrapping: { try await self.finishRecoveryCodeSetup(request: $0, context: $1) }
       )
 
-    case "PopulateEncryptedMuunKey":
+    case "PopulateEncryptedCosignerKey":
       return GRPCAsyncServerHandler(
         context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_PopulateEncryptedMuunKeyRequest>(),
+        requestDeserializer: ProtobufDeserializer<Rpc_PopulateEncryptedCosignerKeyRequest>(),
         responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makePopulateEncryptedMuunKeyInterceptors() ?? [],
-        wrapping: { try await self.populateEncryptedMuunKey(request: $0, context: $1) }
+        interceptors: self.interceptors?.makePopulateEncryptedCosignerKeyInterceptors() ?? [],
+        wrapping: { try await self.populateEncryptedCosignerKey(request: $0, context: $1) }
       )
 
     case "Save":
@@ -2807,15 +3045,6 @@ extension Rpc_WalletServiceAsyncProvider {
         wrapping: { try await self.getByPrefix(request: $0, context: $1) }
       )
 
-    case "GetSecurityCardsMarketplace":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>(),
-        interceptors: self.interceptors?.makeGetSecurityCardsMarketplaceInterceptors() ?? [],
-        wrapping: { try await self.getSecurityCardsMarketplace(request: $0, context: $1) }
-      )
-
     case "FetchSecurityCardsCountries":
       return GRPCAsyncServerHandler(
         context: context,
@@ -2823,6 +3052,15 @@ extension Rpc_WalletServiceAsyncProvider {
         responseSerializer: ProtobufSerializer<Rpc_SCMCountriesResponse>(),
         interceptors: self.interceptors?.makeFetchSecurityCardsCountriesInterceptors() ?? [],
         wrapping: { try await self.fetchSecurityCardsCountries(request: $0, context: $1) }
+      )
+
+    case "FetchSecurityCardsCountriesByProvider":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMCountriesByProviderRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_SCMCountriesResponse>(),
+        interceptors: self.interceptors?.makeFetchSecurityCardsCountriesByProviderInterceptors() ?? [],
+        wrapping: { try await self.fetchSecurityCardsCountriesByProvider(request: $0, context: $1) }
       )
 
     case "FetchSecurityCardsMarketplaceByCountry":
@@ -2852,6 +3090,42 @@ extension Rpc_WalletServiceAsyncProvider {
         wrapping: { try await self.fetchSecurityCardFullSpecs(request: $0, context: $1) }
       )
 
+    case "FetchSecurityCardShippingMethods":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMShippingMethodsRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_SCMShippingMethodsResponse>(),
+        interceptors: self.interceptors?.makeFetchSecurityCardShippingMethodsInterceptors() ?? [],
+        wrapping: { try await self.fetchSecurityCardShippingMethods(request: $0, context: $1) }
+      )
+
+    case "RefreshSecurityCardsMarketplaceCards":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplaceCardsInterceptors() ?? [],
+        wrapping: { try await self.refreshSecurityCardsMarketplaceCards(request: $0, context: $1) }
+      )
+
+    case "RefreshSecurityCardsMarketplacePrices":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeRefreshSecurityCardsMarketplacePricesInterceptors() ?? [],
+        wrapping: { try await self.refreshSecurityCardsMarketplacePrices(request: $0, context: $1) }
+      )
+
+    case "SaveSecurityCardsMarketplaceControlPlane":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SCMSaveControlPlaneRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() ?? [],
+        wrapping: { try await self.saveSecurityCardsMarketplaceControlPlane(request: $0, context: $1) }
+      )
+
     case "GenerateEmergencyKitPDF":
       return GRPCAsyncServerHandler(
         context: context,
@@ -2859,6 +3133,51 @@ extension Rpc_WalletServiceAsyncProvider {
         responseSerializer: ProtobufSerializer<Rpc_GenerateEmergencyKitPDFResponse>(),
         interceptors: self.interceptors?.makeGenerateEmergencyKitPDFInterceptors() ?? [],
         wrapping: { try await self.generateEmergencyKitPDF(request: $0, context: $1) }
+      )
+
+    case "RunDueBackgroundActions":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_RunDueBackgroundActionsRequest>(),
+        responseSerializer: ProtobufSerializer<Rpc_RunDueBackgroundActionsResponse>(),
+        interceptors: self.interceptors?.makeRunDueBackgroundActionsInterceptors() ?? [],
+        wrapping: { try await self.runDueBackgroundActions(request: $0, context: $1) }
+      )
+
+    case "SaveLightningServerPublicKey":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SaveLightningServerPublicKeyRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveLightningServerPublicKeyInterceptors() ?? [],
+        wrapping: { try await self.saveLightningServerPublicKey(request: $0, context: $1) }
+      )
+
+    case "GetLightningServerPublicKey":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_GetLightningServerPublicKeyResponse>(),
+        interceptors: self.interceptors?.makeGetLightningServerPublicKeyInterceptors() ?? [],
+        wrapping: { try await self.getLightningServerPublicKey(request: $0, context: $1) }
+      )
+
+    case "SaveExchangeRateWindow":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<Rpc_SaveExchangeRateWindowRequest>(),
+        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        interceptors: self.interceptors?.makeSaveExchangeRateWindowInterceptors() ?? [],
+        wrapping: { try await self.saveExchangeRateWindow(request: $0, context: $1) }
+      )
+
+    case "GetExchangeRateWindow":
+      return GRPCAsyncServerHandler(
+        context: context,
+        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
+        responseSerializer: ProtobufSerializer<Rpc_GetExchangeRateWindowResponse>(),
+        interceptors: self.interceptors?.makeGetExchangeRateWindowInterceptors() ?? [],
+        wrapping: { try await self.getExchangeRateWindow(request: $0, context: $1) }
       )
 
     case "ResetData":
@@ -2879,42 +3198,6 @@ extension Rpc_WalletServiceAsyncProvider {
         wrapping: { try await self.zipDataDir(request: $0, context: $1) }
       )
 
-    case "SecureKeyValueStoragePut":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStoragePutRequest>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStoragePutInterceptors() ?? [],
-        wrapping: { try await self.secureKeyValueStoragePut(request: $0, context: $1) }
-      )
-
-    case "SecureKeyValueStorageGet":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStorageGetRequest>(),
-        responseSerializer: ProtobufSerializer<Rpc_SecureKeyValueStorageGetResponse>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageGetInterceptors() ?? [],
-        wrapping: { try await self.secureKeyValueStorageGet(request: $0, context: $1) }
-      )
-
-    case "SecureKeyValueStorageDelete":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<Rpc_SecureKeyValueStorageDeleteRequest>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageDeleteInterceptors() ?? [],
-        wrapping: { try await self.secureKeyValueStorageDelete(request: $0, context: $1) }
-      )
-
-    case "SecureKeyValueStorageWipe":
-      return GRPCAsyncServerHandler(
-        context: context,
-        requestDeserializer: ProtobufDeserializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        responseSerializer: ProtobufSerializer<SwiftProtobuf.Google_Protobuf_Empty>(),
-        interceptors: self.interceptors?.makeSecureKeyValueStorageWipeInterceptors() ?? [],
-        wrapping: { try await self.secureKeyValueStorageWipe(request: $0, context: $1) }
-      )
-
     default:
       return nil
     }
@@ -2923,17 +3206,9 @@ extension Rpc_WalletServiceAsyncProvider {
 
 internal protocol Rpc_WalletServiceServerInterceptorFactoryProtocol: Sendable {
 
-  /// - Returns: Interceptors to use when handling 'setupSecurityCardV2'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSetupSecurityCardV2Interceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SetupSecurityCardResponse>]
-
   /// - Returns: Interceptors to use when handling 'signMessageSecurityCard'.
   ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSignMessageSecurityCardInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when handling 'signMessageSecurityCardV2'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSignMessageSecurityCardV2Interceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+  func makeSignMessageSecurityCardInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SignMessageSecurityCardResponse>]
 
   /// - Returns: Interceptors to use when handling 'pairRequestChallenge'.
   ///   Defaults to calling `self.makeInterceptors()`.
@@ -2971,9 +3246,9 @@ internal protocol Rpc_WalletServiceServerInterceptorFactoryProtocol: Sendable {
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeFinishRecoveryCodeSetupInterceptors() -> [ServerInterceptor<Rpc_FinishRecoveryCodeSetupRequest, SwiftProtobuf.Google_Protobuf_Empty>]
 
-  /// - Returns: Interceptors to use when handling 'populateEncryptedMuunKey'.
+  /// - Returns: Interceptors to use when handling 'populateEncryptedCosignerKey'.
   ///   Defaults to calling `self.makeInterceptors()`.
-  func makePopulateEncryptedMuunKeyInterceptors() -> [ServerInterceptor<Rpc_PopulateEncryptedMuunKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+  func makePopulateEncryptedCosignerKeyInterceptors() -> [ServerInterceptor<Rpc_PopulateEncryptedCosignerKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
 
   /// - Returns: Interceptors to use when handling 'save'.
   ///   Defaults to calling `self.makeInterceptors()`.
@@ -2999,13 +3274,13 @@ internal protocol Rpc_WalletServiceServerInterceptorFactoryProtocol: Sendable {
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeGetByPrefixInterceptors() -> [ServerInterceptor<Rpc_GetByPrefixRequest, Rpc_GetBatchResponse>]
 
-  /// - Returns: Interceptors to use when handling 'getSecurityCardsMarketplace'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeGetSecurityCardsMarketplaceInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse>]
-
   /// - Returns: Interceptors to use when handling 'fetchSecurityCardsCountries'.
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeFetchSecurityCardsCountriesInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_SCMCountriesResponse>]
+
+  /// - Returns: Interceptors to use when handling 'fetchSecurityCardsCountriesByProvider'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeFetchSecurityCardsCountriesByProviderInterceptors() -> [ServerInterceptor<Rpc_SCMCountriesByProviderRequest, Rpc_SCMCountriesResponse>]
 
   /// - Returns: Interceptors to use when handling 'fetchSecurityCardsMarketplaceByCountry'.
   ///   Defaults to calling `self.makeInterceptors()`.
@@ -3019,9 +3294,45 @@ internal protocol Rpc_WalletServiceServerInterceptorFactoryProtocol: Sendable {
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeFetchSecurityCardFullSpecsInterceptors() -> [ServerInterceptor<Rpc_SCMFullSpecsRequest, Rpc_SCMFullSpecsResponse>]
 
+  /// - Returns: Interceptors to use when handling 'fetchSecurityCardShippingMethods'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeFetchSecurityCardShippingMethodsInterceptors() -> [ServerInterceptor<Rpc_SCMShippingMethodsRequest, Rpc_SCMShippingMethodsResponse>]
+
+  /// - Returns: Interceptors to use when handling 'refreshSecurityCardsMarketplaceCards'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeRefreshSecurityCardsMarketplaceCardsInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when handling 'refreshSecurityCardsMarketplacePrices'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeRefreshSecurityCardsMarketplacePricesInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when handling 'saveSecurityCardsMarketplaceControlPlane'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeSaveSecurityCardsMarketplaceControlPlaneInterceptors() -> [ServerInterceptor<Rpc_SCMSaveControlPlaneRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
   /// - Returns: Interceptors to use when handling 'generateEmergencyKitPDF'.
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeGenerateEmergencyKitPDFInterceptors() -> [ServerInterceptor<Rpc_GenerateEmergencyKitPDFRequest, Rpc_GenerateEmergencyKitPDFResponse>]
+
+  /// - Returns: Interceptors to use when handling 'runDueBackgroundActions'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeRunDueBackgroundActionsInterceptors() -> [ServerInterceptor<Rpc_RunDueBackgroundActionsRequest, Rpc_RunDueBackgroundActionsResponse>]
+
+  /// - Returns: Interceptors to use when handling 'saveLightningServerPublicKey'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeSaveLightningServerPublicKeyInterceptors() -> [ServerInterceptor<Rpc_SaveLightningServerPublicKeyRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when handling 'getLightningServerPublicKey'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeGetLightningServerPublicKeyInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetLightningServerPublicKeyResponse>]
+
+  /// - Returns: Interceptors to use when handling 'saveExchangeRateWindow'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeSaveExchangeRateWindowInterceptors() -> [ServerInterceptor<Rpc_SaveExchangeRateWindowRequest, SwiftProtobuf.Google_Protobuf_Empty>]
+
+  /// - Returns: Interceptors to use when handling 'getExchangeRateWindow'.
+  ///   Defaults to calling `self.makeInterceptors()`.
+  func makeGetExchangeRateWindowInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, Rpc_GetExchangeRateWindowResponse>]
 
   /// - Returns: Interceptors to use when handling 'resetData'.
   ///   Defaults to calling `self.makeInterceptors()`.
@@ -3030,22 +3341,6 @@ internal protocol Rpc_WalletServiceServerInterceptorFactoryProtocol: Sendable {
   /// - Returns: Interceptors to use when handling 'zipDataDir'.
   ///   Defaults to calling `self.makeInterceptors()`.
   func makeZipDataDirInterceptors() -> [ServerInterceptor<Rpc_ZipDataDirRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when handling 'secureKeyValueStoragePut'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSecureKeyValueStoragePutInterceptors() -> [ServerInterceptor<Rpc_SecureKeyValueStoragePutRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when handling 'secureKeyValueStorageGet'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSecureKeyValueStorageGetInterceptors() -> [ServerInterceptor<Rpc_SecureKeyValueStorageGetRequest, Rpc_SecureKeyValueStorageGetResponse>]
-
-  /// - Returns: Interceptors to use when handling 'secureKeyValueStorageDelete'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSecureKeyValueStorageDeleteInterceptors() -> [ServerInterceptor<Rpc_SecureKeyValueStorageDeleteRequest, SwiftProtobuf.Google_Protobuf_Empty>]
-
-  /// - Returns: Interceptors to use when handling 'secureKeyValueStorageWipe'.
-  ///   Defaults to calling `self.makeInterceptors()`.
-  func makeSecureKeyValueStorageWipeInterceptors() -> [ServerInterceptor<SwiftProtobuf.Google_Protobuf_Empty, SwiftProtobuf.Google_Protobuf_Empty>]
 }
 
 internal enum Rpc_WalletServiceServerMetadata {
@@ -3053,9 +3348,7 @@ internal enum Rpc_WalletServiceServerMetadata {
     name: "WalletService",
     fullName: "rpc.WalletService",
     methods: [
-      Rpc_WalletServiceServerMetadata.Methods.setupSecurityCardV2,
       Rpc_WalletServiceServerMetadata.Methods.signMessageSecurityCard,
-      Rpc_WalletServiceServerMetadata.Methods.signMessageSecurityCardV2,
       Rpc_WalletServiceServerMetadata.Methods.pairRequestChallenge,
       Rpc_WalletServiceServerMetadata.Methods.pairSignAndSubmitChallenge,
       Rpc_WalletServiceServerMetadata.Methods.startDiagnosticSession,
@@ -3065,44 +3358,37 @@ internal enum Rpc_WalletServiceServerMetadata {
       Rpc_WalletServiceServerMetadata.Methods.signAndBroadcastSweepTx,
       Rpc_WalletServiceServerMetadata.Methods.startChallengeSetup,
       Rpc_WalletServiceServerMetadata.Methods.finishRecoveryCodeSetup,
-      Rpc_WalletServiceServerMetadata.Methods.populateEncryptedMuunKey,
+      Rpc_WalletServiceServerMetadata.Methods.populateEncryptedCosignerKey,
       Rpc_WalletServiceServerMetadata.Methods.save,
       Rpc_WalletServiceServerMetadata.Methods.get,
       Rpc_WalletServiceServerMetadata.Methods.delete,
       Rpc_WalletServiceServerMetadata.Methods.saveBatch,
       Rpc_WalletServiceServerMetadata.Methods.getBatch,
       Rpc_WalletServiceServerMetadata.Methods.getByPrefix,
-      Rpc_WalletServiceServerMetadata.Methods.getSecurityCardsMarketplace,
       Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardsCountries,
+      Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardsCountriesByProvider,
       Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardsMarketplaceByCountry,
       Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardDetail,
       Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardFullSpecs,
+      Rpc_WalletServiceServerMetadata.Methods.fetchSecurityCardShippingMethods,
+      Rpc_WalletServiceServerMetadata.Methods.refreshSecurityCardsMarketplaceCards,
+      Rpc_WalletServiceServerMetadata.Methods.refreshSecurityCardsMarketplacePrices,
+      Rpc_WalletServiceServerMetadata.Methods.saveSecurityCardsMarketplaceControlPlane,
       Rpc_WalletServiceServerMetadata.Methods.generateEmergencyKitPDF,
+      Rpc_WalletServiceServerMetadata.Methods.runDueBackgroundActions,
+      Rpc_WalletServiceServerMetadata.Methods.saveLightningServerPublicKey,
+      Rpc_WalletServiceServerMetadata.Methods.getLightningServerPublicKey,
+      Rpc_WalletServiceServerMetadata.Methods.saveExchangeRateWindow,
+      Rpc_WalletServiceServerMetadata.Methods.getExchangeRateWindow,
       Rpc_WalletServiceServerMetadata.Methods.resetData,
       Rpc_WalletServiceServerMetadata.Methods.zipDataDir,
-      Rpc_WalletServiceServerMetadata.Methods.secureKeyValueStoragePut,
-      Rpc_WalletServiceServerMetadata.Methods.secureKeyValueStorageGet,
-      Rpc_WalletServiceServerMetadata.Methods.secureKeyValueStorageDelete,
-      Rpc_WalletServiceServerMetadata.Methods.secureKeyValueStorageWipe,
     ]
   )
 
   internal enum Methods {
-    internal static let setupSecurityCardV2 = GRPCMethodDescriptor(
-      name: "SetupSecurityCardV2",
-      path: "/rpc.WalletService/SetupSecurityCardV2",
-      type: GRPCCallType.unary
-    )
-
     internal static let signMessageSecurityCard = GRPCMethodDescriptor(
       name: "SignMessageSecurityCard",
       path: "/rpc.WalletService/SignMessageSecurityCard",
-      type: GRPCCallType.unary
-    )
-
-    internal static let signMessageSecurityCardV2 = GRPCMethodDescriptor(
-      name: "SignMessageSecurityCardV2",
-      path: "/rpc.WalletService/SignMessageSecurityCardV2",
       type: GRPCCallType.unary
     )
 
@@ -3160,9 +3446,9 @@ internal enum Rpc_WalletServiceServerMetadata {
       type: GRPCCallType.unary
     )
 
-    internal static let populateEncryptedMuunKey = GRPCMethodDescriptor(
-      name: "PopulateEncryptedMuunKey",
-      path: "/rpc.WalletService/PopulateEncryptedMuunKey",
+    internal static let populateEncryptedCosignerKey = GRPCMethodDescriptor(
+      name: "PopulateEncryptedCosignerKey",
+      path: "/rpc.WalletService/PopulateEncryptedCosignerKey",
       type: GRPCCallType.unary
     )
 
@@ -3202,15 +3488,15 @@ internal enum Rpc_WalletServiceServerMetadata {
       type: GRPCCallType.unary
     )
 
-    internal static let getSecurityCardsMarketplace = GRPCMethodDescriptor(
-      name: "GetSecurityCardsMarketplace",
-      path: "/rpc.WalletService/GetSecurityCardsMarketplace",
-      type: GRPCCallType.unary
-    )
-
     internal static let fetchSecurityCardsCountries = GRPCMethodDescriptor(
       name: "FetchSecurityCardsCountries",
       path: "/rpc.WalletService/FetchSecurityCardsCountries",
+      type: GRPCCallType.unary
+    )
+
+    internal static let fetchSecurityCardsCountriesByProvider = GRPCMethodDescriptor(
+      name: "FetchSecurityCardsCountriesByProvider",
+      path: "/rpc.WalletService/FetchSecurityCardsCountriesByProvider",
       type: GRPCCallType.unary
     )
 
@@ -3232,9 +3518,63 @@ internal enum Rpc_WalletServiceServerMetadata {
       type: GRPCCallType.unary
     )
 
+    internal static let fetchSecurityCardShippingMethods = GRPCMethodDescriptor(
+      name: "FetchSecurityCardShippingMethods",
+      path: "/rpc.WalletService/FetchSecurityCardShippingMethods",
+      type: GRPCCallType.unary
+    )
+
+    internal static let refreshSecurityCardsMarketplaceCards = GRPCMethodDescriptor(
+      name: "RefreshSecurityCardsMarketplaceCards",
+      path: "/rpc.WalletService/RefreshSecurityCardsMarketplaceCards",
+      type: GRPCCallType.unary
+    )
+
+    internal static let refreshSecurityCardsMarketplacePrices = GRPCMethodDescriptor(
+      name: "RefreshSecurityCardsMarketplacePrices",
+      path: "/rpc.WalletService/RefreshSecurityCardsMarketplacePrices",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveSecurityCardsMarketplaceControlPlane = GRPCMethodDescriptor(
+      name: "SaveSecurityCardsMarketplaceControlPlane",
+      path: "/rpc.WalletService/SaveSecurityCardsMarketplaceControlPlane",
+      type: GRPCCallType.unary
+    )
+
     internal static let generateEmergencyKitPDF = GRPCMethodDescriptor(
       name: "GenerateEmergencyKitPDF",
       path: "/rpc.WalletService/GenerateEmergencyKitPDF",
+      type: GRPCCallType.unary
+    )
+
+    internal static let runDueBackgroundActions = GRPCMethodDescriptor(
+      name: "RunDueBackgroundActions",
+      path: "/rpc.WalletService/RunDueBackgroundActions",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveLightningServerPublicKey = GRPCMethodDescriptor(
+      name: "SaveLightningServerPublicKey",
+      path: "/rpc.WalletService/SaveLightningServerPublicKey",
+      type: GRPCCallType.unary
+    )
+
+    internal static let getLightningServerPublicKey = GRPCMethodDescriptor(
+      name: "GetLightningServerPublicKey",
+      path: "/rpc.WalletService/GetLightningServerPublicKey",
+      type: GRPCCallType.unary
+    )
+
+    internal static let saveExchangeRateWindow = GRPCMethodDescriptor(
+      name: "SaveExchangeRateWindow",
+      path: "/rpc.WalletService/SaveExchangeRateWindow",
+      type: GRPCCallType.unary
+    )
+
+    internal static let getExchangeRateWindow = GRPCMethodDescriptor(
+      name: "GetExchangeRateWindow",
+      path: "/rpc.WalletService/GetExchangeRateWindow",
       type: GRPCCallType.unary
     )
 
@@ -3247,30 +3587,6 @@ internal enum Rpc_WalletServiceServerMetadata {
     internal static let zipDataDir = GRPCMethodDescriptor(
       name: "ZipDataDir",
       path: "/rpc.WalletService/ZipDataDir",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStoragePut = GRPCMethodDescriptor(
-      name: "SecureKeyValueStoragePut",
-      path: "/rpc.WalletService/SecureKeyValueStoragePut",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageGet = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageGet",
-      path: "/rpc.WalletService/SecureKeyValueStorageGet",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageDelete = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageDelete",
-      path: "/rpc.WalletService/SecureKeyValueStorageDelete",
-      type: GRPCCallType.unary
-    )
-
-    internal static let secureKeyValueStorageWipe = GRPCMethodDescriptor(
-      name: "SecureKeyValueStorageWipe",
-      path: "/rpc.WalletService/SecureKeyValueStorageWipe",
       type: GRPCCallType.unary
     )
   }

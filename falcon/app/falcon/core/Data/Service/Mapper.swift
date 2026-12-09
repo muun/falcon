@@ -56,7 +56,7 @@ extension CreateFirstSessionOkJson: ModelConvertible {
         return CreateFirstSessionOk(
             user: user,
             cosigningPublicKey: cosigningPublicKey.toModel(),
-            swapServerPublicKey: swapServerPublicKey.toModel()
+            lightningServerPublicKey: lightningServerPublicKey.toModel()
         )
     }
 
@@ -596,7 +596,7 @@ extension PublicKeySet: APIConvertible {
         return PublicKeySetJson(
             basePublicKey: basePublicKey.toJson(),
             baseCosigningPublicKey: baseCosigningPublicKey?.toJson(),
-            baseSwapServerPublicKey: baseSwapServerPublicKey?.toJson(),
+            lightningServerPublicKey: lightningServerPublicKey?.toJson(),
             externalPublicKeyIndices: externalPublicKeyIndices?.toJson()
         )
     }
@@ -609,7 +609,7 @@ extension PublicKeySetJson: ModelConvertible {
         return PublicKeySet(
             basePublicKey: basePublicKey.toModel(),
             baseCosigningPublicKey: baseCosigningPublicKey?.toModel(),
-            baseSwapServerPublicKey: baseSwapServerPublicKey?.toModel(),
+            lightningServerPublicKey: lightningServerPublicKey?.toModel(),
             externalPublicKeyIndices: externalPublicKeyIndices?.toModel()
         )
     }
@@ -1497,44 +1497,181 @@ extension Array: APIConvertible where Element: APIConvertible {
     }
 }
 
-extension Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse: ModelConvertible {
+extension Rpc_ExchangeRateWindow: ModelConvertible {
 
-    // The proto now exposes per-card prices, per-country shipping, themed
-    // colors and specs. The current UI still consumes the legacy flat shape,
-    // so we derive it here: provider price/currency from the first card, and
-    // shipping from the first estimated group. Per-card pricing, dark theme,
-    // specs and tag rendering are ignored until the UI is redesigned.
-    func toModel() -> [SecurityCardProvider] {
-        return providers.map { provider in
-            let firstCard = provider.securityCards.first
-            let firstShipping = provider.estimatedShippingPrices.first
-            // Known limitations, acceptable while this data is mocked:
-            // - amounts are parsed String -> Double, so later `Decimal(price)` carries binary
-            //   float imprecision. The fix is to keep them Decimal from here (the JSON is a
-            //   String).
-            // - currencyCode is "" when a provider has no cards; the price formatter then
-            //   defaults to fiat instead of surfacing the missing currency.
-            let price = firstCard.flatMap { Double($0.cardCost.amount) } ?? 0
-            let shippingCost = firstShipping.flatMap { Double($0.price.amount) } ?? 0
-            let currencyCode = firstCard?.cardCost.currencyCode ?? ""
+    func toModel() -> ExchangeRateWindow {
+        ExchangeRateWindow(
+            id: Int(windowID),
+            fetchDate: Date(timeIntervalSince1970: Double(fetchDateInMillis) / 1000),
+            rates: rates
+        )
+    }
+}
 
-            return SecurityCardProvider(
-                name: provider.name,
-                colorHex: provider.lightTheme.primaryColor,
-                siteUrl: URL(string: provider.siteURL),
-                price: price,
-                shippingCost: shippingCost,
-                currencyCode: currencyCode,
-                cards: provider.securityCards.map { card in
-                    SecurityCard(
-                        imageName: "sc_\(card.id)",
-                        stock: card.tag == "OUT_OF_STOCK" ? 0 : 1
-                    )
-                }
+extension Rpc_SCMCountriesResponse: ModelConvertible {
+
+    func toModel() -> [String] {
+        countries.map { $0.code }
+    }
+}
+
+extension Rpc_SCMMarketplaceResponse {
+
+    func toModel() throws -> [MarketplaceSecurityCardProvider] {
+        try providers.map { provider in
+            MarketplaceSecurityCardProvider(
+                uuid: provider.provider.uuid,
+                name: provider.provider.name,
+                siteURL: try provider.provider.toSiteURL(),
+                lightTheme: provider.provider.lightTheme.toModel(),
+                darkTheme: provider.provider.darkTheme.toModel(),
+                cards: provider.cards.map { $0.toModel() },
+                cardPrice: try provider.cardPrice.toModel(),
+                estimatedShippingPrice: try provider.estimatedShippingPrice.toModel()
             )
         }
     }
+}
 
+extension Rpc_SCMCardDetailResponse {
+
+    func toModel() throws -> SecurityCardDetail {
+        SecurityCardDetail(
+            provider: SecurityCardDetail.Provider(
+                uuid: provider.provider.uuid,
+                name: provider.provider.name,
+                siteURL: try provider.provider.toSiteURL(),
+                lightTheme: provider.provider.lightTheme.toModel(),
+                darkTheme: provider.provider.darkTheme.toModel(),
+                shippingCountryCode: provider.shippingCountry.code,
+                minShippingTimeDays: Int(provider.minShippingTimeDays),
+                maxShippingTimeDays: Int(provider.maxShippingTimeDays),
+                estimatedShippingPrice: try provider.estimatedShippingPrice.toModel(),
+                cardPrice: try provider.cardPrice.toModel()
+            ),
+            card: SecurityCardDetail.Card(
+                uuid: card.uuid,
+                sku: card.sku,
+                imageURL: card.imageURL,
+                hasStock: card.hasStock_p,
+                material: card.material.toModel()
+            )
+        )
+    }
+}
+
+extension Rpc_SCMFullSpecsResponse {
+
+    func toModel() throws -> SecurityCardFullSpecs {
+        SecurityCardFullSpecs(
+            provider: SecurityCardFullSpecs.Provider(
+                uuid: provider.provider.uuid,
+                name: provider.provider.name,
+                siteURL: try provider.provider.toSiteURL(),
+                lightTheme: provider.provider.lightTheme.toModel(),
+                darkTheme: provider.provider.darkTheme.toModel(),
+                shippingCountryCode: provider.shippingCountry.code,
+                minShippingTimeDays: Int(provider.minShippingTimeDays),
+                maxShippingTimeDays: Int(provider.maxShippingTimeDays)
+            ),
+            card: SecurityCardFullSpecs.Card(
+                uuid: card.card.uuid,
+                sku: card.card.sku,
+                imageURL: card.card.imageURL,
+                hasStock: card.card.hasStock_p,
+                widthMm: card.widthMm,
+                heightMm: card.heightMm,
+                material: card.card.material.toModel(),
+                thicknessMm: card.thicknessMm,
+                weightGrams: card.weightGrams,
+                secureElement: card.secureElement.toModel()
+            )
+        )
+    }
+}
+
+extension Rpc_SCMBitcoinAmount {
+
+    func toModel() throws -> CardPrice {
+        guard hasInInputCurrency,
+              let amount = Decimal(
+                  string: inInputCurrency.amount,
+                  locale: Locale(identifier: "en_US_POSIX")
+              ) else {
+            Logger.log(.err, "Invalid SCMBitcoinAmount: amount=\"\(inInputCurrency.amount)\"")
+            throw MuunError(ServiceError.defaultError)
+        }
+        return CardPrice(
+            amount: amount,
+            currencyCode: inInputCurrency.currencyCode,
+            amountInSats: inSat
+        )
+    }
+}
+
+extension Rpc_SCMProvider {
+
+    func toSiteURL() throws -> URL {
+        guard !siteURL.isEmpty, let url = URL(string: siteURL) else {
+            Logger.log(.err, "Invalid SCMProvider: siteUrl=\"\(siteURL)\"")
+            throw MuunError(ServiceError.defaultError)
+        }
+        return url
+    }
+}
+
+extension Rpc_SCMProviderTheme {
+
+    func toModel() -> SecurityCardProviderTheme {
+        SecurityCardProviderTheme(
+            primaryColorHex: primaryColorHex,
+            surfaceColorHex: surfaceColorHex
+        )
+    }
+}
+
+extension Rpc_SCMCard {
+
+    func toModel() -> MarketplaceSecurityCard {
+        MarketplaceSecurityCard(
+            uuid: uuid,
+            sku: sku,
+            imageURL: imageURL,
+            hasStock: hasStock_p
+        )
+    }
+}
+
+extension Rpc_SCMCardMaterial {
+
+    func toModel() -> SecurityCardMaterial {
+        switch self {
+        case .plastic:
+            return .plastic
+        case .metal:
+            return .metal
+        case .UNRECOGNIZED:
+            return .unknown
+        }
+    }
+}
+
+extension Rpc_SCMSecureElement {
+
+    func toModel() -> SecurityCardSecureElement {
+        switch self {
+        case .eal5:
+            return .eal5
+        case .eal5Plus:
+            return .eal5Plus
+        case .eal6:
+            return .eal6
+        case .eal6Plus:
+            return .eal6Plus
+        case .UNRECOGNIZED:
+            return .unknown
+        }
+    }
 }
 
 // swiftlint:enable cyclomatic_complexity

@@ -46,20 +46,16 @@ Publish a Dogfood app, pointing to production by default.
   - INDIVIDUAL_API_KEY_ID: API key ID
   - FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD: App-specific password
 
+  Optional environment variables:
+  - DOGFOOD_CHANGELOG: Custom 'What to Test' notes shown to internal testers.
+    If unset, falls back to recent falcon/libwallet commit subjects.
+
   CI environment variables (set by infra team, rotated annually on certificate
   expiration):
   - distribution_notifications_mobileprovision_base64
   - distribution_mobileprovision_base64
   - apple_distribution_muun_cert_base64
   - apple_distribution_muun_cert_password
-
-### ios dev
-
-```sh
-[bundle exec] fastlane ios dev
-```
-
-publish to testflight dev
 
 ### ios upload_crashlytics
 
@@ -68,14 +64,6 @@ publish to testflight dev
 ```
 
 Upload symbols to crashlytics
-
-### ios regtest
-
-```sh
-[bundle exec] fastlane ios regtest
-```
-
-set regtest as env
 
 ### ios refresh_dsyms
 

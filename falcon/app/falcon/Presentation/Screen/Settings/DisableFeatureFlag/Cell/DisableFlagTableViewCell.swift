@@ -59,6 +59,8 @@ final class DisableFlagTableViewCell: UITableViewCell {
         descriptionLabel.translatesAutoresizingMaskIntoConstraints = false
         descriptionLabel.numberOfLines = 0
         toggleButton.translatesAutoresizingMaskIntoConstraints = false
+        toggleButton.setContentHuggingPriority(.required, for: .horizontal)
+        toggleButton.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         contentView.addSubview(nameLabel)
         contentView.addSubview(descriptionLabel)
@@ -79,18 +81,18 @@ final class DisableFlagTableViewCell: UITableViewCell {
                 equalTo: contentView.bottomAnchor,
                 constant: -.closeSpacing
             ),
+            nameLabel.trailingAnchor.constraint(
+                equalTo: toggleButton.leadingAnchor,
+                constant: -.closeSpacing
+            ),
+            descriptionLabel.trailingAnchor.constraint(
+                equalTo: toggleButton.leadingAnchor,
+                constant: -.closeSpacing
+            ),
             toggleButton.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
             toggleButton.trailingAnchor.constraint(
                 equalTo: contentView.trailingAnchor,
                 constant: -.closeSpacing
-            ),
-            toggleButton.leadingAnchor.constraint(
-                greaterThanOrEqualTo: descriptionLabel.trailingAnchor,
-                constant: .closeSpacing
-            ),
-            toggleButton.leadingAnchor.constraint(
-                greaterThanOrEqualTo: nameLabel.trailingAnchor,
-                constant: .closeSpacing
             )
         ])
     }
@@ -106,12 +108,13 @@ final class DisableFlagTableViewCell: UITableViewCell {
 
     func setUp(flag: FeatureFlags, isOn: Bool) {
         self.flag = flag
-        self.nameLabel.text = flag.rawValue
         self.toggleButton.isOn = isOn
-        if case let .overridable(humanReadableDescription, _) = flag.overrideMetadata {
-            self.descriptionLabel.text = humanReadableDescription
+        if case let .overridable(title, description, _) = flag.overrideMetadata {
+            self.nameLabel.text = title
+            self.descriptionLabel.text = description
         } else {
             // It should not be executed, all the flags are overridable at this point.
+            self.nameLabel.text = flag.rawValue
             self.descriptionLabel.text = ""
         }
     }

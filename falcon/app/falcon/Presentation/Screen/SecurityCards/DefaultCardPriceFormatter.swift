@@ -14,9 +14,17 @@ struct FormattedCardPrice {
 }
 
 protocol CardPriceFormatter: AnyObject {
-    func formattedPrice(for provider: SecurityCardProvider, showBTC: Bool) -> FormattedCardPrice?
-    /// Formats an arbitrary amount in the given currency. When `showBTC` is true it
-    /// converts using the current exchange-rate window, returning nil if it's unavailable.
+    /// Formats a card price plus its shipping cost. When `showBTC` is true both are
+    /// rendered in BTC using the satoshi amounts libwallet returns.
+    func formatted(
+        cardPrice: CardPrice,
+        shippingPrice: CardPrice,
+        showBTC: Bool
+    ) -> FormattedCardPrice
+    /// Formats a single card price, either in its fiat currency or in BTC (from sats).
+    func format(_ price: CardPrice, showBTC: Bool) -> String
+    /// Formats an arbitrary fiat amount. When `showBTC` is true it converts using the
+    /// current exchange-rate window, returning nil if it's unavailable.
     func format(_ amount: Decimal, currencyCode: String, showBTC: Bool) -> String?
 }
 
@@ -28,22 +36,22 @@ final class DefaultCardPriceFormatter: CardPriceFormatter {
         self.exchangeRateRepository = exchangeRateRepository
     }
 
-    func formattedPrice(
-        for provider: SecurityCardProvider,
+    func formatted(
+        cardPrice: CardPrice,
+        shippingPrice: CardPrice,
         showBTC: Bool
-    ) -> FormattedCardPrice? {
-        let code = provider.currencyCode
-        guard
-            let price = format(Decimal(provider.price), currencyCode: code, showBTC: showBTC),
-            let shipping = format(
-                Decimal(provider.shippingCost),
-                currencyCode: code,
-                showBTC: showBTC
-            )
-        else {
-            return nil
+    ) -> FormattedCardPrice {
+        FormattedCardPrice(
+            price: format(cardPrice, showBTC: showBTC),
+            shipping: format(shippingPrice, showBTC: showBTC)
+        )
+    }
+
+    func format(_ price: CardPrice, showBTC: Bool) -> String {
+        if showBTC {
+            return Satoshis(value: price.amountInSats).toBTC().toAmountPlusCode()
         }
-        return FormattedCardPrice(price: price, shipping: shipping)
+        return MonetaryAmount(amount: price.amount, currency: price.currencyCode).toAmountPlusCode()
     }
 
     func format(_ amount: Decimal, currencyCode: String, showBTC: Bool) -> String? {

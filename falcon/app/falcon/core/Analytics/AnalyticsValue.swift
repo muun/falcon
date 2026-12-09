@@ -50,3 +50,9 @@ extension ErrorClassification: AnalyticsValue {
         rawValue
     }
 }
+
+extension TraceOutcome: AnalyticsValue {
+    var trackingValue: String {
+        rawValue
+    }
+}

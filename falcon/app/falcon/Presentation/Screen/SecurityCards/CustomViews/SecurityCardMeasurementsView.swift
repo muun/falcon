@@ -30,9 +30,15 @@ final class SecurityCardMeasurementsView: UIView {
         static let lineExpandDelay: TimeInterval = 0.2
         static let cardScaleDuration: TimeInterval = 0.2
         static let cardScaleDelay: TimeInterval = 0.15
+        /// Standard credit-card aspect (ISO/IEC 7810 ID-1). Fixed since the card
+        /// image now loads asynchronously from a remote URL.
+        static let cardHeightToWidthRatio: CGFloat = 0.63
+        /// The entrance animation is disabled by design for now. The code is
+        /// kept behind this flag in case it comes back.
+        static let isAnimationEnabled = false
     }
 
-    private let cardImageView = UIImageView()
+    private let cardImageView = MuunImageView()
     private let heightLineView = UIView()
     private let widthLineView = UIView()
     private let heightDimensionLabel = UILabel()
@@ -41,7 +47,6 @@ final class SecurityCardMeasurementsView: UIView {
 
     private var heightLineConstraint: NSLayoutConstraint!
     private var widthLineConstraint: NSLayoutConstraint!
-    private var cardImageHeightConstraint: NSLayoutConstraint?
 
     private var didAnimate = false
 
@@ -56,9 +61,8 @@ final class SecurityCardMeasurementsView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(imageName: String, heightMm: String, widthMm: String, color: UIColor) {
-        cardImageView.image = UIImage(named: imageName)
-        applyCardImageAspect()
+    func configure(imageURL: String, heightMm: String, widthMm: String, color: UIColor) {
+        cardImageView.downloadImage(link: imageURL)
         heightDimensionLabel.text = L10n.SecurityCardFullSpecsViewController.heightFormat(heightMm)
         widthDimensionLabel.text = L10n.SecurityCardFullSpecsViewController.mmFormat(widthMm)
         heightLineView.backgroundColor = color
@@ -67,7 +71,7 @@ final class SecurityCardMeasurementsView: UIView {
     }
 
     func animateIn() {
-        guard !didAnimate else { return }
+        guard Constants.isAnimationEnabled, !didAnimate else { return }
         didAnimate = true
         layoutIfNeeded()
         let targetHeight = cardImageView.bounds.height * Constants.heightLineRatio
@@ -112,32 +116,35 @@ final class SecurityCardMeasurementsView: UIView {
         NSLayoutConstraint.activate([
             cardImageView.topAnchor.constraint(equalTo: topAnchor),
             cardImageView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            cardImageView.trailingAnchor.constraint(equalTo: trailingAnchor)
+            cardImageView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            cardImageView.heightAnchor.constraint(
+                equalTo: cardImageView.widthAnchor,
+                multiplier: Constants.cardHeightToWidthRatio
+            )
         ])
-    }
-
-    /// Constrains the imageView height to the image's own aspect ratio, so
-    /// .scaleAspectFit leaves no empty top/bottom margins (which would let the
-    /// measurement lines overshoot the visible card).
-    private func applyCardImageAspect() {
-        guard let aspect = cardImageView.image.map({ $0.size.width / $0.size.height }) else {
-            return
+        if !Constants.isAnimationEnabled {
+            cardImageView.transform = CGAffineTransform(
+                scaleX: Constants.cardImageScale,
+                y: Constants.cardImageScale
+            )
         }
-        cardImageHeightConstraint?.isActive = false
-        let constraint = cardImageView.heightAnchor.constraint(
-            equalTo: cardImageView.widthAnchor,
-            multiplier: 1.0 / aspect
-        )
-        constraint.isActive = true
-        cardImageHeightConstraint = constraint
     }
 
     private func setupHeightRuler() {
-        heightLineView.alpha = 0
+        heightLineView.alpha = Constants.isAnimationEnabled ? 0 : 1
         heightLineView.translatesAutoresizingMaskIntoConstraints = false
         addSubview(heightLineView)
 
-        heightLineConstraint = heightLineView.heightAnchor.constraint(equalToConstant: 0)
+        // The animation grows the line from zero; without it the line just
+        // tracks the scaled card size.
+        if Constants.isAnimationEnabled {
+            heightLineConstraint = heightLineView.heightAnchor.constraint(equalToConstant: 0)
+        } else {
+            heightLineConstraint = heightLineView.heightAnchor.constraint(
+                equalTo: cardImageView.heightAnchor,
+                multiplier: Constants.heightLineRatio
+            )
+        }
         NSLayoutConstraint.activate([
             heightLineView.widthAnchor.constraint(equalToConstant: Constants.lineThickness),
             heightLineView.leadingAnchor.constraint(
@@ -152,7 +159,7 @@ final class SecurityCardMeasurementsView: UIView {
         heightDimensionLabel.textColor = MuunTheme.Color.Text.bodySecondary
         heightDimensionLabel.numberOfLines = 2
         heightDimensionLabel.textAlignment = .center
-        heightDimensionLabel.alpha = 0
+        heightDimensionLabel.alpha = Constants.isAnimationEnabled ? 0 : 1
         heightDimensionLabel.translatesAutoresizingMaskIntoConstraints = false
         addSubview(heightDimensionLabel)
         NSLayoutConstraint.activate([
@@ -181,11 +188,18 @@ final class SecurityCardMeasurementsView: UIView {
     }
 
     private func setupWidthRuler() {
-        widthLineView.alpha = 0
+        widthLineView.alpha = Constants.isAnimationEnabled ? 0 : 1
         widthLineView.translatesAutoresizingMaskIntoConstraints = false
         addSubview(widthLineView)
 
-        widthLineConstraint = widthLineView.widthAnchor.constraint(equalToConstant: 0)
+        if Constants.isAnimationEnabled {
+            widthLineConstraint = widthLineView.widthAnchor.constraint(equalToConstant: 0)
+        } else {
+            widthLineConstraint = widthLineView.widthAnchor.constraint(
+                equalTo: cardImageView.widthAnchor,
+                multiplier: Constants.widthLineRatio
+            )
+        }
         NSLayoutConstraint.activate([
             widthLineView.heightAnchor.constraint(equalToConstant: Constants.lineThickness),
             widthLineView.centerXAnchor.constraint(equalTo: centerXAnchor),
@@ -198,7 +212,7 @@ final class SecurityCardMeasurementsView: UIView {
 
         widthDimensionLabel.font = Constant.Fonts.system(size: .notice)
         widthDimensionLabel.textColor = MuunTheme.Color.Text.bodySecondary
-        widthDimensionLabel.alpha = 0
+        widthDimensionLabel.alpha = Constants.isAnimationEnabled ? 0 : 1
         widthDimensionLabel.translatesAutoresizingMaskIntoConstraints = false
         addSubview(widthDimensionLabel)
         NSLayoutConstraint.activate([
@@ -229,7 +243,7 @@ final class SecurityCardMeasurementsView: UIView {
 
     private func makeCap(horizontal: Bool) -> UIView {
         let cap = UIView()
-        cap.alpha = 0
+        cap.alpha = Constants.isAnimationEnabled ? 0 : 1
         cap.translatesAutoresizingMaskIntoConstraints = false
         if horizontal {
             cap.widthAnchor.constraint(equalToConstant: Constants.capLength).isActive = true

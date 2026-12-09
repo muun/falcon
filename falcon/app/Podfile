@@ -10,21 +10,7 @@ target 'Muun' do
   use_frameworks! :linkage => :static
   platform :ios, $app_deployment_target
 
-  # This dependencies are fixed at core.podspec
-  # Firebase
-  pod 'Firebase/Core'
-  pod 'Firebase/Messaging'
-  pod 'Firebase/Analytics'
-  pod 'Firebase/Crashlytics', '10.24.0'
-
-  # GoogleDrive
-  pod 'GoogleSignIn', '7.1.0'
-  pod 'GoogleAPIClientForREST/Drive', '3.5.1'
-  pod 'SwiftLint', '0.50.1' # Keep in mind you will need to modify swiftlint.yml
-  pod 'SwiftGen', '~> 6.0'
-
   # core
-  pod 'Dip', '7.0.1'
   pod 'GRDB.swift', '4.14.0'
   pod 'RxGRDB', '0.18.0'
   pod 'RxSwift', '5.0.1'
@@ -37,13 +23,6 @@ target 'Muun' do
   target 'falconUITests' do
       inherit! :complete
   end
-
-end
-
-target 'falconPushNotifications' do
-  use_frameworks! :linkage => :static
-  pod 'FirebaseCrashlytics'
-  pod 'Firebase'
 
 end
 

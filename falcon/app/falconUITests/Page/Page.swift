@@ -18,11 +18,11 @@ class Page {
     }
 
     func wait(_ timeout: TimeInterval = 4) {
-        XCTAssertTrue(element.waitForExistence(timeout: timeout), "Wait for existence of \(element.description)")
+        XCTAssertTrue(element.waitToExist(timeout: timeout), "Wait for existence of \(element.description)")
     }
 
     func exists(timeout: TimeInterval = 4) -> Bool {
-        return element.waitForExistence(timeout: timeout)
+        return element.waitToExist(timeout: timeout)
     }
 
     func wait(_ timeout: TimeInterval = 1, condition: String, until: @autoclosure () -> Bool) {

@@ -27,7 +27,7 @@ final class VerifyRecoveryCodePage: UIElementPage<UIElements.Pages.VerifyRecover
     }
 
     func isInvalid() -> Bool {
-        return errorLabel.waitForExistence(timeout: 1)
+        return errorLabel.waitToExist(timeout: 1)
     }
 
     func touchContinueButton() -> ConfirmRecoveryCodePage {

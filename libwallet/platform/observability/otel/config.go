@@ -1,8 +1,6 @@
 package otel
 
 import (
-	"os"
-
 	"go.opentelemetry.io/otel/attribute"
 )
 
@@ -32,7 +30,7 @@ type Config struct {
 	ExtraAttrs []attribute.KeyValue
 }
 
-// newConfig builds a Config from the environment:
+// NewConfigFromMap builds a Config from the environment values provided in a map:
 //
 //	ServiceName: "libwallet"
 //	APIKey: env["HONEYCOMB_KEY"]
@@ -43,13 +41,18 @@ type Config struct {
 //	ExtraAttrs["variant"]: env["VARIANT"]
 //	ExtraAttrs["ci_run_id"]: env["CI_RUN_ID"]
 //	ExtraAttrs["git_branch"]: env["GIT_BRANCH"]
-func newConfig(env envSupplier) Config {
-	return Config{
+func NewConfigFromMap(env map[string]string) *Config {
+	endpoint := env["HONEYCOMB_ENDPOINT"]
+	if endpoint == "" {
+		endpoint = defaultEndpoint
+	}
+
+	return &Config{
 		ServiceName:       defaultServiceName,
-		HoneycombAPIKey:   env.getStringEnv("HONEYCOMB_KEY", ""),
-		HoneycombDataset:  env.getStringEnv("ENV", ""),
-		HoneycombEndpoint: env.getStringEnv("HONEYCOMB_ENDPOINT", defaultEndpoint),
-		LogSpans:          env.getStringEnv("CI", "") != "true",
+		HoneycombAPIKey:   env["HONEYCOMB_KEY"],
+		HoneycombDataset:  env["ENV"],
+		HoneycombEndpoint: endpoint,
+		LogSpans:          env["CI"] != "true",
 		ExtraAttrs: buildExtraAttrs(env, map[string]string{
 			"pod":        "HOSTNAME",
 			"variant":    "VARIANT",
@@ -59,52 +62,54 @@ func newConfig(env envSupplier) Config {
 	}
 }
 
-// NewConfigFromEnv builds a Config from the OS environment.
-func NewConfigFromEnv() Config {
-	return newConfig(osEnvSupplier{})
+// NewConfig builds a Config pointing at the default Honeycomb endpoint, with Honeycomb export and
+// span logging off.
+func NewConfig() *Config {
+	return &Config{
+		ServiceName:       defaultServiceName,
+		HoneycombEndpoint: defaultEndpoint,
+	}
 }
 
-// NewConfigFromMap builds a Config from the environment values provided in a map.
-func NewConfigFromMap(values map[string]string) Config {
-	return newConfig(mapEnvSupplier(values))
+// WithHoneycombAPIKey sets the Honeycomb team key. An empty key disables Honeycomb export.
+func (c *Config) WithHoneycombAPIKey(key string) *Config {
+	c.HoneycombAPIKey = key
+	return c
+}
+
+// WithHoneycombDataset sets the Honeycomb Classic dataset. An empty value sends no dataset header.
+func (c *Config) WithHoneycombDataset(dataset string) *Config {
+	c.HoneycombDataset = dataset
+	return c
+}
+
+// WithLogSpans toggles logging spans when they end.
+func (c *Config) WithLogSpans(logSpans bool) *Config {
+	c.LogSpans = logSpans
+	return c
+}
+
+// WithExtraAttrs appends a tag for each non-empty value to the ones injected into all spans.
+func (c *Config) WithExtraAttrs(extraAttrs map[string]string) *Config {
+	for attrKey, attrValue := range extraAttrs {
+		if attrValue != "" {
+			c.ExtraAttrs = append(c.ExtraAttrs, attribute.String(attrKey, attrValue))
+		}
+	}
+
+	return c
 }
 
 // buildExtraAttrs reads each (attribute name, env var name) pair and emits an attribute
 // for each env var set.
-func buildExtraAttrs(env envSupplier, extraAttrs map[string]string) []attribute.KeyValue {
+func buildExtraAttrs(env map[string]string, extraAttrs map[string]string) []attribute.KeyValue {
 	attrs := make([]attribute.KeyValue, 0, len(extraAttrs))
 
 	for attrKey, envKey := range extraAttrs {
-		if attrValue := env.getStringEnv(envKey, ""); attrValue != "" {
+		if attrValue := env[envKey]; attrValue != "" {
 			attrs = append(attrs, attribute.String(attrKey, attrValue))
 		}
 	}
 
 	return attrs
-}
-
-// envSupplier abstracts over different ways to access environment values.
-type envSupplier interface {
-	// getStringEnv returns env[key] when present, otherwise fallback.
-	getStringEnv(key, fallback string) string
-}
-
-// mapEnvSupplier accesses the environment values present in a map.
-type mapEnvSupplier map[string]string
-
-func (env mapEnvSupplier) getStringEnv(key, fallback string) string {
-	if value, ok := env[key]; ok {
-		return value
-	}
-	return fallback
-}
-
-// osEnvSupplier accesses the environment variables set at the OS level.
-type osEnvSupplier struct{}
-
-func (osEnvSupplier) getStringEnv(key, fallback string) string {
-	if value, ok := os.LookupEnv(key); ok {
-		return value
-	}
-	return fallback
 }

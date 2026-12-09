@@ -23,11 +23,12 @@ final class PayWithMuunViewController: MUBottomSheetViewContainer {
     private let totalValueLabel = UILabel()
     private let providerNameLabel = UILabel()
 
-    init(provider: SecurityCardProvider, orderTotal: Decimal) {
+    init(providerName: String, currencyCode: String, orderTotal: Decimal) {
         super.init(screenNameForLogs: "security_cards_pay_with_muun")
         presenter = PayWithMuunPresenter(
             delegate: self,
-            provider: provider,
+            providerName: providerName,
+            currencyCode: currencyCode,
             orderTotal: orderTotal
         )
     }

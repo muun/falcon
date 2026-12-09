@@ -23,9 +23,11 @@ final class ShareEmergencyKitPage: UIElementPage<UIElements.Pages.EmergencyKit.S
         saveManuallyView.tap()
         confirmSave.mainButtonTap()
 
-        // Hack to tap the copy button on the activity view controller
-        XCUIApplication().cells.element(boundBy: 0).waitForExistence(timeout: 3)
-        XCUIApplication().cells.element(boundBy: 0).tap()
+        // Tap Copy on the activity view controller by label: the share targets before it, like
+        // Preview, move around as the simulator learns which ones get used.
+        let copy = XCUIApplication().cells["Copy"]
+        XCTAssert(copy.waitToExist(timeout: 3), "Copy is missing from the share sheet")
+        copy.tap()
 
         return ActivateEmergencyKitPage()
     }

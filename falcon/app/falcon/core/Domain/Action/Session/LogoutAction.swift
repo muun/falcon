@@ -15,18 +15,21 @@ public class LogoutAction: AsyncAction<Void> {
     private let secureStorage: SecureStorage
     private let databaseCoordinator: DatabaseCoordinator
     private let preferences: Preferences
+    private let exchangeRateWindowRepository: ExchangeRateWindowRepository
 
     init(
         houstonService: HoustonService,
         secureStorage: SecureStorage,
         databaseCoordinator: DatabaseCoordinator,
-        preferences: Preferences
+        preferences: Preferences,
+        exchangeRateWindowRepository: ExchangeRateWindowRepository
     ) {
 
         self.houstonService = houstonService
         self.secureStorage = secureStorage
         self.databaseCoordinator = databaseCoordinator
         self.preferences = preferences
+        self.exchangeRateWindowRepository = exchangeRateWindowRepository
 
         super.init(name: "LogoutAction")
     }
@@ -56,6 +59,10 @@ public class LogoutAction: AsyncAction<Void> {
         } catch {
             Logger.log(error: error)
         }
+
+        // The repository caches the window in memory; drop it so it doesn't
+        // outlive the storage wiped above.
+        exchangeRateWindowRepository.reset()
 
         runCompletable(completable)
     }

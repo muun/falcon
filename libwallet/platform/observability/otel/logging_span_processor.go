@@ -81,7 +81,14 @@ func (p *loggingSpanProcessor) popSpanCtx(span sdktrace.ReadOnlySpan) context.Co
 func (p *loggingSpanProcessor) logSpan(ctx context.Context, span sdktrace.ReadOnlySpan) {
 	level := slog.LevelInfo
 	if span.Status().Code == codes.Error {
-		level = slog.LevelError
+		// The apps report every error line as an error of its own, and a step that fails its
+		// request would be reported once for each span the failure passes through. So only the
+		// request's span logs an error. A step whose request goes on to succeed logs none, and
+		// has to log its own if the failure needs a report.
+		level = slog.LevelWarn
+		if parent := span.Parent(); !parent.IsValid() || parent.IsRemote() {
+			level = slog.LevelError
+		}
 	}
 
 	message := span.Name()

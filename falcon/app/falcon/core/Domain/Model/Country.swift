@@ -17,6 +17,14 @@ extension Country {
     /// Fallback used when no country has been selected yet in onboarding / marketplace.
     static let `default` = Country(code: "AR", name: "Argentina", flag: "🇦🇷")
 
+    // Resolves a country code (e.g. "AR") into its display name and flag.
+    // Returns nil for codes we don't have reference data for.
+    // force_error_handling false-positives on the optional return type below.
+    // swiftlint:disable:next force_error_handling
+    static func from(code: String) -> Country? {
+        all.first { $0.code == code }
+    }
+
     static let all: [Country] = [
         Country(code: "AR", name: "Argentina", flag: "🇦🇷"),
         Country(code: "AU", name: "Australia", flag: "🇦🇺"),

@@ -31,6 +31,15 @@ final class CardPriceCurrencyToggle: Resolver {
         return true
     }
 
+    /// The unit the formatted amounts carry: the fiat display code, or BTC/SAT following
+    /// the user's bitcoin unit preference — resolved through the same path as `format(_:)`.
+    var displayCode: String {
+        if showingBTC {
+            return BitcoinCurrency().displayCode
+        }
+        return GetCurrencyForCode().runDefaultingFiat(code: currencyCode).displayCode
+    }
+
     func format(_ amount: Decimal) -> String {
         formatter.format(amount, currencyCode: currencyCode, showBTC: showingBTC) ?? ""
     }

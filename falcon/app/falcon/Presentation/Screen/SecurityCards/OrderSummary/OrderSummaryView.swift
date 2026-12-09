@@ -11,6 +11,8 @@ import UIKit
 protocol OrderSummaryViewDelegate: AnyObject {
     func didChangeDeliverySpeed(_ speed: DeliveryOption.Speed)
     func didTapCurrencyToggle()
+    func didTapSecurityCard()
+    func didTapEditShipping()
 }
 
 /// Scrollable content of the order summary screen. The screen chrome (halo and pinned
@@ -19,9 +21,7 @@ protocol OrderSummaryViewDelegate: AnyObject {
 final class OrderSummaryView: UIView {
 
     private enum Constants {
-        static let cardImageWidth: CGFloat = 120
-        static let cardImageHeight: CGFloat = 76
-        static let tableCornerRadius: CGFloat = 8
+        static let amountsCrossfadeDuration: TimeInterval = 0.2
     }
 
     weak var delegate: OrderSummaryViewDelegate?
@@ -30,14 +30,21 @@ final class OrderSummaryView: UIView {
 
     // Only the mutable subviews are retained; everything static is built and forgotten.
     private var deliveryPicker: DeliveryMethodPickerView?
-    private var headerTitleLabel: UILabel?
+    private var priceDetailsView: UIView?
     private let priceRow = OrderSummaryItemView()
     private let shippingAndTaxesRow = OrderSummaryItemView()
-    private let totalRow = OrderSummaryItemView()
+    private let totalValueLabel = UILabel()
+    private let totalUnitButton = UIButton(type: .system)
 
     init() {
         super.init(frame: .zero)
         setUpContentStack()
+        // Registered once here: configure(with:) can rebuild the content stack, and
+        // re-adding the action there would stack a second handler on the same button.
+        totalUnitButton.addAction(
+            UIAction { [weak self] _ in self?.delegate?.didTapCurrencyToggle() },
+            for: .touchUpInside
+        )
     }
 
     @available(*, unavailable)
@@ -47,20 +54,19 @@ final class OrderSummaryView: UIView {
 
     func configure(with viewModel: OrderSummaryViewModel) {
         contentStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        contentStack.addArrangedSubview(makeHeader(imageName: viewModel.securityCardImageName))
+        contentStack.addArrangedSubview(makeHeader())
+        contentStack.addArrangedSubview(makeSecurityCardRow(viewModel))
+        contentStack.addArrangedSubview(makeDivider())
+        contentStack.addArrangedSubview(makeShipToRow(viewModel))
+        contentStack.addArrangedSubview(makeDivider())
+        contentStack.addArrangedSubview(makeDeliveryPicker(options: viewModel.options))
+        contentStack.addArrangedSubview(makeDivider())
 
-        if viewModel.hasMultipleDeliverySpeeds {
-            let picker = makeDeliveryPicker(options: viewModel.options)
-            let summaryTitle = makeSummaryTitle()
-            contentStack.addArrangedSubview(picker)
-            contentStack.addArrangedSubview(summaryTitle)
-            // A wider gap drops "Summary" lower; it then sits tight to its table.
-            contentStack.setCustomSpacing(MuunTheme.Spacing.xl3, after: picker)
-            contentStack.setCustomSpacing(MuunTheme.Spacing.xs, after: summaryTitle)
-        }
-
-        contentStack.addArrangedSubview(makeShippingTable(viewModel.shippingDetails))
-        contentStack.addArrangedSubview(makeBreakdownTable())
+        let priceDetailsTitle = makePriceDetailsTitle()
+        contentStack.addArrangedSubview(priceDetailsTitle)
+        contentStack.addArrangedSubview(makePriceDetails())
+        // The title sits tight to its rows.
+        contentStack.setCustomSpacing(MuunTheme.Spacing.xs, after: priceDetailsTitle)
         configureBreakdown(viewModel.breakdown)
     }
 
@@ -68,30 +74,52 @@ final class OrderSummaryView: UIView {
         deliveryPicker?.updateSelection(speed)
     }
 
-    /// The header title's frame in `target`'s coordinates, for the nav bar
-    /// title swap on scroll.
-    func headerTitleFrame(in target: UIView) -> CGRect? {
-        headerTitleLabel.map { $0.convert($0.bounds, to: target) }
+    func configureBreakdown(
+        _ breakdown: OrderSummaryViewModel.BreakdownViewModel,
+        animated: Bool = false
+    ) {
+        let apply = {
+            self.priceRow.configure(
+                label: L10n.OrderSummaryViewController.cardPrice,
+                value: breakdown.price
+            )
+            self.shippingAndTaxesRow.configure(
+                label: L10n.OrderSummaryViewController.shippingAndTaxes,
+                value: breakdown.shippingAndTaxes
+            )
+            self.totalValueLabel.text = breakdown.total
+            self.totalUnitButton.setAttributedTitle(
+                self.underlinedUnit(breakdown.currencyCode),
+                for: .normal
+            )
+        }
+
+        guard animated, let priceDetailsView = priceDetailsView else {
+            apply()
+            return
+        }
+        // Cross-dissolve so only the changed amounts visibly fade.
+        UIView.transition(
+            with: priceDetailsView,
+            duration: Constants.amountsCrossfadeDuration,
+            options: [.transitionCrossDissolve, .allowUserInteraction],
+            animations: apply
+        )
     }
 
-    func configureBreakdown(_ breakdown: OrderSummaryViewModel.BreakdownViewModel) {
-        priceRow.configure(label: L10n.OrderSummaryViewController.cardPrice, value: breakdown.price)
-        shippingAndTaxesRow.configure(
-            label: L10n.OrderSummaryViewController.shippingAndTaxes,
-            value: breakdown.shippingAndTaxes
-        )
-        totalRow.configure(
-            label: L10n.OrderSummaryViewController.total,
-            value: breakdown.total,
-            bold: true
-        )
+    private func underlinedUnit(_ currencyCode: String) -> NSAttributedString {
+        NSAttributedString(string: currencyCode, attributes: [
+            .font: MuunTheme.Font.Body.lgStrong,
+            .foregroundColor: MuunTheme.Color.Text.bodySecondary,
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ])
     }
 
     // MARK: - Building blocks
 
     private func setUpContentStack() {
         contentStack.axis = .vertical
-        contentStack.spacing = MuunTheme.Spacing.lg
+        contentStack.spacing = MuunTheme.Spacing.xl
         contentStack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(contentStack)
         NSLayoutConstraint.activate([
@@ -102,14 +130,13 @@ final class OrderSummaryView: UIView {
         ])
     }
 
-    /// Title + subtitle on the left, card on the right (prototype's ScreenHeader).
-    private func makeHeader(imageName: String) -> UIView {
+    /// Title + subtitle, full width (prototype's ScreenHeader).
+    private func makeHeader() -> UIView {
         let titleLabel = UILabel()
         titleLabel.font = MuunTheme.Font.Heading.h1
         titleLabel.textColor = MuunTheme.Color.Text.heading
         titleLabel.numberOfLines = 0
         titleLabel.text = L10n.OrderSummaryViewController.title
-        headerTitleLabel = titleLabel
 
         let subtitleLabel = UILabel()
         subtitleLabel.font = MuunTheme.Font.Body.md
@@ -120,22 +147,20 @@ final class OrderSummaryView: UIView {
         let textColumn = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         textColumn.axis = .vertical
         textColumn.spacing = MuunTheme.Spacing.xs2
-        textColumn.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return textColumn
+    }
 
-        let cardImageView = UIImageView(image: UIImage(named: imageName))
-        cardImageView.contentMode = .scaleAspectFit
-        cardImageView.setContentHuggingPriority(.required, for: .horizontal)
-        cardImageView.setContentCompressionResistancePriority(.required, for: .horizontal)
-        NSLayoutConstraint.activate([
-            cardImageView.widthAnchor.constraint(equalToConstant: Constants.cardImageWidth),
-            cardImageView.heightAnchor.constraint(equalToConstant: Constants.cardImageHeight)
-        ])
-
-        let headerStack = UIStackView(arrangedSubviews: [textColumn, cardImageView])
-        headerStack.axis = .horizontal
-        headerStack.alignment = .top
-        headerStack.spacing = MuunTheme.Spacing.lg
-        return headerStack
+    private func makeSecurityCardRow(_ viewModel: OrderSummaryViewModel) -> UIView {
+        let row = SecurityCardRowView(
+            imageURL: viewModel.securityCardImageURL,
+            providerName: viewModel.providerName,
+            providerColor: viewModel.providerColor
+        )
+        row.addAction(
+            UIAction { [weak self] _ in self?.delegate?.didTapSecurityCard() },
+            for: .touchUpInside
+        )
+        return row
     }
 
     private func makeDeliveryPicker(options: [DeliveryMethodOptionViewModel]) -> UIView {
@@ -144,55 +169,82 @@ final class OrderSummaryView: UIView {
         return picker
     }
 
-    private func makeSummaryTitle() -> UIView {
+    /// A plain view instead of `HairlineView`: that one defaults to the legacy palette and
+    /// draws through `cgColor`, which doesn't re-resolve when dark mode changes.
+    private func makeDivider() -> UIView {
+        let divider = UIView()
+        divider.backgroundColor = MuunTheme.Color.Border.primary
+        divider.heightAnchor
+            .constraint(equalToConstant: 1 / UIScreen.main.scale)
+            .isActive = true
+        return divider
+    }
+
+    private func makePriceDetailsTitle() -> UIView {
         let label = UILabel()
-        label.text = L10n.OrderSummaryViewController.summaryTitle
-        label.font = MuunTheme.Font.Heading.h3
-        label.textColor = MuunTheme.Color.Text.heading
+        label.text = L10n.OrderSummaryViewController.priceDetails
+        label.font = MuunTheme.Font.Body.lgStrong
+        label.textColor = MuunTheme.Color.Text.bodyPrimary
         return label
     }
 
-    private func makeShippingTable(_ details: OrderSummaryViewModel
-        .ShippingDetailsViewModel) -> UIView {
-        let rows: [(String, String)] = [
-            (L10n.OrderSummaryViewController.detailName, details.name),
-            (L10n.OrderSummaryViewController.detailEmail, details.email),
-            (L10n.OrderSummaryViewController.detailAddress, details.address)
-        ]
-        let stack = makeTableStack()
-        for (label, value) in rows {
-            let row = OrderSummaryItemView()
-            row.configure(label: label, value: value)
-            stack.addArrangedSubview(row)
-        }
-        return stack
-    }
+    /// Multi-line "ship to" summary with an EDIT action back to the shipping form.
+    private func makeShipToRow(_ viewModel: OrderSummaryViewModel) -> UIView {
+        let shipToLabel = UILabel()
+        shipToLabel.font = MuunTheme.Font.Body.md
+        shipToLabel.textColor = MuunTheme.Color.Text.bodySecondary
+        shipToLabel.numberOfLines = 0
+        shipToLabel.text = viewModel.shipTo
 
-    private func makeBreakdownTable() -> UIView {
-        let stack = makeTableStack()
-        [priceRow, shippingAndTaxesRow, totalRow].forEach { stack.addArrangedSubview($0) }
-        stack.addGestureRecognizer(
-            UITapGestureRecognizer(target: self, action: #selector(didTapCurrency))
+        let editButton = UIButton(type: .system)
+        editButton.titleLabel?.font = MuunTheme.Font.Body.md
+        editButton.setTitle(L10n.OrderSummaryViewController.edit, for: .normal)
+        editButton.setTitleColor(viewModel.providerColor, for: .normal)
+        editButton.setContentHuggingPriority(.required, for: .horizontal)
+        editButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+        editButton.addAction(
+            UIAction { [weak self] _ in self?.delegate?.didTapEditShipping() },
+            for: .touchUpInside
         )
-        return stack
+
+        let row = UIStackView(arrangedSubviews: [shipToLabel, editButton])
+        row.axis = .horizontal
+        row.alignment = .center
+        row.spacing = MuunTheme.Spacing.md
+        return row
     }
 
-    private func makeTableStack() -> UIStackView {
-        let stack = UIStackView()
+    private func makePriceDetails() -> UIView {
+        let stack = UIStackView(arrangedSubviews: [priceRow, shippingAndTaxesRow, makeTotalRow()])
         stack.axis = .vertical
-        stack.spacing = 0
-        stack.layer.cornerRadius = Constants.tableCornerRadius
-        stack.layer.borderWidth = 1
-        stack.layer.borderColor = MuunTheme.Color.Border.primary.cgColor
-        stack.clipsToBounds = true
-        stack.backgroundColor = MuunTheme.Color.Surface.field
+        stack.spacing = MuunTheme.Spacing.xs
+        priceDetailsView = stack
         return stack
     }
 
-    // MARK: - Actions
+    /// "Total" plus the underlined currency unit — the tap target that flips
+    /// the whole breakdown between fiat and BTC — and the total amount.
+    private func makeTotalRow() -> UIView {
+        let totalLabel = UILabel()
+        totalLabel.font = MuunTheme.Font.Body.lg
+        totalLabel.textColor = MuunTheme.Color.Text.bodySecondary
+        totalLabel.text = L10n.OrderSummaryViewController.total
+        totalLabel.setContentHuggingPriority(.required, for: .horizontal)
+        totalLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-    @objc private func didTapCurrency() {
-        delegate?.didTapCurrencyToggle()
+        totalUnitButton.setContentHuggingPriority(.required, for: .horizontal)
+        totalUnitButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        totalValueLabel.font = MuunTheme.Font.Body.lg
+        totalValueLabel.textColor = MuunTheme.Color.Text.bodyPrimary
+        totalValueLabel.textAlignment = .right
+
+        let row = UIStackView(arrangedSubviews: [totalLabel, totalUnitButton, totalValueLabel])
+        row.axis = .horizontal
+        row.alignment = .center
+        row.spacing = MuunTheme.Spacing.xs2
+        row.setCustomSpacing(MuunTheme.Spacing.md, after: totalUnitButton)
+        return row
     }
 }
 

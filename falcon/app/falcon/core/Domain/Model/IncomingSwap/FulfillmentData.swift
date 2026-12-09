@@ -15,7 +15,7 @@ public struct IncomingSwapFulfillmentData {
     func toLibwallet() -> LibwalletIncomingSwapFulfillmentData {
         let obj = LibwalletIncomingSwapFulfillmentData()
         obj.fulfillmentTx = fulfillmentTx
-        obj.muunSignature = muunSignature
+        obj.cosignerSignature = muunSignature
         obj.outputPath = outputPath
         obj.outputVersion = outputVersion
 

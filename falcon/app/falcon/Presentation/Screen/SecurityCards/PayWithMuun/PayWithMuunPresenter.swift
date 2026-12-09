@@ -15,21 +15,21 @@ protocol PayWithMuunPresenterDelegate: BasePresenterDelegate {
 
 final class PayWithMuunPresenter<Delegate: PayWithMuunPresenterDelegate>: BasePresenter<Delegate> {
 
-    private let provider: SecurityCardProvider
+    private let providerName: String
     private let orderTotal: Decimal
     private let priceCurrencyToggle: CardPriceCurrencyToggle
 
-    init(delegate: Delegate, provider: SecurityCardProvider, orderTotal: Decimal) {
-        self.provider = provider
+    init(delegate: Delegate, providerName: String, currencyCode: String, orderTotal: Decimal) {
+        self.providerName = providerName
         self.orderTotal = orderTotal
-        self.priceCurrencyToggle = CardPriceCurrencyToggle(currencyCode: provider.currencyCode)
+        self.priceCurrencyToggle = CardPriceCurrencyToggle(currencyCode: currencyCode)
         super.init(delegate: delegate)
     }
 
     func load() {
         delegate.onLoad(
             PayWithMuunViewModel(
-                providerName: provider.name,
+                providerName: providerName,
                 breakdown: buildBreakdown()
             )
         )

@@ -88,14 +88,19 @@ class MuunTestCase: XCTestCase {
         )
 
         let libwalletConfig = App_provided_dataConfig()
+        libwalletConfig.platform = App_provided_dataIOS
         libwalletConfig.dataDir = libwalletStorageURL.absoluteString
         libwalletConfig.network = Environment.current.network.name()
+        libwalletConfig.periodicActionsBridge = FakePeriodicActionsBridge()
+        configureLibwallet(libwalletConfig)
         Libwallet_initInit(libwalletConfig)
         
         containers = DIManager.testing_setupContainer(testContainer)
         _ = replace(.singleton, DatabaseCoordinator.self) { databaseCoordinator }
     }
     
+    func configureLibwallet(_ config: App_provided_dataConfig) {}
+
     func setupBasicData() {
         _ = resolve() as UserDefaults
         _ = resolve() as Preferences
@@ -118,7 +123,7 @@ class MuunTestCase: XCTestCase {
                         createdAt: Date())
         userRepository.setUser(user)
         
-        let window = ExchangeRateWindow(id: 0,
+        let window = ExchangeRateWindow(id: 1,
                                         fetchDate: Date(),
                                         rates: ["USD": 1])
         exchangeRateRepository.setExchangeRateWindow(window)

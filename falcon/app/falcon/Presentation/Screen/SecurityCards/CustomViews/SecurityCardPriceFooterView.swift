@@ -105,10 +105,10 @@ final class SecurityCardPriceFooterView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(colorHex: String, price: FormattedCardPrice) {
-        topBorder.backgroundColor = UIColor(hex: colorHex)
+    func configure(colorHex: UInt32, price: FormattedCardPrice) {
+        topBorder.backgroundColor = UIColor(rgbHex: colorHex)
         priceLabel.text = price.price
-        detailLabel.text = "+ \(price.shipping) \(L10n.SecurityCardPriceFooterView.shippingAndTaxes)"
+        detailLabel.text = Self.detailText(for: price)
     }
 
     func updatePrice(_ price: FormattedCardPrice) {
@@ -117,7 +117,7 @@ final class SecurityCardPriceFooterView: UIView {
             self.detailLabel.alpha = 0.6
         }, completion: { _ in
             self.priceLabel.text = price.price
-            self.detailLabel.text = price.shipping
+            self.detailLabel.text = Self.detailText(for: price)
             UIView.animate(withDuration: 0.15) {
                 self.priceLabel.alpha = 1
                 self.detailLabel.alpha = 1
@@ -127,5 +127,9 @@ final class SecurityCardPriceFooterView: UIView {
 
     @objc private func didTapPrice() {
         delegate?.footerViewDidTapPrice(self)
+    }
+
+    private static func detailText(for price: FormattedCardPrice) -> String {
+        L10n.SecurityCardPriceFooterView.shippingAndTaxes(price.shipping)
     }
 }

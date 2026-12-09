@@ -34,7 +34,7 @@ final class NewOperationPage: UIElementPage<UIElements.Pages.NewOp> {
     }
 
     func waitForConfirm() {
-        _ = destinationFilledDataLabel.waitForExistence(timeout: 2)
+        _ = destinationFilledDataLabel.waitToExist(timeout: 2)
     }
 
     func isContinueEnabled() -> Bool {

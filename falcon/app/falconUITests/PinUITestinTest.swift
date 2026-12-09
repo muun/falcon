@@ -59,8 +59,11 @@ class PinUITest: FalconUITests {
 
 private extension PinUITest {
     func relaunchApp() {
-        XCUIApplication().terminate()
-        XCUIApplication().activate()
+        app.terminate()
+        // Without testMode, which would wipe the wallet, but on the same stack.
+        let relaunched = XCUIApplication()
+        relaunched.launchEnvironment = app.launchEnvironment
+        relaunched.launch()
     }
 
     func insertWrognPin() {

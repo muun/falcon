@@ -4,13 +4,30 @@ require 'fileutils'
 
 default_platform(:ios)
 
+# Release builds use a known DerivedData so the Crashlytics symbol upload can find the Swift
+# packages. It stays outside the source tree, where SwiftLint and SwiftFormat would scan them.
+DERIVED_DATA_DIR = File.expand_path("~/Library/Developer/Xcode/DerivedData/falcon-fastlane")
+
+# Crashlytics' upload-symbols ships inside the firebase-ios-sdk package. Lanes that only download
+# dSYMs never build, so they resolve the packages first.
+def crashlytics_upload_symbols_path
+  path = File.join(DERIVED_DATA_DIR,
+                   "SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols")
+  unless File.exist?(path)
+    sh("xcodebuild", "-resolvePackageDependencies",
+       "-workspace", File.expand_path("../falcon.xcworkspace", __dir__),
+       "-scheme", "Muun",
+       "-derivedDataPath", DERIVED_DATA_DIR,
+       "-disableAutomaticPackageResolution")
+  end
+  path
+end
+
 platform :ios do
 
   # Environment Constants
   ENV_PROD = "prod"
   ENV_DOGFOOD = "dogfood"
-  ENV_DEV = "dev"
-  ENV_REGTEST = "regtest"
   DOGFOOD_KEYCHAIN_NAME = "dogfood_keychain"
   TEMP_CODE_SIGNING_FILES_DIR = File.join(Dir.tmpdir, "fastlane_dogfood_signing")
 
@@ -73,13 +90,6 @@ platform :ios do
       key_content: ENV.fetch("INDIVIDUAL_API_KEY_CONTENT_BASE64"),
       is_key_content_base64: true,
     )
-  end
-
-  desc "publish to testflight dev"
-  lane :dev do |options|
-    Actions.lane_context[SharedValues::ENVIRONMENT] = ENV_DEV
-    ensure_git_status_clean
-    upload_testflight(skip_internal_distribution: options[:skip_internal_distribution])
   end
 
   private_lane :get_current_env do
@@ -164,7 +174,7 @@ platform :ios do
     elsif env == ENV_DOGFOOD
       "com.muun.falcon.internal.beta"
     else
-      "com.muun.falcon.#{env}"
+      UI.user_error!("No app identifier for env '#{env}'")
     end
   end
 
@@ -291,6 +301,7 @@ platform :ios do
 
     # Upload them to crashlytics
     upload_symbols_to_crashlytics(
+      binary_path: crashlytics_upload_symbols_path,
       gsp_path:"falcon/GoogleService-Info-#{env}.plist",
       dsym_worker_threads: 10
     )
@@ -320,6 +331,28 @@ platform :ios do
 
     body = entries.empty? ? "Internal dogfood build." : entries.join("\n")
     body[0, TESTFLIGHT_CHANGELOG_MAX_LENGTH]
+  end
+
+  # Embeds the Honeycomb key and dataset from the environment.
+  private_lane :set_honeycomb_config do
+    honeycomb_key = ENV["FALCON_HONEYCOMB_KEY"].to_s.strip
+    honeycomb_dataset = ENV["FALCON_HONEYCOMB_DATASET"].to_s.strip
+    if honeycomb_key.empty?
+      UI.user_error!("FALCON_HONEYCOMB_KEY environment variable must be set for dogfood environment.")
+    end
+
+    # log: false keeps the key out of the build log.
+    sh("sed", "-i", "", "s/static let honeycombApiKey: String = \"[^\"]*\"/static let honeycombApiKey: String = \"#{honeycomb_key}\"/", "../../app/falcon/core/Environment.swift", log: false)
+    sh("sed", "-i", "", "s/static let honeycombDataset: String = \"[^\"]*\"/static let honeycombDataset: String = \"#{honeycomb_dataset}\"/", "../../app/falcon/core/Environment.swift")
+  end
+
+  # Lets later Bitrise steps (e.g. the Slack notification) reference the uploaded build.
+  private_lane :export_dogfood_version_to_bitrise do |params|
+    next unless ENV["BITRISE_IO"]
+
+    sh("envman", "add", "--key", "FALCON_DOGFOOD_VERSION", "--value", params[:version_number].to_s)
+    sh("envman", "add", "--key", "FALCON_DOGFOOD_BUILD_NUMBER", "--value", params[:build_number].to_s)
+    sh("envman", "add", "--key", "FALCON_DOGFOOD_COMMIT", "--value", params[:commit].to_s)
   end
 
   private_lane :setup_dogfood_provisioning do |params|
@@ -403,9 +436,8 @@ platform :ios do
       end
   end
 
-  private_lane :clean_up_build_dir do |params|
+  private_lane :clean_up_build_dir do
     env = get_current_env
-    is_prod = params[:is_prod]
 
     # Clean up preparing for the tag
     clean_build_artifacts
@@ -426,28 +458,6 @@ platform :ios do
         "../app/falcon/Resource/Environment+Extension.swift"
         ]
       )
-    end
-
-    if !is_prod && env != ENV_DOGFOOD then
-      update_info_plist(
-        plist_path: "falcon/Info.plist",
-        display_name: "Muun",
-      )
-
-      # Change the app id
-      update_app_identifier(
-        plist_path: "falcon/Info.plist",
-        app_identifier: "com.muun.falcon"
-      )
-
-      # Update the extensions id
-      update_app_identifier(
-        plist_path: "falconPushNotifications/Info.plist",
-        app_identifier: "com.muun.falcon.falconPushNotifications"
-      )
-
-      # Replace the bundle id for the iCloud container
-      sh("sed", "-i", "", "s/<key>iCloud.[^<]*</<key>iCloud.com.muun.falcon</", "../../app/falcon/Info.plist")
     end
   end
 
@@ -475,6 +485,7 @@ platform :ios do
     if env == ENV_DOGFOOD then
       sh("sed", "-i", "", "s/static let keychainAccessGroup = \"[^\"]*\"/static let keychainAccessGroup = \"5YYLBTUB6W.group.com.muun.falcon.internal.beta\"/", "../../app/falcon/Resource/Identifiers.swift")
       sh("sed", "-i", "", "s/static let appGroup = \"[^\"]*\"/static let appGroup = \"group.com.muun.falcon.internal.beta\"/", "../../app/falcon/Resource/Identifiers.swift")
+      set_honeycomb_config
     end
 
     unless is_prod
@@ -485,6 +496,15 @@ platform :ios do
     update_build_number
     
     version_number = get_version_number(target: "Muun")
+
+    if env == ENV_DOGFOOD then
+      # Same short hash length Apollo shows in its dogfood notifications.
+      export_dogfood_version_to_bitrise(
+        version_number: version_number,
+        build_number: get_build_number,
+        commit: last_git_commit[:commit_hash][0, 7]
+      )
+    end
 
     export_opts = {
       signingStyle: "manual",
@@ -510,12 +530,14 @@ platform :ios do
       export_method: "app-store",
       configuration: xcode_build_config,
       skip_profile_detection: false,
-      export_options: export_opts
+      export_options: export_opts,
+      disable_package_automatic_updates: true,
+      derived_data_path: DERIVED_DATA_DIR
     )
 
     upload_build_with_dsyms(app_identifier: app_identifier, skip_internal_distribution: skip_internal_distribution)
 
-    clean_up_build_dir(is_prod: is_prod)
+    clean_up_build_dir
 
     if is_prod then # nothing to commit for envs that are not prod
         # We're done, tag it
@@ -549,6 +571,7 @@ platform :ios do
 
     # Upload them to crashlytics
     upload_symbols_to_crashlytics(
+      binary_path: crashlytics_upload_symbols_path,
       gsp_path:"falcon/GoogleService-Info-#{env}.plist",
       dsym_worker_threads: 10
     )
@@ -557,17 +580,12 @@ platform :ios do
     clean_build_artifacts
   end
 
-  desc "set regtest as env"
-  lane :regtest do
-    Actions.lane_context[SharedValues::ENVIRONMENT] = ENV_REGTEST
-    set_env(env: ENV_REGTEST)
-  end
-
   lane :refresh_dsyms do
     env = get_current_env
 
     download_dsyms
     upload_symbols_to_crashlytics(
+      binary_path: crashlytics_upload_symbols_path,
       gsp_path:"falcon/GoogleService-Info-#{env}.plist",
       dsym_worker_threads: 10
     )
@@ -589,9 +607,6 @@ platform :ios do
 
     sh("sed", "-i", "", "s/static let bundleId = \"[^\"]*\"/static let bundleId = \"#{app_identifier}\"/", "../../app/falcon/Resource/Identifiers.swift")
 
-    # Avoid build crashing in device farm because of entitlements
-    sh("sed", "-i", "", "s/public func setup() { */public func setup() { return/", "../../app/falcon/core/Data/Service/CapabilitiesProvider/ICloudCapabilitiesProvider.swift")
-
     unless is_prod
       customize_app_for_a_not_production_environment(app_identifier: app_identifier,
                                                      extension_identifier: extension_identifier)
@@ -603,17 +618,27 @@ platform :ios do
       include_symbols: true,
       export_method: "app-store",
       output_directory:'~/.',
-      configuration: xcode_build_config
+      configuration: xcode_build_config,
+      disable_package_automatic_updates: true,
+      derived_data_path: DERIVED_DATA_DIR
     )
 
     # Upload them to crashlytics
     upload_symbols_to_crashlytics(
+      binary_path: crashlytics_upload_symbols_path,
       gsp_path:"falcon/GoogleService-Info-#{env}.plist",
       dsym_worker_threads: 10
     )
 
     puts("------Your IPA should be available on your home directory------")
     puts("------ENV has been changed to prod------")
+  end
+
+  error do |lane, exception|
+    # The Honeycomb key must not stay behind in the checkout on a failed dogfood build.
+    if get_current_env == ENV_DOGFOOD
+      reset_git_repo(force: true, files: ["../app/falcon/core/Environment.swift"])
+    end
   end
 
 end

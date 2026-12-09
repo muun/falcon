@@ -12,7 +12,7 @@ struct BuyDetailsViewModel {
     let title: String
     let description: String
     let providerColor: UIColor
-    let imageName: String
+    let imageURL: String
     let material: SecurityCardMaterial
     let shipsFrom: String
     let deliveryDays: String

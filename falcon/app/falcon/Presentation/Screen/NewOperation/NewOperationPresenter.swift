@@ -62,7 +62,7 @@ class NewOperationPresenter<Delegate: NewOperationPresenterDelegate>: BasePresen
     private let userRepository: UserRepository = resolve()
     private let featureFlagsSelector: FeatureFlagsSelector = resolve()
     private let featureFlagsOverridesRepository: FeatureFlagsOverridesRepository = resolve()
-    private let signMessageActionV2: SignMessageActionV2 = SignMessageActionV2()
+    private let signMessageAction: SignMessageAction = SignMessageAction()
     private var signMessageDisposable: Disposable?
 
     init(delegate: Delegate, operationActions: OperationActions) {
@@ -536,10 +536,12 @@ extension NewOperationPresenter: NewOperationTransitions {
     }
 
     private func signWithSecurityCardV2AndCreateOperation() {
-        signMessageDisposable = signMessageActionV2.run()
+        signMessageDisposable = signMessageAction.run()
             .observeOn(Scheduler.foregroundScheduler)
-            .subscribe(onCompleted: {
-                AnalyticsHelper.logEvent("security_card_sign_success")
+            .subscribe(onSuccess: { firmwareVersion in
+                AnalyticsHelper.logEvent(
+                    SecurityCardSignSuccessEvent(firmwareVersion: firmwareVersion)
+                )
                 // if signed was successful, continue with the operation.
                 self.createOperation()
             }, onError: { error in
@@ -569,9 +571,14 @@ extension NewOperationPresenter: NewOperationTransitions {
                     )
                 )
                 delegate.nfcNoSlotsAvailable()
+            case .unsupportedCardVersion:
+                delegate.nfc2faError(
+                    .nfcError(
+                        description: "Please update the app to use this security card.",
+                        isRetryable: false
+                    )
+                )
             case .unknown:
-                // log as unknown error
-                logSecurityCardError(nil)
                 Logger.log(.err, "Unexpected NFC error: \(error.localizedDescription)")
                 delegate.nfc2faError(.unexpected(error: grpcError))
             }
@@ -586,16 +593,16 @@ extension NewOperationPresenter: NewOperationTransitions {
     }
 
     private func logSecurityCardError(_ error: LibwalletGrpcError?) {
-        var parameters: [String: Any] = [:]
-        parameters["code"] = error?.errorDetail?.code
-        if error?.errorDetail?.developerMessage.isEmpty == false {
-            // Analytics parameter max length is 100 characteres
-            parameters["message"] = error?.errorDetail?.developerMessage
-                .truncate(
-                    maxLength: 100
-                )
-        }
-        AnalyticsHelper.logEvent("security_card_tap_error", parameters: parameters)
+        let errorDetail = error?.errorDetail
+        let developerMessage = errorDetail?.developerMessage ?? ""
+        let firmwareKey = LibwalletGrpcErrorDetail.cardFirmwareVersionKey
+        AnalyticsHelper.logEvent(
+            SecurityCardTapErrorEvent(
+                code: errorDetail?.code,
+                message: developerMessage.isEmpty ? nil : developerMessage,
+                firmwareVersion: errorDetail?.context[firmwareKey]
+            )
+        )
     }
 }
 
@@ -605,7 +612,6 @@ extension NewOperationPresenter: OpLoadingTransitions {
         let context = NewopInitialPaymentContext()
         context.feeWindow = feeInfo.feeWindow.toLibwallet()
         context.nextTransactionSize = feeInfo.nextTransactionSize.toLibwallet()
-        context.exchangeRateWindow = feeInfo.exchangeRateWindow.toLibwallet()
         context.primaryCurrency = user
             .primaryCurrencyWithValidExchangeRate(window: feeInfo.exchangeRateWindow)
         context.minFeeRateInSatsPerVByte = feeInfo.minFeeRateInSatsPerVByte
@@ -615,8 +621,12 @@ extension NewOperationPresenter: OpLoadingTransitions {
             context.submarineSwap = flowSwap.submarineSwapCreated.swap.toLibwallet()
         }
 
-        try! stateMachine.withState { (state: NewopResolveState) in
-            try state.setContext(context)
+        do {
+            try stateMachine.withState { (state: NewopResolveState) in
+                try state.setContext(context)
+            }
+        } catch {
+            unexpectedError(error)
         }
     }
 

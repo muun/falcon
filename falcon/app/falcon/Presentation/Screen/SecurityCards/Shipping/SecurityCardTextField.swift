@@ -149,7 +149,8 @@ final class SecurityCardTextField: UIView {
     private func setupErrorLabel() {
         errorLabel.font = MuunTheme.Font.Body.xs
         errorLabel.textColor = MuunTheme.Color.Text.error
-        errorLabel.numberOfLines = 0
+        // The label overlays the gap to the next row, which only fits one line.
+        errorLabel.numberOfLines = 1
         errorLabel.isHidden = true
         errorLabel.translatesAutoresizingMaskIntoConstraints = false
         addSubview(errorLabel)
@@ -170,6 +171,7 @@ final class SecurityCardTextField: UIView {
             containerView.leadingAnchor.constraint(equalTo: leadingAnchor),
             containerView.trailingAnchor.constraint(equalTo: trailingAnchor),
             containerView.heightAnchor.constraint(equalToConstant: containerHeight),
+            containerView.bottomAnchor.constraint(equalTo: bottomAnchor),
 
             textField.leadingAnchor.constraint(
                 equalTo: containerView.leadingAnchor,
@@ -195,6 +197,9 @@ final class SecurityCardTextField: UIView {
                 constant: -MuunTheme.Spacing.sm
             ),
 
+            // The error label hangs below the field's bounds, overlaying the gap
+            // to the next row, so showing or clearing an error never shifts the
+            // rest of the form.
             errorLabel.topAnchor.constraint(
                 equalTo: containerView.bottomAnchor,
                 constant: MuunTheme.Spacing.xs2
@@ -203,8 +208,7 @@ final class SecurityCardTextField: UIView {
                 equalTo: leadingAnchor,
                 constant: MuunTheme.Spacing.sm
             ),
-            errorLabel.trailingAnchor.constraint(equalTo: trailingAnchor),
-            errorLabel.bottomAnchor.constraint(equalTo: bottomAnchor)
+            errorLabel.trailingAnchor.constraint(equalTo: trailingAnchor)
         ])
     }
 
@@ -213,10 +217,10 @@ final class SecurityCardTextField: UIView {
     private func updateFloatingLabel(animated: Bool) {
         let collapsedTop: CGFloat = 10
         let animationDuration: TimeInterval = 0.15
-        let hasContent = !text.isEmpty
-        let targetTop: CGFloat = hasContent ? collapsedTop : MuunTheme.Spacing.lg
+        let shouldFloat = !text.isEmpty || textField.isFirstResponder
+        let targetTop: CGFloat = shouldFloat ? collapsedTop : MuunTheme.Spacing.lg
         // Prototype scales label 1 → 0.75 on focus, i.e. Body.lg (18) → Body.sm (14).
-        let targetFont: UIFont = hasContent ? MuunTheme.Font.Body.sm : MuunTheme.Font.Body.lg
+        let targetFont: UIFont = shouldFloat ? MuunTheme.Font.Body.sm : MuunTheme.Font.Body.lg
 
         if animated {
             UIView.animate(withDuration: animationDuration) {

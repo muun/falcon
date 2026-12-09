@@ -20,11 +20,6 @@ enum TraceLabel: String {
     /// Fetching the ekit data for the go kit
     case ekNewDataFetching = "EK_ New Emergency Kit data fetching"
 
-    /// The css/html rendering when we already have the data
-    case ekLegacyPdfGeneration = "EK_ LibwalletBridge.generateEmergencyKit"
-
-    /// E2E CSS/HTML kit generation
-    case ekE2eLegacyKitGeneration = "EK_ E2E legacy kit generation"
 }
 
 enum EmergencyKitChildTrace: String {
@@ -45,7 +40,6 @@ enum EmergencyKitRenderChildTrace: String {
     case createAndSaveOnDisk = "go_create_and_save_on_disk_ms"
     case totalHeapAllocated = "go_total_heap_allocated_bytes"
     case totalObjectsAllocated = "go_total_objects_allocated"
-    case embedMetadata = "go_embed_metadata_ms"
     case totalInsideGo = "go_total_inside_go_ms"
     case kitSizeBytes = "go_kit_size_bytes"
     case drawIcons = "go_draw_icons_ms"

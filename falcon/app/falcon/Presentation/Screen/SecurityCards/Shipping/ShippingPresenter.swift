@@ -18,33 +18,66 @@ struct ShippingViewModel {
 protocol ShippingPresenterDelegate: BasePresenterDelegate {
     func update(viewModel: ShippingViewModel)
     func displayFormErrors(_ errors: [ShippingFormField: String])
-    func didValidateForm(provider: SecurityCardProvider, values: ShippingFormValues)
+    func didValidateForm(values: ShippingFormValues)
+    func didFailLoadingDetail()
+    func clearFormFields(_ fields: Set<ShippingFormField>)
 }
 
 final class ShippingPresenter<Delegate: ShippingPresenterDelegate>: BasePresenter<Delegate> {
 
-    private let provider: SecurityCardProvider
+    struct State {
+        let countryCode: String
+        let cardUuid: String
+    }
+
+    private let fetchDetailAction: FetchSecurityCardDetailAction = resolve()
     private let getSecurityCardCountryAction: GetSecurityCardCountryAction = resolve()
     private let setSecurityCardCountryAction: SetSecurityCardCountryAction = resolve()
+    private let state: State
+    private var detail: SecurityCardDetail?
 
-    var providerURL: URL? { provider.siteUrl }
     var selectedCountryCode: String { getSecurityCardCountryAction.run().code }
 
-    init(delegate: Delegate, provider: SecurityCardProvider) {
-        self.provider = provider
+    init(delegate: Delegate, state: State) {
+        self.state = state
         super.init(delegate: delegate)
     }
 
     override func setUp() {
         super.setUp()
-        delegate.update(viewModel: buildViewModel(country: getSecurityCardCountryAction.run()))
+        // FIXME: reuses the card detail endpoint; shipping should get its own
+        // dedicated libwallet endpoint (agreed: one endpoint per screen).
+        fetchDetailAction.run(
+            countryCode: state.countryCode,
+            cardUuid: state.cardUuid
+        ) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let detail):
+                self.detail = detail
+                self.delegate.update(viewModel: self.buildViewModel(
+                    detail: detail,
+                    country: self.getSecurityCardCountryAction.run()
+                ))
+            case .failure(let error):
+                self.delegate.didFailLoadingDetail()
+                self.handleError(error)
+            }
+        }
     }
 
     /// Updates the shipping country from the picker, recording it as the shared
     /// selection so upstream screens (e.g. the marketplace) stay in sync.
     func update(country: Country) {
+        // The entered address belongs to the previous country, so a country
+        // change invalidates it.
+        let hasCountryChanged = country.code != selectedCountryCode
         setSecurityCardCountryAction.run(country)
-        delegate.update(viewModel: buildViewModel(country: country))
+        if hasCountryChanged {
+            delegate.clearFormFields([.shippingAddress, .city, .state, .zipCode])
+        }
+        guard let detail = detail else { return }
+        delegate.update(viewModel: buildViewModel(detail: detail, country: country))
     }
 
     /// Validates the submitted form. On success the view advances to the order
@@ -55,7 +88,7 @@ final class ShippingPresenter<Delegate: ShippingPresenterDelegate>: BasePresente
             delegate.displayFormErrors(errors)
             return
         }
-        delegate.didValidateForm(provider: provider, values: values)
+        delegate.didValidateForm(values: values)
     }
 
     private func validationErrors(for values: ShippingFormValues) -> [ShippingFormField: String] {
@@ -85,11 +118,11 @@ final class ShippingPresenter<Delegate: ShippingPresenterDelegate>: BasePresente
         return errors
     }
 
-    private func buildViewModel(country: Country) -> ShippingViewModel {
-        ShippingViewModel(
-            providerName: provider.name,
-            providerColor: UIColor(hex: provider.colorHex),
-            providerUrl: provider.siteUrl,
+    private func buildViewModel(detail: SecurityCardDetail, country: Country) -> ShippingViewModel {
+        return ShippingViewModel(
+            providerName: detail.provider.name,
+            providerColor: UIColor(rgbHex: detail.provider.lightTheme.primaryColorHex),
+            providerUrl: detail.provider.siteURL,
             country: "\(country.flag) \(country.name)"
         )
     }

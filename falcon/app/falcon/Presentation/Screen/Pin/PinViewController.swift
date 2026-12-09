@@ -281,7 +281,7 @@ extension PinViewController: PinPresenterDelegate {
         }
     }
 
-    func unlockUnsuccessful(attemptsLeft: Int, isUnrecoverableUser: Bool) {
+    func unlockUnsuccessful(attemptsLeft: Int?, isUnrecoverableUser: Bool) {
         logEvent("pin", parameters: ["type": PinTypeParam.incorrect.rawValue])
         pinView.pinValidationFeedback(isValid: false)
         notification.notificationOccurred(.error)
@@ -292,8 +292,10 @@ extension PinViewController: PinPresenterDelegate {
             hintLabel.attributedText = bold
                 .attributedForDescription(alignment: .center)
                 .set(bold: bold, color: Asset.Colors.muunRed.color)
-        } else {
+        } else if let attemptsLeft = attemptsLeft {
             displayAttemptsLeftHint(attemptsLeft: attemptsLeft)
+        } else {
+            hintLabel.text = ""
         }
     }
 
@@ -310,6 +312,19 @@ extension PinViewController: PinPresenterDelegate {
         if let lockDelegate = self.appLockDelegate {
             lockDelegate.logOut()
         }
+    }
+
+    func unlockFailed() {
+        // TODO: offer a way out instead of a generic error: a logout for recoverable users and
+        // a bug report for unrecoverable ones.
+        // Runs the failure feedback so the keypad is cleared once it ends.
+        pinView.pinValidationFeedback(isValid: false)
+        notification.notificationOccurred(.error)
+
+        let message = L10n.BasePresenter.s2
+        hintLabel.attributedText = message
+            .attributedForDescription(alignment: .center)
+            .set(bold: message, color: Asset.Colors.muunRed.color)
     }
 
     func pinRepeated(isValid: Bool) {

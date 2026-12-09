@@ -21,16 +21,47 @@ class AddressActionsTests: MuunTestCase {
         let keyRepository: KeysRepository = resolve()
 
         let muunKey = WalletPublicKey.fromBase58("xpub661MyMwAqRbcFW31YEwpkMuc5THy2PSt5bDMsktWQcFF8syAmRUapSCGu8ED9W6oDMSgv6Zz8idoc4a6mr8BDzTJY47LJhkJ8UB7WEGuduB", on: DerivationSchema.external.path)
-        let swapServerKey = WalletPublicKey.fromBase58("xpub6DE1bvvTaMkDaAghedChtufg3rDPeYdWt9sM5iTwBVYe9X6bmLenQrSexSa1qDscYtidSMUEo9u7TuXg48Y3hBXQr7Yw8zUaEToH1rVgvif", on: DerivationSchema.external.path)
         let userKey = WalletPrivateKey.fromBase58("xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi", on: DerivationSchema.base.path)
         
         keyRepository.store(cosigningKey: muunKey)
-        keyRepository.store(swapServerKey: swapServerKey)
         try! keyRepository.store(key: userKey)
         
         _ = try! keyRepository.getBasePrivateKey()
     }
     
+    func testSyncPublicKeySetStoresLightningServerPublicKeyFromHouston() throws {
+        // GIVEN
+        let houstonService = replace(.singleton, HoustonService.self, FakeHoustonService.init)
+        let addressActions: AddressActions = resolve()
+        let keysRepository: KeysRepository = resolve()
+        let walletService: WalletService = resolve()
+
+        let cosigningPublicKey = try keysRepository.getCosigningKey()
+
+        let lightningServerPublicKeyFromHouston = WalletPrivateKey.createRandom().walletPublicKey()
+        houstonService.expectedPublicKeySet = PublicKeySet(
+            basePublicKey: try keysRepository.getBasePublicKey(),
+            baseCosigningPublicKey: cosigningPublicKey,
+            lightningServerPublicKey: lightningServerPublicKeyFromHouston,
+            externalPublicKeyIndices: nil
+        )
+        let lightningServerPublicKeyBeforeSync = try walletService.getLightningServerPublicKey()
+
+        // WHEN
+        wait(for: addressActions.syncPublicKeySet())
+
+        // THEN
+        XCTAssertNil(lightningServerPublicKeyBeforeSync)
+        let storedLightningServerPublicKey = try XCTUnwrap(
+            walletService.getLightningServerPublicKey()
+        )
+        XCTAssertEqual(
+            storedLightningServerPublicKey.toBase58(),
+            lightningServerPublicKeyFromHouston.toBase58()
+        )
+        XCTAssertEqual(storedLightningServerPublicKey.path, "m")
+    }
+
     func testAfterSignUp() throws {
         let fake = replace(.singleton, HoustonService.self, FakeHoustonService.init)
 

@@ -11,23 +11,20 @@ import UIKit
 struct OrderSummaryViewModel {
     let providerColor: UIColor
     let providerUrl: URL?
-    let securityCardImageName: String
-    let shippingDetails: ShippingDetailsViewModel
+    let providerName: String
+    let securityCardImageURL: String
+    /// Multi-line "ship to" summary: name, address, zip/city/country and email.
+    let shipTo: String
     let breakdown: BreakdownViewModel
     let options: [DeliveryMethodOptionViewModel]
-
-    var hasMultipleDeliverySpeeds: Bool { options.count > 1 }
-
-    struct ShippingDetailsViewModel {
-        let name: String
-        let email: String
-        let address: String
-    }
 
     struct BreakdownViewModel {
         let price: String
         let shippingAndTaxes: String
         let total: String
+        /// The unit the amounts are displayed in ("BTC" or the fiat code), shown
+        /// underlined next to "Total" as the currency-toggle affordance.
+        let currencyCode: String
     }
 }
 
@@ -36,12 +33,14 @@ struct DeliveryMethodOptionViewModel {
     let surcharge: Decimal
     let currencyCode: String
     let isSelected: Bool
+    /// Whether the option is one of several the user can pick: with a single delivery
+    /// speed the row shows no radio or price and doesn't react to taps.
+    let isPickable: Bool
     let providerColor: UIColor
 
     var costLabel: String {
         guard surcharge != 0 else { return L10n.DeliveryMethodPicker.free }
-        let amount = MonetaryAmount(amount: surcharge, currency: currencyCode).toAmountPlusCode()
-        return L10n.DeliveryMethodPicker.surcharge(amount)
+        return MonetaryAmount(amount: surcharge, currency: currencyCode).toAmountPlusCode()
     }
 
     var title: String {
@@ -58,12 +57,8 @@ struct DeliveryMethodOptionViewModel {
         }
     }
 
-    var borderColor: UIColor {
-        isSelected ? providerColor : MuunTheme.Color.Border.primary
-    }
-
-    var backgroundColor: UIColor {
-        isSelected ? providerColor.withAlphaComponent(0.05) : MuunTheme.Color.Surface.field
+    var subtitle: String {
+        isPickable ? "\(eta) • \(costLabel)" : eta
     }
 
     func withSelected(_ isSelected: Bool) -> DeliveryMethodOptionViewModel {
@@ -72,6 +67,7 @@ struct DeliveryMethodOptionViewModel {
             surcharge: surcharge,
             currencyCode: currencyCode,
             isSelected: isSelected,
+            isPickable: isPickable,
             providerColor: providerColor
         )
     }

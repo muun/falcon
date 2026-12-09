@@ -15,10 +15,15 @@ final class PreloadFeeDataActionTests: MuunTestCase {
     private var fakeHoustonService: FakeHoustonService!
     private var fakeFeeBumpFunctionsProvider: FakeFeeBumpFunctionsProvider!
     private lazy var featureFlagsRepository: FeatureFlagsRepository = resolve()
+    private var previousAppState: UIApplication.State!
 
     override func setUp() {
         super.setUp()
 
+        // The action only refreshes in the foreground, and the test host doesn't guarantee the
+        // app is active when these tests run.
+        previousAppState = DeviceUtils.appState
+        DeviceUtils.appState = .active
         featureFlagsRepository.store(flags: [.effectiveFeesCalculation])
         fakeHoustonService = replace(.singleton, HoustonService.self, FakeHoustonService.init)
         fakeFeeBumpFunctionsProvider = replace(
@@ -32,6 +37,7 @@ final class PreloadFeeDataActionTests: MuunTestCase {
 
     override func tearDown() {
         action.reset()
+        DeviceUtils.appState = previousAppState
         super.tearDown()
     }
 

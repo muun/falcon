@@ -26,7 +26,7 @@ final class TextInputViewPage: UIElementPage<UIElements.CustomViews.TextInputVie
     }
 
     func type(text: String) {
-        _ = mainTextField.waitForExistence(timeout: 1)
+        _ = mainTextField.waitToExist(timeout: 1)
 
         let lowerRightCorner = mainTextField.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.9))
         if !mainTextField.focused {
@@ -36,10 +36,13 @@ final class TextInputViewPage: UIElementPage<UIElements.CustomViews.TextInputVie
         clearText()
 
         UIPasteboard.general.string = text
-        if !XCUIApplication().menuItems["Paste"].exists {
+        let paste = XCUIApplication().menuItems["Paste"]
+        if !paste.exists {
             lowerRightCorner.doubleTap()
+            // The edit menu shows up asynchronously after the double tap.
+            _ = paste.waitToExist(timeout: 2)
         }
-        XCUIApplication().menuItems["Paste"].tap()
+        paste.tap()
     }
 
     func clearText() {
@@ -57,13 +60,10 @@ final class TextInputViewPage: UIElementPage<UIElements.CustomViews.TextInputVie
         mainTextField.typeText(deleteString)
     }
 
-    func bottomLabelTextMatches(_ value: String, in test: XCTestCase) {
-        for _ in 0..<2 {
-            if bottomLabel.exists && bottomLabel.label == value {
-                break
-            }
-
-            Thread.sleep(forTimeInterval: 1)
+    func bottomLabelTextMatches(_ value: String, in test: XCTestCase, timeout: TimeInterval = 3) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !(bottomLabel.exists && bottomLabel.label == value) && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.1)
         }
 
         XCTAssert(bottomLabel.label == value, "bottomLabel\(bottomLabel.label) != \(value)")

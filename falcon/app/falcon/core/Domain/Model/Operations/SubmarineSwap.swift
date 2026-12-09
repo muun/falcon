@@ -227,7 +227,7 @@ extension SubmarineSwapFundingOutput: LibwalletSubmarineSwapFundingOutputProtoco
         return Int64(_expirationInBlocks ?? 0)
     }
 
-    public func muunPublicKey() -> LibwalletHDPublicKey? {
+    public func cosignerPublicKey() -> LibwalletHDPublicKey? {
         return _muunPublicKey?.key
     }
 

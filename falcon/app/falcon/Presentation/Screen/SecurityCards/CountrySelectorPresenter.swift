@@ -13,20 +13,36 @@ protocol CountrySelectorPresenterDelegate: BasePresenterDelegate {
 final class CountrySelectorPresenter<Delegate: CountrySelectorPresenterDelegate>:
     BasePresenter<Delegate> {
 
-    // TODO: mock data - replace with actual backend call
-    private let allCountries: [Country] = Country.all
+    private let fetchCountriesAction: FetchSecurityCardsCountriesAction = resolve()
+
+    private var allCountries: [Country] = []
+    private var currentSearch: String = ""
 
     func loadData() {
-        delegate.update(countries: allCountries)
+        fetchCountriesAction.run { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let countries):
+                self.allCountries = countries
+                self.applyFilter()
+            case .failure(let error):
+                self.handleError(error)
+            }
+        }
     }
 
     func filter(searchText: String) {
-        if searchText.isEmpty {
+        currentSearch = searchText
+        applyFilter()
+    }
+
+    private func applyFilter() {
+        if currentSearch.isEmpty {
             delegate.update(countries: allCountries)
         } else {
             delegate.update(countries: allCountries.filter {
-                $0.name.localizedCaseInsensitiveContains(searchText) ||
-                $0.code.localizedCaseInsensitiveContains(searchText)
+                $0.name.localizedCaseInsensitiveContains(currentSearch) ||
+                $0.code.localizedCaseInsensitiveContains(currentSearch)
             })
         }
     }

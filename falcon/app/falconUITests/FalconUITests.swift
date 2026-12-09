@@ -25,7 +25,13 @@ class FalconUITests: XCTestCase {
         createWalletTests = CreateWalletTests()
         securityCenterTests = SecurityCenterTests()
 
-        app.launchArguments = ["testMode"]
+        // Assertions expect en_US number formatting, whatever the simulator region is
+        app.launchArguments = ["testMode", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        // xcodebuild only forwards TEST_RUNNER_-prefixed variables to the runner, so a worktree
+        // run sets TEST_RUNNER_MUUN_LOCAL_IP (or MUUN_LOCAL_IP in the xctestrun's environment).
+        if let localIp = ProcessInfo.processInfo.environment["MUUN_LOCAL_IP"] {
+            app.launchEnvironment["MUUN_LOCAL_IP"] = localIp
+        }
         app.launch()
 
         // Clear the clipboard
@@ -82,26 +88,24 @@ class FalconUITests: XCTestCase {
 
         XCTAssert(!address.isEmpty, "expected address to be non-empty")
 
-        _ = homePage.openOperationsList()
+        let transactionsPage = homePage.openOperationsList()
         // Pre generate to make sure regtest has funds to send
         TestLapp.generate(blocks: 10)
         for utxo in utxos {
             TestLapp.send(to: address, amount: utxo)
         }
 
-        // Wait for ops to come in from firebase
-        _ = Page.app.staticTexts[L10n.OperationFormatter.s2].waitForExistence(timeout: 60)
-        XCTAssert(Page.app.staticTexts[L10n.OperationFormatter.s2].exists, "failed to receive ops from firebase")
-
-        // Add a delay to let the app process all the new operation notifications
-        sleep(2)
+        waitUntil(condition: { transactionsPage.operationCount == utxos.count },
+                  timeout: 60, description: "waiting for \(utxos.count) incoming operations")
 
         backTo(page: homePage)
     }
 
     func backTo(page: Page) {
-        while !page.exists() {
+        // Check before going back: waiting for a page that isn't there yet costs the full timeout.
+        while !page.element.exists {
             back()
+            _ = page.element.waitToExist(timeout: 4)
         }
     }
 
@@ -109,8 +113,19 @@ class FalconUITests: XCTestCase {
         let transactionsPage = home.openOperationsList()
 
         waitUntil(condition: { () -> Bool in
-            transactionsPage.operationCells.count == count
+            transactionsPage.operationCount == count
         }, timeout: timeout, description: "waiting for \(count) operations")
+
+        backTo(page: home)
+    }
+
+    func waitForSettledOperations(home: HomePage, timeout: TimeInterval = 60) {
+        let transactionsPage = home.openOperationsList()
+
+        // The list stays hidden until the operations load, so wait for them before trusting it.
+        waitUntil(condition: {
+            transactionsPage.operationCount > 0 && !transactionsPage.hasPendingOperations
+        }, timeout: timeout, description: "waiting for operations to settle")
 
         backTo(page: home)
     }

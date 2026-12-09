@@ -39,9 +39,6 @@ public enum Persistence: String, CaseIterable {
     case muunPublicKey
     case muunPublicKeyPath
 
-    case swapServerPublicKey
-    case swapServerPublicKeyPath
-
     case muunKeyFingerprint
     case userKeyFingerprint
 

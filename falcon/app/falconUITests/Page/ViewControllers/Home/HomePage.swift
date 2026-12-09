@@ -36,15 +36,18 @@ final class HomePage: UIElementPage<UIElements.Pages.HomePage> {
         return TransactionListPage()
     }
 
-    func assert(balance: String) {
+    /// The balance updates asynchronously, e.g. while the wallet syncs right after a sign in.
+    func assert(balance: String, timeout: TimeInterval = 10) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !balanceLabel.label.contains(balance) && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.1)
+        }
         let balanceText = balanceLabel.label
         XCTAssert(balanceText.contains(balance), failureMessage(expected: balance, actual: balanceText))
     }
 
     func dismissPopUp() {
-        // Wait for the pop up to appear
-        sleep(2)
-
+        XCTAssert(confirmWelcome.button.waitToExist(timeout: 10), "welcome pop up didn't show")
         confirmWelcome.mainButtonTap()
 
     }

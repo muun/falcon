@@ -20,7 +20,7 @@ final class LargeTextInputViewPage: UIElementPage<UIElements.CustomViews.LargeTe
     }
 
     func type(text: String) {
-        _ = mainTextView.waitForExistence(timeout: 1)
+        _ = mainTextView.waitToExist(timeout: 1)
 
         if !mainTextView.focused {
             mainTextView.tap()
@@ -28,10 +28,13 @@ final class LargeTextInputViewPage: UIElementPage<UIElements.CustomViews.LargeTe
 
         clearText()
         UIPasteboard.general.string = text
-        if !XCUIApplication().menuItems["Paste"].exists {
+        let paste = XCUIApplication().menuItems["Paste"]
+        if !paste.exists {
             mainTextView.doubleTap()
+            // The edit menu shows up asynchronously after the double tap.
+            _ = paste.waitToExist(timeout: 2)
         }
-        XCUIApplication().menuItems["Paste"].tap()
+        paste.tap()
     }
 
     private func clearText() {

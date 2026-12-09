@@ -83,7 +83,7 @@ class IncomingSwapUITests: FalconUITests {
         expectedBalance = formatBTCAmount(0.00300100, format: .short)
         let isPaid = receive(homePage, amount: 100_000, balance: expectedBalance, operations: 4, oneConf: true)
 
-        sweepWallet(homePage, amount: 0.00299687, fee: 0.00000413)
+        sweepWallet(homePage, amount: 0.00299704, fee: 0.00000396)
         waitUntil(condition: isPaid, timeout: 60, description: "waiting until LND sees last payment")
     }
 
@@ -102,7 +102,8 @@ class IncomingSwapUITests: FalconUITests {
 
         // Settle the debt we just acquired
         TestLapp.generate(blocks: 6)
-        sleep(5) // Give syncer time to process the block
+        waitUntil(condition: { TestLapp.isSynced() }, timeout: 20,
+                  description: "waiting for syncer to settle the debt")
 
         addSection("small amount incoming swap without TX")
         expectedBalance = formatBTCAmount(0.00000200, format: .short)
@@ -118,7 +119,7 @@ class IncomingSwapUITests: FalconUITests {
         enableTurboChannels(homePage)
         receiveZeroConfSpend(homePage, amount: 100_000, balance: expectedBalance, operations: 4)
 
-        sweepWallet(homePage, amount: 0.00100068, fee: 0.00000232)
+        sweepWallet(homePage, amount: 0.00100080, fee: 0.00000220)
     }
 
     public func testLogoutConditions() {
@@ -151,6 +152,7 @@ class IncomingSwapUITests: FalconUITests {
         waitUntil(condition: { TestLapp.mempoolCount() == 1 }, timeout: 60, description: "waiting for fulfillment to be broadcast")
 
         waitForPayment(isPaid: isPaid)
+        waitForSettledOperations(home: homePage)
 
         // Go to settings and log out
         let getStarted = homePage.goToSettings().logout()
@@ -172,9 +174,10 @@ class IncomingSwapUITests: FalconUITests {
                              operations: 0,
                              oneConf: false)
 
-        // Wait for htlc avoiding can't logout alert.
         waitForPayment(isPaid: isPaid,
                    blocksToGenerate: 0)
+        // Wait for htlc avoiding can't logout alert.
+        sleep(10)
 
         homePage.assert(balance: expectedBalance)
 
@@ -241,9 +244,6 @@ class IncomingSwapUITests: FalconUITests {
         if blocksToGenerate > 0 {
             TestLapp.generate(blocks: blocksToGenerate)
         }
-
-        // Give the app time to process all the notifications
-        sleep(10)
     }
 
     fileprivate func receiveFullDebt(_ homePage: HomePage,
@@ -258,6 +258,7 @@ class IncomingSwapUITests: FalconUITests {
                              fullDebt: true)
 
         waitForPayment(isPaid: isPaid)
+        waitForSettledOperations(home: homePage)
     }
 
     fileprivate func receiveZeroConfSpend(_ homePage: HomePage,
@@ -267,6 +268,7 @@ class IncomingSwapUITests: FalconUITests {
         let isPaid = receive(homePage, amount: amount, balance: balance, operations: operations, oneConf: false)
 
         waitForPayment(isPaid: isPaid)
+        waitForSettledOperations(home: homePage)
     }
 
     fileprivate func receiveOneConfSpend(_ homePage: HomePage,
@@ -279,6 +281,7 @@ class IncomingSwapUITests: FalconUITests {
         waitUntil(condition: { TestLapp.mempoolCount() == 1 }, timeout: 60, description: "waiting for fulfillment to be broadcast")
 
         waitForPayment(isPaid: isPaid)
+        waitForSettledOperations(home: homePage)
     }
 
     fileprivate func sweepWallet(_ homePage: HomePage,

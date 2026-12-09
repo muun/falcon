@@ -72,7 +72,7 @@ struct PartiallySignedTransaction {
         let result = partial.verify(
             libwalletExpectations,
             userPublicKey: key.walletPublicKey().key,
-            muunPublickKey: muunKey.key
+            cosignerPublicKey: muunKey.key
         )
 
         guard let verification = result else {
@@ -96,7 +96,7 @@ struct PartiallySignedTransaction {
             ))
         }
 
-        let signedTransaction = try partial.sign(key.key, muunKey: muunKey.key)
+        let signedTransaction = try partial.sign(key.key, cosignerKey: muunKey.key)
 
         return SignedTransaction(
             hash: signedTransaction.hash,

@@ -188,22 +188,36 @@ public class Logger {
         }
     }
 
-    private static func transformError(
+    static func transformError(
         error: Error,
-        filename: StaticString = #file,
-        line: UInt = #line,
-        funcName: StaticString = #function
+        filename: StaticString,
+        line: UInt,
+        funcName: StaticString
     ) -> Error {
 
-        let caller = "\(MuunError.sourceFileName(filePath: filename)) \(line) \(funcName)"
+        let sourceFileName = MuunError.sourceFileName(filePath: filename)
         let additionalInfo: [String: Any] = [
             NSLocalizedDescriptionKey: error.localizedDescription,
-            "caught_at": caller
+            "caught_at": "\(sourceFileName) \(line) \(funcName)"
         ]
 
-        // Use the caller as the NSError domain so Crashlytics groups by callsite, not by the
-        // variable error message. The full description is still attached via userInfo.
-        return NSError(domain: caller, code: 0, userInfo: additionalInfo)
+        // Crashlytics groups logged errors by NSError domain and code. Build them from the
+        // function and the original error, not from the line or the message: the line moves
+        // between releases and the message varies, so either would split one error into many
+        // issues. The line is still attached via caught_at.
+        let underlying = error as NSError
+        // Swift names private, fileprivate and local types with a runtime address that changes
+        // on every launch, e.g. "Muun.(unknown context at $102e726b8).ParseError".
+        let errorDomain = underlying.domain.replacingOccurrences(
+            of: #"\(unknown context at \$[0-9a-fA-F]+\)\."#,
+            with: "",
+            options: .regularExpression
+        )
+        return NSError(
+            domain: "\(sourceFileName) \(funcName) \(errorDomain)",
+            code: underlying.code,
+            userInfo: additionalInfo
+        )
     }
 
 }

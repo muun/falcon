@@ -20,10 +20,13 @@ final class NewOpDescriptionPage: UIElementPage<UIElements.Pages.NewOp.Descripti
     func enter(description: String) {
         input.tap()
         UIPasteboard.general.string = description
-        if !XCUIApplication().menuItems["Paste"].exists {
+        // The edit menu shows up asynchronously after the tap; double tapping while it's on its way
+        // dismisses it.
+        let paste = XCUIApplication().menuItems["Paste"]
+        if !paste.waitToExist(timeout: 2) {
             input.doubleTap()
         }
-        XCUIApplication().menuItems["Paste"].tap()
+        paste.tap()
     }
 
     func description() -> String {

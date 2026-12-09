@@ -15,14 +15,21 @@ protocol SecurityCardProvidersTabsViewDelegate: AnyObject {
 final class SecurityCardProvidersTabsView: UIView {
 
     private enum Constants {
-        static let preferredCellsOnScreen: CGFloat = 3
+        static let maxEvenlyDistributedTabs = 3
+        // Fractional so the next tab peeks, hinting the row is scrollable.
+        static let scrollablePeekTabsOnScreen: CGFloat = 3.5
         static let cellHorizontalPadding = MuunTheme.Spacing.xs2
         static let cellHeight: CGFloat = 36
     }
 
-    private var securityCardProviders: [SecurityCardProvider] = []
+    private var securityCardProviders: [MarketplaceProviderViewModel] = []
     private var selectedIndex: Int = 0
+    private var lastLayoutWidth: CGFloat = 0
     weak var delegate: SecurityCardProvidersTabsViewDelegate?
+
+    private var distributesEvenly: Bool {
+        securityCardProviders.count <= Constants.maxEvenlyDistributedTabs
+    }
 
     private lazy var collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
@@ -53,9 +60,18 @@ final class SecurityCardProvidersTabsView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(securityCardProviders: [SecurityCardProvider], selectedIndex: Int) {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if collectionView.bounds.width != lastLayoutWidth {
+            lastLayoutWidth = collectionView.bounds.width
+            collectionView.collectionViewLayout.invalidateLayout()
+        }
+    }
+
+    func configure(securityCardProviders: [MarketplaceProviderViewModel], selectedIndex: Int) {
         self.securityCardProviders = securityCardProviders
         self.selectedIndex = selectedIndex
+        collectionView.isScrollEnabled = !distributesEvenly
         collectionView.reloadData()
         scrollToSelectedIndex(animated: false)
     }
@@ -102,7 +118,7 @@ extension SecurityCardProvidersTabsView: UICollectionViewDataSource {
         let provider = securityCardProviders[indexPath.item]
         cell.configure(
             name: provider.name,
-            color: UIColor(hex: provider.colorHex),
+            color: UIColor(rgbHex: provider.primaryColorHex),
             selected: indexPath.item == selectedIndex
         )
         return cell
@@ -127,13 +143,20 @@ extension SecurityCardProvidersTabsView: UICollectionViewDelegateFlowLayout {
         layout collectionViewLayout: UICollectionViewLayout,
         sizeForItemAt indexPath: IndexPath
     ) -> CGSize {
+        if distributesEvenly {
+            // Tabs fill the whole row; a name that doesn't fit truncates with an ellipsis.
+            return CGSize(
+                width: collectionView.bounds.width / CGFloat(securityCardProviders.count),
+                height: Constants.cellHeight
+            )
+        }
+
         let name = securityCardProviders[indexPath.item].name
         let textWidth = (name as NSString)
             .size(withAttributes: [.font: MuunTheme.Font.Body.lg])
             .width
         let dynamicWidth = ceil(textWidth) + 2 * Constants.cellHorizontalPadding
-        let evenWidth = frame.width / Constants.preferredCellsOnScreen
-        let cellWidth = max(dynamicWidth, evenWidth)
-        return CGSize(width: cellWidth, height: Constants.cellHeight)
+        let minWidth = collectionView.bounds.width / Constants.scrollablePeekTabsOnScreen
+        return CGSize(width: max(dynamicWidth, minWidth), height: Constants.cellHeight)
     }
 }

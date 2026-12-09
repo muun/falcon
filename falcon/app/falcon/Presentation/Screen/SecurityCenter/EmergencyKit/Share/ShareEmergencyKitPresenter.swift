@@ -8,7 +8,6 @@
 
 import RxSwift
 import GoogleSignIn
-import GoogleAPIClientForREST
 import Foundation
 
 protocol ShareEmergencyKitPresenterDelegate: BasePresenterDelegate {
@@ -32,7 +31,6 @@ class ShareEmergencyKitPresenter<Delegate: ShareEmergencyKitPresenterDelegate>:
     fileprivate let emergencyKitVerificationCodesRepository: EmergencyKitRepository
     fileprivate let supportAction: SupportAction
     fileprivate let sessionActions: SessionActions
-    fileprivate let featureFlagsSelector: FeatureFlagsSelector
     fileprivate let timeTracker: TimeTracker
 
     init(
@@ -42,7 +40,6 @@ class ShareEmergencyKitPresenter<Delegate: ShareEmergencyKitPresenterDelegate>:
         emergencyKitVerificationCodesRepository: EmergencyKitRepository,
         feedbackAction: SupportAction,
         sessionActions: SessionActions,
-        featureFlagsSelector: FeatureFlagsSelector,
         timeTracker: TimeTracker
     ) {
         self.emergencyKitExportedAction = emergencyKitExportedAction
@@ -50,7 +47,6 @@ class ShareEmergencyKitPresenter<Delegate: ShareEmergencyKitPresenterDelegate>:
         self.emergencyKitVerificationCodesRepository = emergencyKitVerificationCodesRepository
         self.supportAction = feedbackAction
         self.sessionActions = sessionActions
-        self.featureFlagsSelector = featureFlagsSelector
         self.timeTracker = timeTracker
 
         super.init(delegate: delegate)
@@ -59,32 +55,20 @@ class ShareEmergencyKitPresenter<Delegate: ShareEmergencyKitPresenterDelegate>:
     override func setUp() {
         super.setUp()
 
-        let newKitE2eTrace = timeTracker.start(.ekE2eNewKitGeneration)
-        let legacyKitE2eTrace = timeTracker.start(.ekE2eLegacyKitGeneration)
+        let trace = timeTracker.start(.ekE2eNewKitGeneration)
 
-        let obs = emergencyKitDataSelector.get().asObservable()
-
-        // take(1): the EK is generated once. Without it, subsequent emissions (e.g. feature flags
-        // update) would call finish() again and crash since the timer was only started once.
-        subscribeTo(Observable.combineLatest(
-            obs,
-            featureFlagsSelector.run()
-        ).take(1)) { (data, flags) in
-            let isGoRendering = flags.contains(.ekGoRendering)
-            let kit = EmergencyKit.generate(
-                data: data,
-                usingGoImplementation: isGoRendering
-            )
-
-            if isGoRendering {
-                newKitE2eTrace.finish()
-            } else {
-                legacyKitE2eTrace.finish()
+        subscribeTo(emergencyKitDataSelector.get().asObservable().take(1)) { data in
+            do {
+                let kit = try EmergencyKit.generate(data: data)
+                self.reportGenerated(kit: kit)
+                self.emergencyKitVerificationCodesRepository.store(code: kit.verificationCode)
+                self.delegate.gotEmergencyKit(kit)
+                trace.finish()
+            } catch {
+                Logger.log(error: error)
+                self.delegate.abortExportBecauseOfError()
+                trace.finish(outcome: .failure)
             }
-
-            self.reportGenerated(kit: kit)
-            self.emergencyKitVerificationCodesRepository.store(code: kit.verificationCode)
-            self.delegate.gotEmergencyKit(kit)
         }
     }
 

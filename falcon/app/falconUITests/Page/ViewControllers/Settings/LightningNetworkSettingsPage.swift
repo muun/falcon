@@ -21,12 +21,12 @@ final class LightningNetworkSettingsPage: UIElementPage<UIElements.Pages.Lightni
     }
 
     func openDropdownFromBtcOption() -> ReceiveFormatActionSheetPage {
-        Page.app.staticTexts[L10n.ReceiveFormatSettingDropdownView.receiveFormatBTCOption].tap()
+        Page.app.staticTexts[L10n.ReceiveFormatSettingDropdownView.bitcoinCurrentValue].tap()
         return ReceiveFormatActionSheetPage()
     }
 
     func openDropdownFromLnOption() -> ReceiveFormatActionSheetPage {
-        Page.app.staticTexts[L10n.ReceiveFormatSettingDropdownView.receiveFormatLNOption].tap()
+        Page.app.staticTexts[L10n.ReceiveFormatSettingDropdownView.lightningCurrentValue].tap()
         return ReceiveFormatActionSheetPage()
     }
 }

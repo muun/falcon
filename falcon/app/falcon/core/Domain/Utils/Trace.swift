@@ -7,7 +7,14 @@
 
 import Foundation
 
-/// A running timing measurement. Call finish to report the elapsed time.
+/// How a traced operation ended. Reported alongside the elapsed time so failed runs can be told
+/// apart from successful ones when analyzing timings.
+enum TraceOutcome: String {
+    case success
+    case failure
+}
+
+/// A running timing measurement. Call finish to report the elapsed time and outcome.
 final class Trace {
 
     private let label: String
@@ -40,8 +47,9 @@ final class Trace {
         manualChildren.append((label, String(value)))
     }
 
-    /// Report the elapsed time to analytics.
-    func finish() {
+    /// Report the elapsed time and outcome to analytics. Pass .failure when the traced
+    /// operation did not complete successfully.
+    func finish(outcome: TraceOutcome = .success) {
         guard !finished else {
             let log = "[TIMING] \(label) finished more than once"
             Logger.log(error: NSError(domain: log, code: 1))
@@ -58,15 +66,20 @@ final class Trace {
             TimeTrackerEvent(
                 label: label,
                 elapsedMs: Int(elapsedMs),
+                outcome: outcome,
                 children: childMap
             )
         )
     }
 
-    /// Execute block and report elapsed time when it returns, even if it throws.
+    /// Execute block and report elapsed time when it returns: as a success if it returns normally,
+    /// as a failure if it throws. The thrown error propagates unchanged.
     @discardableResult
     func toMeasure<T>(_ block: () throws -> T) rethrows -> T {
-        defer { finish() }
-        return try block()
+        var outcome = TraceOutcome.failure
+        defer { finish(outcome: outcome) }
+        let value = try block()
+        outcome = .success
+        return value
     }
 }

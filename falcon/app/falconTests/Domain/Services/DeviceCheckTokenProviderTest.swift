@@ -119,6 +119,30 @@ class DeviceCheckTokenProviderTest: MuunTestCase {
         XCTAssertEqual(deviceCheckAdapter.isSupportedCalledCount, 0)
     }
 
+    func test_provideRateLimited_concurrentCalls_provideEachTokenOnce() {
+        deviceCheckAdapter.tokenExpected = successfullToken
+        let provider = self.provider
+        let timer = self.timer
+        provider.start()
+
+        let deadline = Date().addingTimeInterval(1)
+        let lock = NSLock()
+        var provided = 0
+        DispatchQueue.concurrentPerform(iterations: 8) { worker in
+            var workerProvided = 0
+            while Date() < deadline {
+                if worker == 0 {
+                    timer.tic()
+                } else if provider.provide(ignoreRateLimit: false) != nil {
+                    workerProvided += 1
+                }
+            }
+            lock.withLock { provided += workerProvided }
+        }
+
+        XCTAssertLessThanOrEqual(provided, deviceCheckAdapter.generateTokenCalledCount)
+    }
+
     private func putTimerInParanoidMode() {
         timer.currentTimeInterval = paranoidRefreshTimeInSedonds
     }

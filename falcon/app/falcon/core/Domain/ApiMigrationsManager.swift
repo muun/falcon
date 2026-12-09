@@ -16,14 +16,14 @@ public class ApiMigrationsManager {
 
     public init(
         apiMigrationsVersionRepository: ApiMigrationsVersionRepository,
-        fetchSwapServerKeyAction: FetchSwapServerKeyAction,
         migrateFingerprintsAction: MigrateFingerprintsAction,
         migrateUserSkippedEmail: MigrateUserSkippedEmailAction
     ) {
 
         self.apiMigrationsVersionRepository = apiMigrationsVersionRepository
 
-        registerMigration(version: 1, action: fetchSwapServerKeyAction.run)
+        // Was FetchSwapServerKeyAction. Kept as a no-op so stored migration versions stay valid.
+        registerMigration(version: 1, action: { })
         registerMigration(version: 2, action: migrateFingerprintsAction.run)
         // redo migrate fingerprints migration because it did not have proper error handling the
         // first time

@@ -48,7 +48,7 @@ final class FeatureFlagsOverridesRepository {
     }
 
     private func storageKey(for flag: FeatureFlags) -> String? {
-        if case let .overridable(_, libwalletKeySuffix) = flag.overrideMetadata {
+        if case let .overridable(_, _, libwalletKeySuffix) = flag.overrideMetadata {
             return libwalletKeyPrefix + libwalletKeySuffix
         }
         // It should not be executed, all the flags are overridable at this point.

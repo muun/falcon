@@ -15,7 +15,6 @@
 		0CA82E8E7FFE6691A50E4CFFE4F77BC4 /* SQLLiteral.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C61CB348AC8D213A46924220F149BE6 /* SQLLiteral.swift */; };
 		0F63379FDF5818D9890AF70DAC85D402 /* SQLSpecificExpressible+QueryInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FFB3CCE1ED03CBC6EF366D42B1DB703 /* SQLSpecificExpressible+QueryInterface.swift */; };
 		0FA995A2CE48FD376043870704C832AC /* DatabaseDateComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B938EEA67161655D8378CF4B26ABE9 /* DatabaseDateComponents.swift */; };
-		135C4686D351A4954D74E7F1506B388C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 811FBA493434C35F252B87BC7842E9F1 /* Foundation.framework */; };
 		14671473A8D157C77A244F6F857F3D4A /* NSNull.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD94BD9A3A5666241E21CB7AFE20232 /* NSNull.swift */; };
 		15847C05814AE52A873263109D4F334E /* OrderedDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C6F10C950F50BCB8EBC517295AB526 /* OrderedDictionary.swift */; };
 		1832C5B2BD75D5476E8201481D6812F6 /* DatabaseValueConvertible.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF12FFFAC6ACE1F038D93C9142B8F1BA /* DatabaseValueConvertible.swift */; };
@@ -96,6 +95,7 @@
 		B3E6A3A8EA42A62603325A85302B30B8 /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBC94063DF957FA3A039677D6AD783BA /* Configuration.swift */; };
 		B7CFFF71B3DB8524CE281947D269C84D /* StatementAuthorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15E1B42FD61B8EF4298D110B1FF6269 /* StatementAuthorizer.swift */; };
 		BA6C070A5404B3E7EDF6716C8AFC6631 /* UUID.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15A6832E87B0051ECCEF4CFF55D0F52 /* UUID.swift */; };
+		BA775BE653F7C3AE83C8FB592CAA83B2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C6329C98B565043F4C8BEC3493FDA44 /* Foundation.framework */; };
 		BE1A933790EFEB6E88BE60319E765448 /* FetchRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0605F3FD67B1AD30D16D07E0D9BA3950 /* FetchRequest.swift */; };
 		BE59EAAE42163848A73CF4B72196C444 /* DatabaseError.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB89459198F262414AC63E6EEFBC0352 /* DatabaseError.swift */; };
 		BF69909938A7EA3645B7BE26639ED732 /* ReadWriteBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9393A4B4C7FB1862C75F72E143D1CA53 /* ReadWriteBox.swift */; };
@@ -157,6 +157,7 @@
 		17D1FEA42B7A9A9750E62A15E15FF342 /* DatabaseMigrator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DatabaseMigrator.swift; path = GRDB/Migration/DatabaseMigrator.swift; sourceTree = "<group>"; };
 		187F8DC247992FA4C55AAB4AA3DC9F08 /* DatabaseQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DatabaseQueue.swift; path = GRDB/Core/DatabaseQueue.swift; sourceTree = "<group>"; };
 		1C0A7CF4286CF532CE7CC063192E3F91 /* ValueObservation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ValueObservation.swift; path = GRDB/ValueObservation/ValueObservation.swift; sourceTree = "<group>"; };
+		1C6329C98B565043F4C8BEC3493FDA44 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		1D613B370964CB4B5D65FB65B0771497 /* EncodableRecord+Encodable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "EncodableRecord+Encodable.swift"; path = "GRDB/Record/EncodableRecord+Encodable.swift"; sourceTree = "<group>"; };
 		1E06720AF0124D6B57C1E2FC9B86446F /* FetchableRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FetchableRecord.swift; path = GRDB/Record/FetchableRecord.swift; sourceTree = "<group>"; };
 		1E67DF419F6BF85EA4E594256A935407 /* SerializedDatabase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SerializedDatabase.swift; path = GRDB/Core/SerializedDatabase.swift; sourceTree = "<group>"; };
@@ -208,7 +209,6 @@
 		7A82A0A68D3CEC939A6FA6BD5BEB9249 /* HasOneThroughAssociation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HasOneThroughAssociation.swift; path = GRDB/QueryInterface/Request/Association/HasOneThroughAssociation.swift; sourceTree = "<group>"; };
 		7B3B4DF6EC0726D7F9927D0746733137 /* DatabaseFunction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DatabaseFunction.swift; path = GRDB/Core/DatabaseFunction.swift; sourceTree = "<group>"; };
 		810FF1BCD16AD8BF98D8BF2B9F9EB9A5 /* ValueObservation+Count.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ValueObservation+Count.swift"; path = "GRDB/ValueObservation/ValueObservation+Count.swift"; sourceTree = "<group>"; };
-		811FBA493434C35F252B87BC7842E9F1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		8297A3E3F76B3C1A4482253CD8C0C261 /* SQLQuery.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SQLQuery.swift; path = GRDB/QueryInterface/SQL/SQLQuery.swift; sourceTree = "<group>"; };
 		861C2E5A58644C2D8D1A6BD006B750B6 /* FetchableRecord+Decodable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "FetchableRecord+Decodable.swift"; path = "GRDB/Record/FetchableRecord+Decodable.swift"; sourceTree = "<group>"; };
 		8620AB4891AA04B7BE48BDFF78D41C73 /* Inflections.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Inflections.swift; path = GRDB/Utils/Inflections.swift; sourceTree = "<group>"; };
@@ -285,13 +285,21 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				135C4686D351A4954D74E7F1506B388C /* Foundation.framework in Frameworks */,
+				BA775BE653F7C3AE83C8FB592CAA83B2 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		39ACCA6F9A6547357BC4199B9F59B81A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				1C6329C98B565043F4C8BEC3493FDA44 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		5D8414EF8F383E950DFA183EFCAB2C06 = {
 			isa = PBXGroup;
 			children = (
@@ -312,7 +320,7 @@
 		83507182C62B4527FE9E5E6A9A5534B5 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				94BB28F0F5F77DC4005E71C96FA68429 /* iOS */,
+				39ACCA6F9A6547357BC4199B9F59B81A /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -325,14 +333,6 @@
 			);
 			name = GRDB.swift;
 			path = GRDB.swift;
-			sourceTree = "<group>";
-		};
-		94BB28F0F5F77DC4005E71C96FA68429 /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				811FBA493434C35F252B87BC7842E9F1 /* Foundation.framework */,
-			);
-			name = iOS;
 			sourceTree = "<group>";
 		};
 		A83A22E8E0C5826E206BBB7BAD730411 /* Support Files */ = {
@@ -537,7 +537,7 @@
 			);
 			mainGroup = 5D8414EF8F383E950DFA183EFCAB2C06;
 			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
+			preferredProjectObjectVersion = 100;
 			productRefGroup = 8160B0A38B521BA1863F2EB3F8D54B6E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";

@@ -40,7 +40,7 @@ public class RefreshInvoicesAction: AsyncAction<()>, Runnable {
                     paymentHashHex: invoice.paymentHash!.toHexString(),
                     shortChannelId: invoice.shortChanId,
                     userPublicKey: WalletPublicKey(invoice.userHtlcKey!).toJson(),
-                    muunPublicKey: WalletPublicKey(invoice.muunHtlcKey!).toJson(),
+                    muunPublicKey: WalletPublicKey(invoice.cosignerHtlcKey!).toJson(),
                     identityPubKey: WalletPublicKey(invoice.identityKey!).toJson()
                 ))
             }

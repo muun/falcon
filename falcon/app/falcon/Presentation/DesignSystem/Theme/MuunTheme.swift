@@ -16,6 +16,10 @@
 
 import UIKit
 
+// The token hierarchy deliberately mirrors the Figma collections (Theme > Category > Token),
+// which nests types beyond what the rule allows.
+// swiftlint:disable nesting
+
 enum MuunTheme {
 
     enum Color {
@@ -77,6 +81,10 @@ enum MuunTheme {
             static let lg = UIFont.systemFont(
                 ofSize: 18,
                 weight: MuunAliases.FontWeight.textDefault
+            )
+            static let lgStrong = UIFont.systemFont(
+                ofSize: 18,
+                weight: MuunAliases.FontWeight.textStrong
             )
             static let md = UIFont.systemFont(
                 ofSize: 16,

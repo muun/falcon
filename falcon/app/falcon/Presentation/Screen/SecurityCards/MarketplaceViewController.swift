@@ -13,11 +13,11 @@ final class MarketplaceViewController: MUViewController {
         static let tabsViewHeight = MuunTheme.Legacy.s52
     }
 
-    private let titleLabel = UILabel()
     private let providerTabsView = SecurityCardProvidersTabsView()
+    private lazy var emptyView = MarketplaceEmptyView(delegate: self)
+    private let pageContainer = UIView()
     private var selectedProviderIndex = 0
     private lazy var presenter = instancePresenter(MarketplacePresenter.init, delegate: self)
-    private var cachedProviders: [SecurityCardProvider] = []
     private var pages: [UIViewController] = []
     private lazy var pageVC: UIPageViewController = {
         let vc = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal)
@@ -45,7 +45,7 @@ final class MarketplaceViewController: MUViewController {
         super.viewDidLoad()
 
         setupView()
-        presenter.loadData()
+        presenter.loadData(countryCode: presenter.selectedCountryCode)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -66,22 +66,15 @@ final class MarketplaceViewController: MUViewController {
     // Interface
 
     private func setupView() {
+        title = L10n.MarketplaceViewController.title
         setupCountryBarButton()
-        setupTitleView()
         setupProviderTabs()
         setupPages()
-    }
-
-    private func setupTitleView() {
-        titleLabel.text = L10n.MarketplaceViewController.title
-        titleLabel.font = MuunTheme.Font.Heading.h1
-        titleLabel.textAlignment = .center
-        navigationItem.titleView = titleLabel
+        setupEmptyView()
     }
 
     private func setupPages() {
         addChild(pageVC)
-        let pageContainer = UIView()
         pageContainer.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(pageContainer)
         pageContainer.addSubview(pageVC.view)
@@ -123,6 +116,24 @@ final class MarketplaceViewController: MUViewController {
         ])
     }
 
+    private func setupEmptyView() {
+        emptyView.isHidden = true
+        emptyView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(emptyView)
+
+        NSLayoutConstraint.activate([
+            emptyView.topAnchor.constraint(
+                equalTo: view.safeAreaLayoutGuide.topAnchor,
+                constant: MuunTheme.Spacing.sm
+            ),
+            emptyView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            emptyView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            emptyView.bottomAnchor.constraint(
+                equalTo: view.safeAreaLayoutGuide.bottomAnchor
+            )
+        ])
+    }
+
     private func setupCountryBarButton() {
         let countryButtonItem = UIBarButtonItem(
             title: presenter.selectedCountryFlag,
@@ -151,8 +162,8 @@ final class MarketplaceViewController: MUViewController {
 
 extension MarketplaceViewController: SecurityCardsProviderCarouselViewControllerDelegate {
     func carouselDidSelectCard(
-        provider: SecurityCardProvider,
-        card: SecurityCard,
+        providerUuid: String,
+        cardUuid: String,
         fromView: UIView,
         fromPriceFooter: UIView
     ) {
@@ -160,8 +171,8 @@ extension MarketplaceViewController: SecurityCardsProviderCarouselViewController
         let priceFooterFrame = fromPriceFooter.convert(fromPriceFooter.bounds, to: nil)
         let priceFooterSnapshot = fromPriceFooter.snapshotView(afterScreenUpdates: false)
         let vc = BuyDetailsViewController(
-            provider: provider,
-            card: card,
+            countryCode: presenter.selectedCountryCode,
+            cardUuid: cardUuid,
             initialCardFrame: fromFrame,
             initialPriceFooterSnapshot: priceFooterSnapshot,
             initialPriceFooterFrame: priceFooterFrame
@@ -177,8 +188,14 @@ extension MarketplaceViewController: SecurityCardsProviderCarouselViewController
 // MARK: - MarketplacePresenterDelegate
 
 extension MarketplaceViewController: MarketplacePresenterDelegate {
-    func update(providers: [SecurityCardProvider]) {
-        cachedProviders = providers
+    func update(providers: [MarketplaceProviderViewModel]) {
+        emptyView.isHidden = true
+        providerTabsView.isHidden = false
+        pageContainer.isHidden = false
+
+        // A reload (e.g. after a country change) can shrink the provider list,
+        // so a stale selection could scroll the tabs out of range.
+        selectedProviderIndex = 0
         providerTabsView.configure(
             securityCardProviders: providers,
             selectedIndex: selectedProviderIndex
@@ -195,6 +212,16 @@ extension MarketplaceViewController: MarketplacePresenterDelegate {
         guard let first = pages.first else { return }
         pageVC.setViewControllers([first], direction: .forward, animated: false)
         currentIndex = 0
+    }
+
+    func showEmptyState(countryName: String) {
+        emptyView.isHidden = false
+        providerTabsView.isHidden = true
+        pageContainer.isHidden = true
+        pages = []
+        selectedProviderIndex = 0
+        currentIndex = 0
+        emptyView.configure(countryName: countryName)
     }
 }
 
@@ -213,12 +240,29 @@ extension MarketplaceViewController: SecurityCardProvidersTabsViewDelegate {
     }
 }
 
+// MARK: - MarketplaceEmptyViewDelegate
+
+extension MarketplaceViewController: MarketplaceEmptyViewDelegate {
+    func emptyViewDidTapChooseCountry() {
+        didTapCountry()
+    }
+
+    func emptyViewDidTapContactUs() {
+        let nav = UINavigationController(
+            rootViewController: SupportViewController(type: .feedback)
+        )
+        present(nav, animated: true)
+    }
+}
+
 // MARK: - CountrySelectorViewControllerDelegate
 
 extension MarketplaceViewController: CountrySelectorViewControllerDelegate {
     func countrySelectorDidSelect(country: Country) {
         presenter.set(selectedCountry: country)
         navigationItem.rightBarButtonItem?.title = presenter.selectedCountryFlag
+        selectedProviderIndex = 0
+        presenter.loadData(countryCode: country.code)
     }
 }
 

@@ -7,625 +7,136 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		04083ECD8D47DAD1554F3125F4A78E9D /* Pods-falconPushNotifications-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 40B35CB55BB2BC4DBF2A6CF659245AD2 /* Pods-falconPushNotifications-dummy.m */; };
-		196CA1BE08C7122617952595CC4972FE /* Pods-Muun-falconUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 599F5037979119D369E4BACA0558B024 /* Pods-Muun-falconUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		4A3AA4FABCBD5008F6EE75E15BD56125 /* Pods-falconTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 6AB46F8CFEBF61D41D8744FC33ED8772 /* Pods-falconTests-dummy.m */; };
-		4A631B1A08EE4182C93BD571948D40C3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		593B3E6E79B5742CA10375DBB21A4501 /* Pods-falconPushNotifications-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 4CFC468EE905C6EEAC97CF56B99F44A6 /* Pods-falconPushNotifications-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		6A06218DFF55667A07ED34422A516C91 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		7256F83E52925764CDF7F9D50BCB0D6D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		76DF0AC39F0F183B961280DCEBBA1BE6 /* Pods-falconTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = C2BFE04D7EF285D80B3672A80CC0D928 /* Pods-falconTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		CF018B62CA709752ED9AD5FCD64B265A /* Pods-Muun-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = DBAF5B8B6AFFD217FCAB8A6436BAC590 /* Pods-Muun-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		D2FC0A30143704EBA7CE0CD6013C2344 /* Pods-Muun-falconUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = C64956B28E755B8FA8E4BEA292D5FF3D /* Pods-Muun-falconUITests-dummy.m */; };
-		DABEE485F817868F520641A75295E363 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		E92C7EB9C5E61175CD2817923F55F3B1 /* Pods-Muun-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CE962E73FB7E366A23EE91498C6728E /* Pods-Muun-dummy.m */; };
+		12218733CE9F82953D432C2B39D132D0 /* Pods-Muun-falconUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = B5B660ACC0F4EE03706351149EB11A34 /* Pods-Muun-falconUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		47FF2CDB8DA69DDE2077F925B3555804 /* Pods-Muun-falconUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = F33B79F4124B4539622B19D358FA7DD2 /* Pods-Muun-falconUITests-dummy.m */; };
+		4A3AA4FABCBD5008F6EE75E15BD56125 /* Pods-falconTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = EF61C7757DEDABA890E05A8CD5638E8E /* Pods-falconTests-dummy.m */; };
+		6366D136A927AF0C6CD90510D5EDD736 /* Pods-Muun-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 87E09202870FEE57A5E59E43BC823705 /* Pods-Muun-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		76DF0AC39F0F183B961280DCEBBA1BE6 /* Pods-falconTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = EA6747B89F9C28A242ED1530F678BA37 /* Pods-falconTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		810C8B15E30C1BD1D73431FD9B6DB05C /* Pods-Muun-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C0FB8CB688C9A5F514C8AC32366AF21 /* Pods-Muun-dummy.m */; };
+		81D73E58B4B211DA2C4F43BE7926B611 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		CC756779DC1298940A131ECC2BF86A27 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		E11E07F5B49452C6C5BE527837543593 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		02897F751234F85B8A2FD223C4C23C4B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 164F5CFACB33579B7822355B49E76131 /* GoogleUtilities.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 80B861CBFC18436AFD9A3703F00CEEC4;
-			remoteInfo = GoogleUtilities;
-		};
-		10532D927F70BAD58EAC8119F69F7E8C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4BD5DE1E00ED67A59118DB4A3CD5F288;
-			remoteInfo = FirebaseCore;
-		};
-		1624952B6932AAE89B10043F0394E43E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 3DC59710253F562E6B3BE135BABFBA19;
-			remoteInfo = FirebaseAnalytics;
-		};
-		1B2C62899F82F5A08DFC08CE8938329D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = ECF729B352986DADCFCA5F289FEA144B /* AppAuth.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4EFA7E4CE531453CF475A9A4322A84F8;
-			remoteInfo = AppAuth;
-		};
-		1B39303F80B25220CBC03C05356A48FD /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 615BB6D15EC37D16C898941802F0D251;
-			remoteInfo = PromisesObjC;
-		};
-		1B792F12E2378A51ECCB9E4475C0E44D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 990B821FCC6595B8EBC121BBFD843EBD;
-			remoteInfo = FirebaseCoreExtension;
-		};
-		20462804616D220EC67EC03AD1D7839E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 78B41281B6D2EAC6C3C75FFE5052E985;
-			remoteInfo = GoogleDataTransport;
-		};
-		2286D19CF56CB79D51C863970A5326E2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = F8006328C579782402418E6C6605DE15;
-			remoteInfo = FirebaseCrashlytics;
-		};
-		232CA0FCC47BB1CC0A61753761B69344 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 74F8546390271B8B98DAEEA6C7402A0C /* Firebase.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C75A99DD64880BCFE15DA7AFAA653EE6;
-			remoteInfo = "Firebase-Analytics-Core-CoreOnly-Crashlytics-Messaging";
-		};
-		24636E8AEA9957C9CF9A50F91BC2C852 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 5141209CC29AF79FFB5703E3712E76EF;
-			remoteInfo = FirebaseInstallations;
-		};
-		24AB65BDB8B7F1E4E022555FAAAAF80D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 53EE59D10E8B705104DB2DA3959A4D24 /* GoogleSignIn.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 70D52585A9FA4EEA343010638ADABC11;
-			remoteInfo = GoogleSignIn;
-		};
-		26603D32DCC0490A69A241CF3B3CABDA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9677266E0E3834B96EA12E3394F9063D;
-			remoteInfo = GoogleAppMeasurement;
-		};
-		269F36F6C0C72E50908BA056EE7165C1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 990B821FCC6595B8EBC121BBFD843EBD;
-			remoteInfo = FirebaseCoreExtension;
-		};
-		2AB3AD84D3107B15073CE08E0CA0390F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4BD5DE1E00ED67A59118DB4A3CD5F288;
-			remoteInfo = FirebaseCore;
-		};
-		2CDD29719A52CF6BF0B2726868735F4C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3DF3D793E91D3C6F490C95A40626194E /* GTMSessionFetcher.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = BD7A8A3BC22FD28DCB40568BE43D7C70;
-			remoteInfo = GTMSessionFetcher;
-		};
-		31C40D01D8077AB616B4688C7FC5B29C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = B0AF320DC874CA8819AE2752BD84CC6E;
-			remoteInfo = FirebaseRemoteConfigInterop;
-		};
-		32023CD087262FCD8C93DC1795966A43 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = EAD207B5ED8AD7FA4A70C0723B4901AA;
-			remoteInfo = FirebaseSessions;
-		};
-		350FF58FCDE26E5493A3BBC2A9C7A794 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 085681EE814F526E5A3F987A2CAE9BF7 /* GRDB.swift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9BFFF3EB042705945C38B38FFB810AE2;
-			remoteInfo = GRDB.swift;
-		};
-		387CFF1E12042E9A6C224163AFB56AA1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 74F8546390271B8B98DAEEA6C7402A0C /* Firebase.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C75A99DD64880BCFE15DA7AFAA653EE6;
-			remoteInfo = "Firebase-Analytics-Core-CoreOnly-Crashlytics-Messaging";
-		};
-		3EF2A95CFE03990FDAECB76E8D8D9238 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4C7A354C707066BF43817564F9419F89 /* Dip.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 501C5CCDEC7C0091AFD7691259C66AC9;
-			remoteInfo = Dip;
-		};
-		3FDA3FB497355FA93BB1A2FB01004EF3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4BD5DE1E00ED67A59118DB4A3CD5F288;
-			remoteInfo = FirebaseCore;
-		};
-		4352B66CEFF1E9861DFECAAC72B18249 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 78B41281B6D2EAC6C3C75FFE5052E985;
-			remoteInfo = GoogleDataTransport;
-		};
-		506C40FC21A6CCEC15755018B425FF6C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 237817E1676326D9D3FB1F097CE0568E /* FirebaseMessaging.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 07B1CA595486D0B88A10EEBC5BAF2614;
-			remoteInfo = FirebaseMessaging;
-		};
-		50C4A034A121A746467303B953F8F8DB /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 74F8546390271B8B98DAEEA6C7402A0C /* Firebase.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 653AF76FD912AA49F6645199D1C392BB;
-			remoteInfo = "Firebase.default-CoreOnly";
-		};
-		5474E71856EF4F727DC91A7C8C6481C6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = CD5857E2EED13CA5EA1662727DE09222;
-			remoteInfo = PromisesSwift;
-		};
-		556BBEA5020F53836871F69C19524AD1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 3DC59710253F562E6B3BE135BABFBA19;
-			remoteInfo = FirebaseAnalytics;
-		};
-		5E0DDD0AA3FD5A208A0CD34932ED4256 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 70012D81B25B99FBED6E9263E3779B40 /* RxBlocking.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C791DBA507D577C5DCDBE4909DA9C7C7;
-			remoteInfo = RxBlocking;
-		};
-		62B2423A6AA89373B6928DBF9E5EE271 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 215C8B60FC87B4008679D614286E6E58 /* RxSwift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = F0179EE061353B7A322F596E97844774;
-			remoteInfo = RxSwift;
-		};
-		6FC3193A94EF45114602C35B2DBBE70F /* PBXContainerItemProxy */ = {
+		24B87FC7838B4A31C252008049E15125 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 3382B28DAD6293E86F2B58B05CA7A07E;
 			remoteInfo = "Pods-Muun";
 		};
-		6FFE753919307C76C342323212018674 /* PBXContainerItemProxy */ = {
+		278E474E85CCDEF98A9CF34ED06CCA45 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = EAD207B5ED8AD7FA4A70C0723B4901AA;
-			remoteInfo = FirebaseSessions;
-		};
-		7120AC58E0BDCBC2C30294D349FC816F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 615BB6D15EC37D16C898941802F0D251;
-			remoteInfo = PromisesObjC;
-		};
-		739D90EBF21941F80D6842A04B391DAB /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 70012D81B25B99FBED6E9263E3779B40 /* RxBlocking.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C791DBA507D577C5DCDBE4909DA9C7C7;
-			remoteInfo = RxBlocking;
-		};
-		7439CDB62DADBFB97EEF328D3CC79ACF /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 76797D963CE1843B594BAB9BCC8BD652 /* RxGRDB.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = E692B0850D76A4FF2BFAA7660490A883;
-			remoteInfo = RxGRDB;
-		};
-		74CE30853C5984EB047D9C3E213AB4B6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9677266E0E3834B96EA12E3394F9063D;
-			remoteInfo = GoogleAppMeasurement;
-		};
-		754878DF68F542EA7930B03F32C7A77D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = F8006328C579782402418E6C6605DE15;
-			remoteInfo = FirebaseCrashlytics;
-		};
-		75EFCE4CE9695B1AE8BD2D3A2901FFE5 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9677266E0E3834B96EA12E3394F9063D;
-			remoteInfo = GoogleAppMeasurement;
-		};
-		79CF8C70C49F95FBD3882796ED827847 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 5141209CC29AF79FFB5703E3712E76EF;
-			remoteInfo = FirebaseInstallations;
-		};
-		7D0BD01598C645418B856E2B19261299 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 76797D963CE1843B594BAB9BCC8BD652 /* RxGRDB.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = E692B0850D76A4FF2BFAA7660490A883;
-			remoteInfo = RxGRDB;
-		};
-		7FC62FC954784560E5DE98AB346C0636 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9F772FBA71782A3D876726A92972174A;
-			remoteInfo = FirebaseCoreInternal;
-		};
-		8202F55AC98B59D923E52A563E0129F8 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BC124BE8358EF39257F5A267B5221718 /* GTMAppAuth.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = AFFE62B58843E7D325544E4D760E8920;
-			remoteInfo = GTMAppAuth;
-		};
-		859451FA1F5DD83F7F9A39AE9627D111 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4C7A354C707066BF43817564F9419F89 /* Dip.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 501C5CCDEC7C0091AFD7691259C66AC9;
-			remoteInfo = Dip;
-		};
-		88771F05505AA20EA3CE858DBA8EC16C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9B2AB0B1E1493422FE30BE33EF05451D /* GoogleAPIClientForREST.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = E899E01EE94E3AAE44DBC0A0C183AD70;
-			remoteInfo = GoogleAPIClientForREST;
-		};
-		9376D54EB2B8FEF367325E2FCE1CCCA3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 215C8B60FC87B4008679D614286E6E58 /* RxSwift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = F0179EE061353B7A322F596E97844774;
-			remoteInfo = RxSwift;
-		};
-		94514CF7E6A64363151FFDBA4F1950E2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 052B66B57BF269A4B160A5659F7D46D4;
-			remoteInfo = nanopb;
-		};
-		99BF03771910EBF15341FD50E2B12B17 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 3DC59710253F562E6B3BE135BABFBA19;
-			remoteInfo = FirebaseAnalytics;
-		};
-		9CF5FA9F2D5AC807C2470473E5BF52FF /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = CD5857E2EED13CA5EA1662727DE09222;
-			remoteInfo = PromisesSwift;
-		};
-		A0956BB5F2FCC00739BB95E81EAC4B70 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = B0AF320DC874CA8819AE2752BD84CC6E;
-			remoteInfo = FirebaseRemoteConfigInterop;
-		};
-		A672C2AD741EDD8DBD78F810C714136B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3DF3D793E91D3C6F490C95A40626194E /* GTMSessionFetcher.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = BD7A8A3BC22FD28DCB40568BE43D7C70;
-			remoteInfo = GTMSessionFetcher;
-		};
-		A6F0209E3C07BCB43FD33F34080A9F7E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = CC509C1471F2BC7B142EF5439E45030E /* SwiftLint.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = DF739ADE66FA54F9BBFF97A8CB609E34;
-			remoteInfo = SwiftLint;
-		};
-		A909F54F60FFD0AF66217058700E2025 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9F772FBA71782A3D876726A92972174A;
-			remoteInfo = FirebaseCoreInternal;
-		};
-		B3FE4DF1F6A4E0AF8B8BF0A66A89BDFE /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 164F5CFACB33579B7822355B49E76131 /* GoogleUtilities.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 80B861CBFC18436AFD9A3703F00CEEC4;
-			remoteInfo = GoogleUtilities;
-		};
-		C19C4655D5F1853FA6432B4716481E8D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 9F772FBA71782A3D876726A92972174A;
-			remoteInfo = FirebaseCoreInternal;
-		};
-		C2CB74A79741DF75723D242F83309F1D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 615BB6D15EC37D16C898941802F0D251;
-			remoteInfo = PromisesObjC;
-		};
-		C53345029B6BAC3FB609322CA43AE32E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06213BFA007632F37A140DFB60D5F8A /* SwiftGen.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 548854F438ED9C4BB6CE5AE9861083C9;
-			remoteInfo = SwiftGen;
-		};
-		C5C7F4CA9EB1612CDDEC6FCA5B26CE43 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = CC509C1471F2BC7B142EF5439E45030E /* SwiftLint.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = DF739ADE66FA54F9BBFF97A8CB609E34;
-			remoteInfo = SwiftLint;
-		};
-		C5D1DD2CF4D91C26BF7B6D9E3073B3C3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = CD5857E2EED13CA5EA1662727DE09222;
-			remoteInfo = PromisesSwift;
-		};
-		CF6F61F44492FABDF58130DE7118A5D0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = EAD207B5ED8AD7FA4A70C0723B4901AA;
-			remoteInfo = FirebaseSessions;
-		};
-		D0A2D370A5CFC7658CD8E92EE5B73C0C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 052B66B57BF269A4B160A5659F7D46D4;
-			remoteInfo = nanopb;
-		};
-		D3179AE5F257940095EDF776EFED1671 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06213BFA007632F37A140DFB60D5F8A /* SwiftGen.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 548854F438ED9C4BB6CE5AE9861083C9;
-			remoteInfo = SwiftGen;
-		};
-		D56DF785D919102A218BF503A33D7A24 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 78B41281B6D2EAC6C3C75FFE5052E985;
-			remoteInfo = GoogleDataTransport;
-		};
-		D5A7BC51C37171562261EFCE010E5325 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9B2AB0B1E1493422FE30BE33EF05451D /* GoogleAPIClientForREST.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = E899E01EE94E3AAE44DBC0A0C183AD70;
-			remoteInfo = GoogleAPIClientForREST;
-		};
-		D92EECE5250231F49F86B5B9007044CA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BC124BE8358EF39257F5A267B5221718 /* GTMAppAuth.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = AFFE62B58843E7D325544E4D760E8920;
-			remoteInfo = GTMAppAuth;
-		};
-		D966A7F5B6EFBAA848A0BF01D43926E0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 53EE59D10E8B705104DB2DA3959A4D24 /* GoogleSignIn.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 70D52585A9FA4EEA343010638ADABC11;
-			remoteInfo = GoogleSignIn;
-		};
-		E0D53B94C681E9EDF3DAA282747F37F4 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = ECF729B352986DADCFCA5F289FEA144B /* AppAuth.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4EFA7E4CE531453CF475A9A4322A84F8;
-			remoteInfo = AppAuth;
-		};
-		E1DE41666C29D003BBC0329506794FD3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = B0AF320DC874CA8819AE2752BD84CC6E;
-			remoteInfo = FirebaseRemoteConfigInterop;
-		};
-		E73BA3D42A831E0FE5AA4BF9D6D3424B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 052B66B57BF269A4B160A5659F7D46D4;
-			remoteInfo = nanopb;
-		};
-		E976E966330172FEF8D9A02118AB2431 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 085681EE814F526E5A3F987A2CAE9BF7 /* GRDB.swift.xcodeproj */;
+			containerPortal = 772EB2122A23F1B924F04F57C1C5CBD5 /* GRDB.swift.xcodeproj */;
 			proxyType = 1;
 			remoteGlobalIDString = 9BFFF3EB042705945C38B38FFB810AE2;
 			remoteInfo = GRDB.swift;
 		};
-		EEB861D647D8617CB9199C11C33C75EB /* PBXContainerItemProxy */ = {
+		29A255D3A9062B3F32C3EF4CFADA0699 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 164F5CFACB33579B7822355B49E76131 /* GoogleUtilities.xcodeproj */;
+			containerPortal = 5AC9163B471385A58832D4C018E055ED /* RxBlocking.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = 80B861CBFC18436AFD9A3703F00CEEC4;
-			remoteInfo = GoogleUtilities;
+			remoteGlobalIDString = C791DBA507D577C5DCDBE4909DA9C7C7;
+			remoteInfo = RxBlocking;
 		};
-		F2BCB6D3A31A2D5DFC39B09ED20BE36C /* PBXContainerItemProxy */ = {
+		3CA9BA4CB3C95D1595145C0FB8DEF1C5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics.xcodeproj */;
+			containerPortal = 7CBF93748CBEFF38742305EA069EC0A1 /* RxSwift.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = F8006328C579782402418E6C6605DE15;
-			remoteInfo = FirebaseCrashlytics;
+			remoteGlobalIDString = F0179EE061353B7A322F596E97844774;
+			remoteInfo = RxSwift;
 		};
-		F3832B77E7F95C971C72C512586DA70F /* PBXContainerItemProxy */ = {
+		689F87207A4268EA8C7E2ABEEC45792E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations.xcodeproj */;
+			containerPortal = 5AC9163B471385A58832D4C018E055ED /* RxBlocking.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = 5141209CC29AF79FFB5703E3712E76EF;
-			remoteInfo = FirebaseInstallations;
+			remoteGlobalIDString = C791DBA507D577C5DCDBE4909DA9C7C7;
+			remoteInfo = RxBlocking;
 		};
-		FC46CF0DA332CCAE8CE18BC9EA303595 /* PBXContainerItemProxy */ = {
+		6A8C70611F5E2EBF2289AB816C88BAD4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension.xcodeproj */;
+			containerPortal = 48A961F3A4EEA15700100A532EBA32A0 /* RxGRDB.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = 990B821FCC6595B8EBC121BBFD843EBD;
-			remoteInfo = FirebaseCoreExtension;
+			remoteGlobalIDString = E692B0850D76A4FF2BFAA7660490A883;
+			remoteInfo = RxGRDB;
 		};
-		FD7BBF5B5066C9B64D0436E93765D808 /* PBXContainerItemProxy */ = {
+		EC11B0261203F5C6DDD75AB8A69738AA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 237817E1676326D9D3FB1F097CE0568E /* FirebaseMessaging.xcodeproj */;
+			containerPortal = 772EB2122A23F1B924F04F57C1C5CBD5 /* GRDB.swift.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = 07B1CA595486D0B88A10EEBC5BAF2614;
-			remoteInfo = FirebaseMessaging;
+			remoteGlobalIDString = 9BFFF3EB042705945C38B38FFB810AE2;
+			remoteInfo = GRDB.swift;
+		};
+		F2B70D807FA2BB456C96755CC21AE113 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7CBF93748CBEFF38742305EA069EC0A1 /* RxSwift.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = F0179EE061353B7A322F596E97844774;
+			remoteInfo = RxSwift;
+		};
+		FC8B440ABA40A979C917C0C6224BFF52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48A961F3A4EEA15700100A532EBA32A0 /* RxGRDB.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = E692B0850D76A4FF2BFAA7660490A883;
+			remoteInfo = RxGRDB;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0057E9255B16A15AF7C39D953041C4A3 /* Pods-falconPushNotifications.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-falconPushNotifications.modulemap"; sourceTree = "<group>"; };
-		07E1F46CF8D251E912F237F6A28DDEAB /* Pods-Muun-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Muun-acknowledgements.markdown"; sourceTree = "<group>"; };
-		085681EE814F526E5A3F987A2CAE9BF7 /* GRDB.swift */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GRDB.swift; path = GRDB.swift.xcodeproj; sourceTree = "<group>"; };
 		0DB6201CF657CD903558F8D4A860BB4F /* Pods-Muun-falconUITests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-Muun-falconUITests"; path = Pods_Muun_falconUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		115767BA5263A611AB976E14EFF7B8EA /* Pods-falconPushNotifications-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-falconPushNotifications-resources.sh"; sourceTree = "<group>"; };
-		133B157E2A8FF38A2EFFC83C0E011A0D /* Pods-falconTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.release.xcconfig"; sourceTree = "<group>"; };
-		164F5CFACB33579B7822355B49E76131 /* GoogleUtilities */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GoogleUtilities; path = GoogleUtilities.xcodeproj; sourceTree = "<group>"; };
-		1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GoogleAppMeasurement; path = GoogleAppMeasurement.xcodeproj; sourceTree = "<group>"; };
-		1F74F2D8784923D7229388907B44B7A3 /* Pods-falconTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconTests-Info.plist"; sourceTree = "<group>"; };
-		215C8B60FC87B4008679D614286E6E58 /* RxSwift */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxSwift; path = RxSwift.xcodeproj; sourceTree = "<group>"; };
-		237817E1676326D9D3FB1F097CE0568E /* FirebaseMessaging */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseMessaging; path = FirebaseMessaging.xcodeproj; sourceTree = "<group>"; };
-		25CA23FF5C809D4B58835CB5389E44C6 /* Pods-falconPushNotifications-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconPushNotifications-acknowledgements.plist"; sourceTree = "<group>"; };
-		27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseCore; path = FirebaseCore.xcodeproj; sourceTree = "<group>"; };
-		2BE113203C54E1B8CC5401AD6761C962 /* Pods-falconTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconTests-acknowledgements.plist"; sourceTree = "<group>"; };
-		384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		3A5AC50D113F3B5C955494621EF91FF8 /* Pods-falconTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-falconTests.modulemap"; sourceTree = "<group>"; };
-		3AAE09097510FD3C6E42CC908F74C5F5 /* Pods-Muun-falconUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Muun-falconUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
-		3DF3D793E91D3C6F490C95A40626194E /* GTMSessionFetcher */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GTMSessionFetcher; path = GTMSessionFetcher.xcodeproj; sourceTree = "<group>"; };
-		40B35CB55BB2BC4DBF2A6CF659245AD2 /* Pods-falconPushNotifications-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-falconPushNotifications-dummy.m"; sourceTree = "<group>"; };
-		40B91EAB305EBE5246EB1101D851A37B /* Pods-falconTests.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.release-dogfood.xcconfig"; sourceTree = "<group>"; };
+		14C9DDED59A33E6E4B3134A97FF9F564 /* Pods-falconTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-falconTests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		2536D3E9DC753A1BDD5A709198E62923 /* Pods-Muun.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.release-dogfood.xcconfig"; sourceTree = "<group>"; };
+		27640A611EB223F08D16851B9584F213 /* Pods-Muun-falconUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-falconUITests-acknowledgements.plist"; sourceTree = "<group>"; };
+		2C0FB8CB688C9A5F514C8AC32366AF21 /* Pods-Muun-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Muun-dummy.m"; sourceTree = "<group>"; };
+		2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		2D751158E52E94058F1735D39CF98BA1 /* Pods-Muun.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.release.xcconfig"; sourceTree = "<group>"; };
+		3AB8F957FE19B9F0B328959CD881E177 /* Pods-falconTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-falconTests.modulemap"; sourceTree = "<group>"; };
+		3D62E6C9523A3C17E19647BEB3DAEAB6 /* Pods-falconTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconTests-acknowledgements.plist"; sourceTree = "<group>"; };
 		44785EA841F22E48E7F602EC11F708C6 /* Pods-Muun */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-Muun"; path = Pods_Muun.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		47C9D5F2B6233A1C7BCDCAB345660D05 /* Pods-falconPushNotifications.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconPushNotifications.debug.xcconfig"; sourceTree = "<group>"; };
-		49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseCrashlytics; path = FirebaseCrashlytics.xcodeproj; sourceTree = "<group>"; };
-		4A0046E6E25A7632012C060D9EA5E4CD /* Pods-Muun.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.release-dogfood.xcconfig"; sourceTree = "<group>"; };
-		4C7A354C707066BF43817564F9419F89 /* Dip */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Dip; path = Dip.xcodeproj; sourceTree = "<group>"; };
-		4CFC468EE905C6EEAC97CF56B99F44A6 /* Pods-falconPushNotifications-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-falconPushNotifications-umbrella.h"; sourceTree = "<group>"; };
-		500D5FBFCA6827F351B1227E7AD0FD76 /* Pods-Muun-falconUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Muun-falconUITests.modulemap"; sourceTree = "<group>"; };
-		508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = nanopb; path = nanopb.xcodeproj; sourceTree = "<group>"; };
-		52E14BD7EBC9B3D7AFD2B364C51A6CDA /* Pods-falconPushNotifications-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconPushNotifications-Info.plist"; sourceTree = "<group>"; };
-		53EE59D10E8B705104DB2DA3959A4D24 /* GoogleSignIn */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GoogleSignIn; path = GoogleSignIn.xcodeproj; sourceTree = "<group>"; };
-		54337387C964A7C651D511FA68E58561 /* Pods-Muun-falconUITests-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-Muun-falconUITests-resources.sh"; sourceTree = "<group>"; };
-		591D92C731EEA858A0933008FD8EE00B /* Pods-falconPushNotifications-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-falconPushNotifications-acknowledgements.markdown"; sourceTree = "<group>"; };
-		599F5037979119D369E4BACA0558B024 /* Pods-Muun-falconUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Muun-falconUITests-umbrella.h"; sourceTree = "<group>"; };
-		6014DC20CF2C41861D1489F744FFC4F9 /* Pods-falconTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.debug.xcconfig"; sourceTree = "<group>"; };
-		636466E9FD63A99CE82F280D4AD0733C /* Pods-Muun-falconUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-falconUITests-Info.plist"; sourceTree = "<group>"; };
-		6482E62C8092CB074010B3F1A78933B1 /* Pods-Muun.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.release.xcconfig"; sourceTree = "<group>"; };
-		654599A0A1076A6862DACCA733FC2126 /* Pods-Muun-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-acknowledgements.plist"; sourceTree = "<group>"; };
-		6AB46F8CFEBF61D41D8744FC33ED8772 /* Pods-falconTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-falconTests-dummy.m"; sourceTree = "<group>"; };
-		6E3376B2BC052BF89DAF34B7DB50B7FA /* Pods-Muun-falconUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		6E7C3F9A9081A29640DBB890BA2280DA /* Pods-falconTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-falconTests-acknowledgements.markdown"; sourceTree = "<group>"; };
-		6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseCoreInternal; path = FirebaseCoreInternal.xcodeproj; sourceTree = "<group>"; };
-		70012D81B25B99FBED6E9263E3779B40 /* RxBlocking */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxBlocking; path = RxBlocking.xcodeproj; sourceTree = "<group>"; };
-		74F8546390271B8B98DAEEA6C7402A0C /* Firebase */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Firebase; path = Firebase.xcodeproj; sourceTree = "<group>"; };
-		76797D963CE1843B594BAB9BCC8BD652 /* RxGRDB */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxGRDB; path = RxGRDB.xcodeproj; sourceTree = "<group>"; };
-		79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseAnalytics; path = FirebaseAnalytics.xcodeproj; sourceTree = "<group>"; };
-		7D8E0B1B16BA9734E9C2ACA6DBEB393E /* Pods-Muun-falconUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-falconUITests-acknowledgements.plist"; sourceTree = "<group>"; };
-		85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = PromisesObjC; path = PromisesObjC.xcodeproj; sourceTree = "<group>"; };
-		8CE962E73FB7E366A23EE91498C6728E /* Pods-Muun-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Muun-dummy.m"; sourceTree = "<group>"; };
-		9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseRemoteConfigInterop; path = FirebaseRemoteConfigInterop.xcodeproj; sourceTree = "<group>"; };
-		9B2AB0B1E1493422FE30BE33EF05451D /* GoogleAPIClientForREST */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GoogleAPIClientForREST; path = GoogleAPIClientForREST.xcodeproj; sourceTree = "<group>"; };
+		48A961F3A4EEA15700100A532EBA32A0 /* RxGRDB */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxGRDB; path = RxGRDB.xcodeproj; sourceTree = "<group>"; };
+		53C00FB3A635E078FC2FBD37AF5A6972 /* Pods-falconTests.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.release-dogfood.xcconfig"; sourceTree = "<group>"; };
+		547BD3205A7A015E72544678080F8C2A /* Pods-Muun-falconUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.release.xcconfig"; sourceTree = "<group>"; };
+		58F730E05332E817F5315DED88A03A02 /* Pods-Muun-falconUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		5AC9163B471385A58832D4C018E055ED /* RxBlocking */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxBlocking; path = RxBlocking.xcodeproj; sourceTree = "<group>"; };
+		772EB2122A23F1B924F04F57C1C5CBD5 /* GRDB.swift */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GRDB.swift; path = GRDB.swift.xcodeproj; sourceTree = "<group>"; };
+		7CBF93748CBEFF38742305EA069EC0A1 /* RxSwift */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RxSwift; path = RxSwift.xcodeproj; sourceTree = "<group>"; };
+		87E09202870FEE57A5E59E43BC823705 /* Pods-Muun-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Muun-umbrella.h"; sourceTree = "<group>"; };
+		93F79C027DE862EC52DDF7661927A519 /* Pods-Muun.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Muun.modulemap"; sourceTree = "<group>"; };
 		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseInstallations; path = FirebaseInstallations.xcodeproj; sourceTree = "<group>"; };
-		BC124BE8358EF39257F5A267B5221718 /* GTMAppAuth */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GTMAppAuth; path = GTMAppAuth.xcodeproj; sourceTree = "<group>"; };
-		BCE54DAAC58F5AA6CC110A974DA46671 /* Pods-falconPushNotifications */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-falconPushNotifications"; path = Pods_falconPushNotifications.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C06213BFA007632F37A140DFB60D5F8A /* SwiftGen */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SwiftGen; path = SwiftGen.xcodeproj; sourceTree = "<group>"; };
-		C237F290DAB9B33A32B541E522EAAC3D /* Pods-Muun-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-Muun-resources.sh"; sourceTree = "<group>"; };
-		C2BFE04D7EF285D80B3672A80CC0D928 /* Pods-falconTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-falconTests-umbrella.h"; sourceTree = "<group>"; };
-		C64956B28E755B8FA8E4BEA292D5FF3D /* Pods-Muun-falconUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Muun-falconUITests-dummy.m"; sourceTree = "<group>"; };
-		CC509C1471F2BC7B142EF5439E45030E /* SwiftLint */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SwiftLint; path = SwiftLint.xcodeproj; sourceTree = "<group>"; };
-		CE19F3B6AE4B2C9FA66BFFB5529FB6F9 /* Pods-Muun.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.debug.xcconfig"; sourceTree = "<group>"; };
-		D29DFC47635E0B4A3266B2D979C1DF13 /* Pods-falconPushNotifications.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconPushNotifications.release.xcconfig"; sourceTree = "<group>"; };
-		D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = PromisesSwift; path = PromisesSwift.xcodeproj; sourceTree = "<group>"; };
-		D5CB42B83F63C687765CFD60B9E13AF0 /* Pods-Muun-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-Info.plist"; sourceTree = "<group>"; };
-		DBAF5B8B6AFFD217FCAB8A6436BAC590 /* Pods-Muun-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Muun-umbrella.h"; sourceTree = "<group>"; };
-		E242C22518D5E54173A48D0F5EACEE00 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.release-dogfood.xcconfig"; sourceTree = "<group>"; };
-		E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseCoreExtension; path = FirebaseCoreExtension.xcodeproj; sourceTree = "<group>"; };
+		A8C8A3A6D5BF330FA3A852C9747F2F8E /* Pods-Muun-falconUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Muun-falconUITests.modulemap"; sourceTree = "<group>"; };
+		A904C11128CA893C34A3DAB7625BBE1A /* Pods-Muun-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Muun-acknowledgements.markdown"; sourceTree = "<group>"; };
+		B5B660ACC0F4EE03706351149EB11A34 /* Pods-Muun-falconUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Muun-falconUITests-umbrella.h"; sourceTree = "<group>"; };
+		B9AB7CBE5B5DFD32F749AF72C972778A /* Pods-Muun-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-acknowledgements.plist"; sourceTree = "<group>"; };
+		CB610D3540D26F3D4A9F07945B7EF312 /* Pods-Muun-falconUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-falconUITests-Info.plist"; sourceTree = "<group>"; };
+		CBE621BA8F4B1D06691C49CBA10BED37 /* Pods-Muun-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Muun-Info.plist"; sourceTree = "<group>"; };
+		CE5FF8A7224E7A4E07CFD256DC28AF48 /* Pods-falconTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.release.xcconfig"; sourceTree = "<group>"; };
+		CF5245B6F52D5A60B8F9E9898692B841 /* Pods-Muun-falconUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Muun-falconUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		CFBFBC512CEBB8E74A6B488AD1AA853D /* Pods-falconTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconTests.debug.xcconfig"; sourceTree = "<group>"; };
+		D40152E0E9003276D965FDC738D52249 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.release-dogfood.xcconfig"; sourceTree = "<group>"; };
+		E32D2AFF3D34A353E3FC469E2F11EE0F /* Pods-Muun.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun.debug.xcconfig"; sourceTree = "<group>"; };
+		E8479156AADDB11B1B876A152CAC1685 /* Pods-falconTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-falconTests-Info.plist"; sourceTree = "<group>"; };
 		E926CDC03B5E76E836FBB0474D8B7DDC /* Pods-falconTests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-falconTests"; path = Pods_falconTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GoogleDataTransport; path = GoogleDataTransport.xcodeproj; sourceTree = "<group>"; };
-		EBB857A701181A0FBD261ED444294CD0 /* Pods-falconPushNotifications.release-dogfood.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-falconPushNotifications.release-dogfood.xcconfig"; sourceTree = "<group>"; };
-		ECF729B352986DADCFCA5F289FEA144B /* AppAuth */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = AppAuth; path = AppAuth.xcodeproj; sourceTree = "<group>"; };
-		F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FirebaseSessions; path = FirebaseSessions.xcodeproj; sourceTree = "<group>"; };
-		F8F138CAF8A9E934270819A168F78A58 /* Pods-Muun.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Muun.modulemap"; sourceTree = "<group>"; };
-		FA123661A1671EC3D595C4C43CD05C2D /* Pods-Muun-falconUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Muun-falconUITests.release.xcconfig"; sourceTree = "<group>"; };
+		EA6747B89F9C28A242ED1530F678BA37 /* Pods-falconTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-falconTests-umbrella.h"; sourceTree = "<group>"; };
+		EF61C7757DEDABA890E05A8CD5638E8E /* Pods-falconTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-falconTests-dummy.m"; sourceTree = "<group>"; };
+		F33B79F4124B4539622B19D358FA7DD2 /* Pods-Muun-falconUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Muun-falconUITests-dummy.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		78B727A4C90303FD27698CA2CC29D62A /* Frameworks */ = {
+		1953F3DFC78F0AF57CBC8C632ED3A588 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4A631B1A08EE4182C93BD571948D40C3 /* Foundation.framework in Frameworks */,
+				81D73E58B4B211DA2C4F43BE7926B611 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		81E18F8EFB60CC4FB6B57ABEC0B3C197 /* Frameworks */ = {
+		1D229FE13E8E36112A714841D509540B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6A06218DFF55667A07ED34422A516C91 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		87E2FE4985E320027310C3BB653B8C28 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				DABEE485F817868F520641A75295E363 /* Foundation.framework in Frameworks */,
+				CC756779DC1298940A131ECC2BF86A27 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -633,35 +144,77 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7256F83E52925764CDF7F9D50BCB0D6D /* Foundation.framework in Frameworks */,
+				E11E07F5B49452C6C5BE527837543593 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		06CFB0F1DEC9A36B0568E3C00A6A8D7A /* Pods-Muun */ = {
+		17D51F958586A523071A59E392E85391 /* Targets Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				F8F138CAF8A9E934270819A168F78A58 /* Pods-Muun.modulemap */,
-				07E1F46CF8D251E912F237F6A28DDEAB /* Pods-Muun-acknowledgements.markdown */,
-				654599A0A1076A6862DACCA733FC2126 /* Pods-Muun-acknowledgements.plist */,
-				8CE962E73FB7E366A23EE91498C6728E /* Pods-Muun-dummy.m */,
-				D5CB42B83F63C687765CFD60B9E13AF0 /* Pods-Muun-Info.plist */,
-				C237F290DAB9B33A32B541E522EAAC3D /* Pods-Muun-resources.sh */,
-				DBAF5B8B6AFFD217FCAB8A6436BAC590 /* Pods-Muun-umbrella.h */,
-				CE19F3B6AE4B2C9FA66BFFB5529FB6F9 /* Pods-Muun.debug.xcconfig */,
-				6482E62C8092CB074010B3F1A78933B1 /* Pods-Muun.release.xcconfig */,
-				4A0046E6E25A7632012C060D9EA5E4CD /* Pods-Muun.release-dogfood.xcconfig */,
+				1C5980E9AA13694D956B32D073A3E5D6 /* Pods-falconTests */,
+				6001D03D6C16C9A4C10947D01BB584EC /* Pods-Muun */,
+				25560849ECD8319E8D05F4D3FDAD7DEA /* Pods-Muun-falconUITests */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		1C5980E9AA13694D956B32D073A3E5D6 /* Pods-falconTests */ = {
+			isa = PBXGroup;
+			children = (
+				3AB8F957FE19B9F0B328959CD881E177 /* Pods-falconTests.modulemap */,
+				14C9DDED59A33E6E4B3134A97FF9F564 /* Pods-falconTests-acknowledgements.markdown */,
+				3D62E6C9523A3C17E19647BEB3DAEAB6 /* Pods-falconTests-acknowledgements.plist */,
+				EF61C7757DEDABA890E05A8CD5638E8E /* Pods-falconTests-dummy.m */,
+				E8479156AADDB11B1B876A152CAC1685 /* Pods-falconTests-Info.plist */,
+				EA6747B89F9C28A242ED1530F678BA37 /* Pods-falconTests-umbrella.h */,
+				CFBFBC512CEBB8E74A6B488AD1AA853D /* Pods-falconTests.debug.xcconfig */,
+				CE5FF8A7224E7A4E07CFD256DC28AF48 /* Pods-falconTests.release.xcconfig */,
+				53C00FB3A635E078FC2FBD37AF5A6972 /* Pods-falconTests.release-dogfood.xcconfig */,
+			);
+			name = "Pods-falconTests";
+			path = "Target Support Files/Pods-falconTests";
+			sourceTree = "<group>";
+		};
+		25560849ECD8319E8D05F4D3FDAD7DEA /* Pods-Muun-falconUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A8C8A3A6D5BF330FA3A852C9747F2F8E /* Pods-Muun-falconUITests.modulemap */,
+				CF5245B6F52D5A60B8F9E9898692B841 /* Pods-Muun-falconUITests-acknowledgements.markdown */,
+				27640A611EB223F08D16851B9584F213 /* Pods-Muun-falconUITests-acknowledgements.plist */,
+				F33B79F4124B4539622B19D358FA7DD2 /* Pods-Muun-falconUITests-dummy.m */,
+				CB610D3540D26F3D4A9F07945B7EF312 /* Pods-Muun-falconUITests-Info.plist */,
+				B5B660ACC0F4EE03706351149EB11A34 /* Pods-Muun-falconUITests-umbrella.h */,
+				58F730E05332E817F5315DED88A03A02 /* Pods-Muun-falconUITests.debug.xcconfig */,
+				547BD3205A7A015E72544678080F8C2A /* Pods-Muun-falconUITests.release.xcconfig */,
+				D40152E0E9003276D965FDC738D52249 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */,
+			);
+			name = "Pods-Muun-falconUITests";
+			path = "Target Support Files/Pods-Muun-falconUITests";
+			sourceTree = "<group>";
+		};
+		6001D03D6C16C9A4C10947D01BB584EC /* Pods-Muun */ = {
+			isa = PBXGroup;
+			children = (
+				93F79C027DE862EC52DDF7661927A519 /* Pods-Muun.modulemap */,
+				A904C11128CA893C34A3DAB7625BBE1A /* Pods-Muun-acknowledgements.markdown */,
+				B9AB7CBE5B5DFD32F749AF72C972778A /* Pods-Muun-acknowledgements.plist */,
+				2C0FB8CB688C9A5F514C8AC32366AF21 /* Pods-Muun-dummy.m */,
+				CBE621BA8F4B1D06691C49CBA10BED37 /* Pods-Muun-Info.plist */,
+				87E09202870FEE57A5E59E43BC823705 /* Pods-Muun-umbrella.h */,
+				E32D2AFF3D34A353E3FC469E2F11EE0F /* Pods-Muun.debug.xcconfig */,
+				2D751158E52E94058F1735D39CF98BA1 /* Pods-Muun.release.xcconfig */,
+				2536D3E9DC753A1BDD5A709198E62923 /* Pods-Muun.release-dogfood.xcconfig */,
 			);
 			name = "Pods-Muun";
 			path = "Target Support Files/Pods-Muun";
 			sourceTree = "<group>";
 		};
-		1974E399B158AA96CCCB84E1736BE7E2 /* Products */ = {
+		71B18762A29FBD0F36F6BA97BBD344AD /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				BCE54DAAC58F5AA6CC110A974DA46671 /* Pods-falconPushNotifications */,
 				E926CDC03B5E76E836FBB0474D8B7DDC /* Pods-falconTests */,
 				44785EA841F22E48E7F602EC11F708C6 /* Pods-Muun */,
 				0DB6201CF657CD903558F8D4A860BB4F /* Pods-Muun-falconUITests */,
@@ -669,33 +222,23 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		376C92570D65DA7E10902F003F9E095D /* Pods-Muun-falconUITests */ = {
+		7AECBA61365544F357B06DE1C8710425 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				500D5FBFCA6827F351B1227E7AD0FD76 /* Pods-Muun-falconUITests.modulemap */,
-				3AAE09097510FD3C6E42CC908F74C5F5 /* Pods-Muun-falconUITests-acknowledgements.markdown */,
-				7D8E0B1B16BA9734E9C2ACA6DBEB393E /* Pods-Muun-falconUITests-acknowledgements.plist */,
-				C64956B28E755B8FA8E4BEA292D5FF3D /* Pods-Muun-falconUITests-dummy.m */,
-				636466E9FD63A99CE82F280D4AD0733C /* Pods-Muun-falconUITests-Info.plist */,
-				54337387C964A7C651D511FA68E58561 /* Pods-Muun-falconUITests-resources.sh */,
-				599F5037979119D369E4BACA0558B024 /* Pods-Muun-falconUITests-umbrella.h */,
-				6E3376B2BC052BF89DAF34B7DB50B7FA /* Pods-Muun-falconUITests.debug.xcconfig */,
-				FA123661A1671EC3D595C4C43CD05C2D /* Pods-Muun-falconUITests.release.xcconfig */,
-				E242C22518D5E54173A48D0F5EACEE00 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */,
+				2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */,
 			);
-			name = "Pods-Muun-falconUITests";
-			path = "Target Support Files/Pods-Muun-falconUITests";
+			name = iOS;
 			sourceTree = "<group>";
 		};
-		695B8C709269E3F90E8B0AFD0EB67F97 /* Targets Support Files */ = {
+		A1AD9422B19147FBDA2CFF0AA3679AB2 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				E41DB97DC99A5CC3BD8ADF0B8B9B2B9E /* Pods-falconPushNotifications */,
-				FFC6CCF257C142183F9995BB3DCA209C /* Pods-falconTests */,
-				06CFB0F1DEC9A36B0568E3C00A6A8D7A /* Pods-Muun */,
-				376C92570D65DA7E10902F003F9E095D /* Pods-Muun-falconUITests */,
+				772EB2122A23F1B924F04F57C1C5CBD5 /* GRDB.swift */,
+				5AC9163B471385A58832D4C018E055ED /* RxBlocking */,
+				48A961F3A4EEA15700100A532EBA32A0 /* RxGRDB */,
+				7CBF93748CBEFF38742305EA069EC0A1 /* RxSwift */,
 			);
-			name = "Targets Support Files";
+			name = Pods;
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -703,122 +246,36 @@
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
-				F0A56DC882550EB8420E47C0D540036F /* Pods */,
-				1974E399B158AA96CCCB84E1736BE7E2 /* Products */,
-				695B8C709269E3F90E8B0AFD0EB67F97 /* Targets Support Files */,
+				A1AD9422B19147FBDA2CFF0AA3679AB2 /* Pods */,
+				71B18762A29FBD0F36F6BA97BBD344AD /* Products */,
+				17D51F958586A523071A59E392E85391 /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
 		};
 		D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				E4801F62A6B08CD9B5410329F1A18FDE /* iOS */,
+				7AECBA61365544F357B06DE1C8710425 /* iOS */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		E41DB97DC99A5CC3BD8ADF0B8B9B2B9E /* Pods-falconPushNotifications */ = {
-			isa = PBXGroup;
-			children = (
-				0057E9255B16A15AF7C39D953041C4A3 /* Pods-falconPushNotifications.modulemap */,
-				591D92C731EEA858A0933008FD8EE00B /* Pods-falconPushNotifications-acknowledgements.markdown */,
-				25CA23FF5C809D4B58835CB5389E44C6 /* Pods-falconPushNotifications-acknowledgements.plist */,
-				40B35CB55BB2BC4DBF2A6CF659245AD2 /* Pods-falconPushNotifications-dummy.m */,
-				52E14BD7EBC9B3D7AFD2B364C51A6CDA /* Pods-falconPushNotifications-Info.plist */,
-				115767BA5263A611AB976E14EFF7B8EA /* Pods-falconPushNotifications-resources.sh */,
-				4CFC468EE905C6EEAC97CF56B99F44A6 /* Pods-falconPushNotifications-umbrella.h */,
-				47C9D5F2B6233A1C7BCDCAB345660D05 /* Pods-falconPushNotifications.debug.xcconfig */,
-				D29DFC47635E0B4A3266B2D979C1DF13 /* Pods-falconPushNotifications.release.xcconfig */,
-				EBB857A701181A0FBD261ED444294CD0 /* Pods-falconPushNotifications.release-dogfood.xcconfig */,
-			);
-			name = "Pods-falconPushNotifications";
-			path = "Target Support Files/Pods-falconPushNotifications";
-			sourceTree = "<group>";
-		};
-		E4801F62A6B08CD9B5410329F1A18FDE /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		F0A56DC882550EB8420E47C0D540036F /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				ECF729B352986DADCFCA5F289FEA144B /* AppAuth */,
-				4C7A354C707066BF43817564F9419F89 /* Dip */,
-				74F8546390271B8B98DAEEA6C7402A0C /* Firebase */,
-				79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics */,
-				27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore */,
-				E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension */,
-				6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal */,
-				49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics */,
-				9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations */,
-				237817E1676326D9D3FB1F097CE0568E /* FirebaseMessaging */,
-				9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop */,
-				F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions */,
-				9B2AB0B1E1493422FE30BE33EF05451D /* GoogleAPIClientForREST */,
-				1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement */,
-				EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport */,
-				53EE59D10E8B705104DB2DA3959A4D24 /* GoogleSignIn */,
-				164F5CFACB33579B7822355B49E76131 /* GoogleUtilities */,
-				085681EE814F526E5A3F987A2CAE9BF7 /* GRDB.swift */,
-				BC124BE8358EF39257F5A267B5221718 /* GTMAppAuth */,
-				3DF3D793E91D3C6F490C95A40626194E /* GTMSessionFetcher */,
-				508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb */,
-				85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC */,
-				D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift */,
-				70012D81B25B99FBED6E9263E3779B40 /* RxBlocking */,
-				76797D963CE1843B594BAB9BCC8BD652 /* RxGRDB */,
-				215C8B60FC87B4008679D614286E6E58 /* RxSwift */,
-				C06213BFA007632F37A140DFB60D5F8A /* SwiftGen */,
-				CC509C1471F2BC7B142EF5439E45030E /* SwiftLint */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
-		FFC6CCF257C142183F9995BB3DCA209C /* Pods-falconTests */ = {
-			isa = PBXGroup;
-			children = (
-				3A5AC50D113F3B5C955494621EF91FF8 /* Pods-falconTests.modulemap */,
-				6E7C3F9A9081A29640DBB890BA2280DA /* Pods-falconTests-acknowledgements.markdown */,
-				2BE113203C54E1B8CC5401AD6761C962 /* Pods-falconTests-acknowledgements.plist */,
-				6AB46F8CFEBF61D41D8744FC33ED8772 /* Pods-falconTests-dummy.m */,
-				1F74F2D8784923D7229388907B44B7A3 /* Pods-falconTests-Info.plist */,
-				C2BFE04D7EF285D80B3672A80CC0D928 /* Pods-falconTests-umbrella.h */,
-				6014DC20CF2C41861D1489F744FFC4F9 /* Pods-falconTests.debug.xcconfig */,
-				133B157E2A8FF38A2EFFC83C0E011A0D /* Pods-falconTests.release.xcconfig */,
-				40B91EAB305EBE5246EB1101D851A37B /* Pods-falconTests.release-dogfood.xcconfig */,
-			);
-			name = "Pods-falconTests";
-			path = "Target Support Files/Pods-falconTests";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		2D6F4C9D9AA979C14EFFF7E0DCB26497 /* Headers */ = {
+		2AF7218F4478CC2EB89B10876906AA61 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				196CA1BE08C7122617952595CC4972FE /* Pods-Muun-falconUITests-umbrella.h in Headers */,
+				12218733CE9F82953D432C2B39D132D0 /* Pods-Muun-falconUITests-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		46D1792474A20C8E68D10306EB9591FA /* Headers */ = {
+		5F4D7569362F49EFC7AB06988FE1556E /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				593B3E6E79B5742CA10375DBB21A4501 /* Pods-falconPushNotifications-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		635D74D7B379BB6C55CDE3BD008EC7D7 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				CF018B62CA709752ED9AD5FCD64B265A /* Pods-Muun-umbrella.h in Headers */,
+				6366D136A927AF0C6CD90510D5EDD736 /* Pods-Muun-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -833,39 +290,6 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		0B6098A8552903F718DB55769585F6D2 /* Pods-falconPushNotifications */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = FE0A5BBB5D01AF03850A70EB3EAB7583 /* Build configuration list for PBXNativeTarget "Pods-falconPushNotifications" */;
-			buildPhases = (
-				46D1792474A20C8E68D10306EB9591FA /* Headers */,
-				7FFF150E31B435ECFB63678FC097D905 /* Sources */,
-				81E18F8EFB60CC4FB6B57ABEC0B3C197 /* Frameworks */,
-				40A6D7E3EE7D316E2E17638EB16E90ED /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				EED143FE987B59975DE1C53D0C1E7F1A /* PBXTargetDependency */,
-				664A3EBE6109F133FDC28181268FD78A /* PBXTargetDependency */,
-				BCBE2990804DA86F96FFD7F4BD515AB5 /* PBXTargetDependency */,
-				1E01134845DD9575411F0536374A0524 /* PBXTargetDependency */,
-				85A66BFCC15E62FA18E9623F22AC8985 /* PBXTargetDependency */,
-				6ED612EC83803A1BFDA9FA038E5CDC28 /* PBXTargetDependency */,
-				31D0093DF1BDDE600AABA75D9DA58E83 /* PBXTargetDependency */,
-				2C33723829BA5C6CBC0A92188668F8CD /* PBXTargetDependency */,
-				44216AD043FF5A6E218FEEF1B1538D2F /* PBXTargetDependency */,
-				30A8BFFA09407F37125C0139EDD1746D /* PBXTargetDependency */,
-				41DD3D594228BC99FDA78EA6C527CA0E /* PBXTargetDependency */,
-				2670D1E39A73901D89127BCA7C7BE42B /* PBXTargetDependency */,
-				0D6DBC4C7A8A87961C34936DFC3AF60D /* PBXTargetDependency */,
-				A38DAA75EBC707406E73EAF54789EA36 /* PBXTargetDependency */,
-				FBBD5644F46AC819C2F2958CA7AC4455 /* PBXTargetDependency */,
-			);
-			name = "Pods-falconPushNotifications";
-			productName = Pods_falconPushNotifications;
-			productReference = BCE54DAAC58F5AA6CC110A974DA46671 /* Pods-falconPushNotifications */;
-			productType = "com.apple.product-type.framework";
-		};
 		0E6B8919AE3918F8846B6A9227D9F20B /* Pods-falconTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 91503E32B7803B5DD4140DB35D981750 /* Build configuration list for PBXNativeTarget "Pods-falconTests" */;
@@ -878,7 +302,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				017C21547D130CAE015D84B387F1B4A6 /* PBXTargetDependency */,
+				446BA9FBDA572D9C08A3AE51526E14B4 /* PBXTargetDependency */,
 			);
 			name = "Pods-falconTests";
 			productName = Pods_falconTests;
@@ -887,44 +311,20 @@
 		};
 		3382B28DAD6293E86F2B58B05CA7A07E /* Pods-Muun */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 17240D3A8485E4BF5F978A5441E573DB /* Build configuration list for PBXNativeTarget "Pods-Muun" */;
+			buildConfigurationList = 21B95CA6277B6F4B3C161577DB9BC639 /* Build configuration list for PBXNativeTarget "Pods-Muun" */;
 			buildPhases = (
-				635D74D7B379BB6C55CDE3BD008EC7D7 /* Headers */,
-				85DB55E8393A9193CB364C83C884BA7A /* Sources */,
-				78B727A4C90303FD27698CA2CC29D62A /* Frameworks */,
-				847647BC238E365579848E802B65056B /* Resources */,
+				5F4D7569362F49EFC7AB06988FE1556E /* Headers */,
+				4D095FEFBC1C194CB37BA5245C4A28FC /* Sources */,
+				1D229FE13E8E36112A714841D509540B /* Frameworks */,
+				A638F3C89B633B54200F481C271F8911 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				18811BB1D078E98464915FB0C0CC538B /* PBXTargetDependency */,
-				7D1A53012E0A1BBE42B47B58D27AA5DB /* PBXTargetDependency */,
-				097413BCFE46FE22877C51007C21A84C /* PBXTargetDependency */,
-				F262F0281BEDB4D6DF850DCEFF19D503 /* PBXTargetDependency */,
-				BBFFAFBB15C431848F2F812D6C03BBD8 /* PBXTargetDependency */,
-				F342C0AC59EAB466A251FDC01DDA85D4 /* PBXTargetDependency */,
-				30CAF74E0B4E180E6A30D972F3C9E35F /* PBXTargetDependency */,
-				39DFAA531E1A301CE92D8995193A229A /* PBXTargetDependency */,
-				37D86F95F015458DEC383D30CA2CB5C6 /* PBXTargetDependency */,
-				5CEE412E96DD8394E9276B7C30EE8259 /* PBXTargetDependency */,
-				8E3E79326226AFF3D59107EA99C0AC97 /* PBXTargetDependency */,
-				DCEA8AB027EDFA2B9DAF54FC85AD391E /* PBXTargetDependency */,
-				FE5C7AD13E8713E359D014B9377A5FB9 /* PBXTargetDependency */,
-				D4F407E7404321C8ACCA870558B617FE /* PBXTargetDependency */,
-				63BAB560112B6136FF7FE7E1A430D7F8 /* PBXTargetDependency */,
-				8976C1F5694831FB2FBB9CBED5AD978A /* PBXTargetDependency */,
-				2F1770989D1B0E9CE43D96FF69CC76AA /* PBXTargetDependency */,
-				DA2E1DC9028D24096AA0BC92E99C5ED1 /* PBXTargetDependency */,
-				A1A6CA335F2A56B9C0A75B7F7FB96B42 /* PBXTargetDependency */,
-				78C728C65FE3849C0FC5C7541850EB6A /* PBXTargetDependency */,
-				7C435B4FF7E9F793B49F525050796AD9 /* PBXTargetDependency */,
-				93D2D79C85760979A3A664A18599401F /* PBXTargetDependency */,
-				4662EFE6A3EE678A9EFC22280B926C78 /* PBXTargetDependency */,
-				8F7983B32546D82082230CB5B04643EC /* PBXTargetDependency */,
-				73133CDA3F342733D7B5DC350609B7D9 /* PBXTargetDependency */,
-				59938DD0A6CE291B5E0284ED645C10F7 /* PBXTargetDependency */,
-				B8D50A265F27945D927E6F2AF09C672C /* PBXTargetDependency */,
-				2802D315C9E3E0705835C8CD39814707 /* PBXTargetDependency */,
+				F29B1BD6EA2768190CA1F8D5E9903DE6 /* PBXTargetDependency */,
+				4A7AA8AADFAFC0E7DCD4F624178A9BAC /* PBXTargetDependency */,
+				430ADAF855D5B076F107501599EE8737 /* PBXTargetDependency */,
+				701E4336ABC7B981ADF1FCADD9D6EF2F /* PBXTargetDependency */,
 			);
 			name = "Pods-Muun";
 			productName = Pods_Muun;
@@ -933,44 +333,20 @@
 		};
 		B9744DB64783D93A4F75BCC5F37E4953 /* Pods-Muun-falconUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 610C1C16EDD5CA225F5C9BCBBF03D448 /* Build configuration list for PBXNativeTarget "Pods-Muun-falconUITests" */;
+			buildConfigurationList = DF0B4EBDFF7339609EA34B1C4F9D287B /* Build configuration list for PBXNativeTarget "Pods-Muun-falconUITests" */;
 			buildPhases = (
-				2D6F4C9D9AA979C14EFFF7E0DCB26497 /* Headers */,
-				059857F7CDF03D27A3AE5EC2CA52D941 /* Sources */,
-				87E2FE4985E320027310C3BB653B8C28 /* Frameworks */,
-				9B9E49A3217CECCF1516165FBF0B5E46 /* Resources */,
+				2AF7218F4478CC2EB89B10876906AA61 /* Headers */,
+				6F80913573FC5B06910A08DE91B1F4A1 /* Sources */,
+				1953F3DFC78F0AF57CBC8C632ED3A588 /* Frameworks */,
+				B6F9E64548B988B4F3E483DF7E056C7B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				9A05D3BA307AC30431216F7B5ECEBAB8 /* PBXTargetDependency */,
-				0675F637D7406633DA946ECA9325C7C2 /* PBXTargetDependency */,
-				678FEE7479BED42CF0D27AAD30DAB0C8 /* PBXTargetDependency */,
-				C8B884505159364FF3CD45CE0A48F62D /* PBXTargetDependency */,
-				E2A24309983CCE148D1BB01B409A5C43 /* PBXTargetDependency */,
-				7F66C10EC17F7EF73BA228025B20568D /* PBXTargetDependency */,
-				BABDBAAF58BB4ACFD5ABD1B023A78893 /* PBXTargetDependency */,
-				9622FDBB2F0EA1154C59C7CFD98BFCCA /* PBXTargetDependency */,
-				A017B8A5094473C4B2BBC99A34445CCE /* PBXTargetDependency */,
-				AA42DC06A76DC12F1E44A51FF09B5AB4 /* PBXTargetDependency */,
-				431888DA5CC1DBAF00E26357B0CE21A0 /* PBXTargetDependency */,
-				D78B8CABD356B78792CDE7F6586DDCCE /* PBXTargetDependency */,
-				447634439D3391632C641D9AB88E3B42 /* PBXTargetDependency */,
-				737A40F16D1D329819E6CCD62545ADAB /* PBXTargetDependency */,
-				3D32C46C777FAC41E49D8B0D530E8212 /* PBXTargetDependency */,
-				6A068115D16662475D3AFCAAEC942860 /* PBXTargetDependency */,
-				06FD0B1C9ACBD1B323678DE1A9927E85 /* PBXTargetDependency */,
-				C0B75A61DB6E26D29D27C6FB2666A22B /* PBXTargetDependency */,
-				F317FE66F2E8CFD83907BAF040CD7C3D /* PBXTargetDependency */,
-				F8DCD609FB0BB08D9386BFDD60ACE7B5 /* PBXTargetDependency */,
-				A2F0686754E9DBCBC3964BF55349FE25 /* PBXTargetDependency */,
-				EA05961F15BC1478AEB0F295289DB241 /* PBXTargetDependency */,
-				277BAA51B1BAB890355956F96FC11200 /* PBXTargetDependency */,
-				52F3A5A1879EB6B96DA9D1D72043A172 /* PBXTargetDependency */,
-				5A5AB2901B49DBB5B294D58928C728D3 /* PBXTargetDependency */,
-				E0DBC3092D41352EA07A71C99373B449 /* PBXTargetDependency */,
-				88382E206D7937FAE8707548A9762714 /* PBXTargetDependency */,
-				4A43EE8555C77920A2F6428475E56E2A /* PBXTargetDependency */,
+				5CFF376BF5D72E0C519C6E480C0563AE /* PBXTargetDependency */,
+				761DC0E5C15E4676093333000CDB0D54 /* PBXTargetDependency */,
+				5BFC237768104CBA8B385554F03D5842 /* PBXTargetDependency */,
+				D95C19AEAAF8ABC06AEB41ACCBD971CC /* PBXTargetDependency */,
 			);
 			name = "Pods-Muun-falconUITests";
 			productName = Pods_Muun_falconUITests;
@@ -996,98 +372,25 @@
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
 			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = 1974E399B158AA96CCCB84E1736BE7E2 /* Products */;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 71B18762A29FBD0F36F6BA97BBD344AD /* Products */;
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProjectRef = ECF729B352986DADCFCA5F289FEA144B /* AppAuth */;
+					ProjectRef = 772EB2122A23F1B924F04F57C1C5CBD5 /* GRDB.swift */;
 				},
 				{
-					ProjectRef = 4C7A354C707066BF43817564F9419F89 /* Dip */;
+					ProjectRef = 5AC9163B471385A58832D4C018E055ED /* RxBlocking */;
 				},
 				{
-					ProjectRef = 74F8546390271B8B98DAEEA6C7402A0C /* Firebase */;
+					ProjectRef = 48A961F3A4EEA15700100A532EBA32A0 /* RxGRDB */;
 				},
 				{
-					ProjectRef = 79CCC0AEE6560977F49415A30FB19B22 /* FirebaseAnalytics */;
-				},
-				{
-					ProjectRef = 27FC85BA5EBB585AFA86227359CB8AEF /* FirebaseCore */;
-				},
-				{
-					ProjectRef = E56E22DFE627EA7E7906B470D3908DCA /* FirebaseCoreExtension */;
-				},
-				{
-					ProjectRef = 6F45A758706BB3A960520702A49E84A6 /* FirebaseCoreInternal */;
-				},
-				{
-					ProjectRef = 49F5FD1B5C55F47F3B9B7EDF3BA38E19 /* FirebaseCrashlytics */;
-				},
-				{
-					ProjectRef = 9E6E29892A76C7D3A4E1DB8F74DE7BD6 /* FirebaseInstallations */;
-				},
-				{
-					ProjectRef = 237817E1676326D9D3FB1F097CE0568E /* FirebaseMessaging */;
-				},
-				{
-					ProjectRef = 9187550BBAD21BF1B644AEF8B1ECFC29 /* FirebaseRemoteConfigInterop */;
-				},
-				{
-					ProjectRef = F14344E47645D0F8F39F0C04EC92B18E /* FirebaseSessions */;
-				},
-				{
-					ProjectRef = 085681EE814F526E5A3F987A2CAE9BF7 /* GRDB.swift */;
-				},
-				{
-					ProjectRef = BC124BE8358EF39257F5A267B5221718 /* GTMAppAuth */;
-				},
-				{
-					ProjectRef = 3DF3D793E91D3C6F490C95A40626194E /* GTMSessionFetcher */;
-				},
-				{
-					ProjectRef = 9B2AB0B1E1493422FE30BE33EF05451D /* GoogleAPIClientForREST */;
-				},
-				{
-					ProjectRef = 1E5767DAF57FF24B093C7D92B583A3AF /* GoogleAppMeasurement */;
-				},
-				{
-					ProjectRef = EA736099D52FBF25DC9D5A6ADB9F8464 /* GoogleDataTransport */;
-				},
-				{
-					ProjectRef = 53EE59D10E8B705104DB2DA3959A4D24 /* GoogleSignIn */;
-				},
-				{
-					ProjectRef = 164F5CFACB33579B7822355B49E76131 /* GoogleUtilities */;
-				},
-				{
-					ProjectRef = 85325EEC4BD9BD2A6083D69D6C9DC87A /* PromisesObjC */;
-				},
-				{
-					ProjectRef = D45FB6056A16DB8F3C2B2083FC945CAD /* PromisesSwift */;
-				},
-				{
-					ProjectRef = 70012D81B25B99FBED6E9263E3779B40 /* RxBlocking */;
-				},
-				{
-					ProjectRef = 76797D963CE1843B594BAB9BCC8BD652 /* RxGRDB */;
-				},
-				{
-					ProjectRef = 215C8B60FC87B4008679D614286E6E58 /* RxSwift */;
-				},
-				{
-					ProjectRef = C06213BFA007632F37A140DFB60D5F8A /* SwiftGen */;
-				},
-				{
-					ProjectRef = CC509C1471F2BC7B142EF5439E45030E /* SwiftLint */;
-				},
-				{
-					ProjectRef = 508F03B7C1440F1B3C30D4A2B366D4A4 /* nanopb */;
+					ProjectRef = 7CBF93748CBEFF38742305EA069EC0A1 /* RxSwift */;
 				},
 			);
 			projectRoot = "";
 			targets = (
-				0B6098A8552903F718DB55769585F6D2 /* Pods-falconPushNotifications */,
 				0E6B8919AE3918F8846B6A9227D9F20B /* Pods-falconTests */,
 				3382B28DAD6293E86F2B58B05CA7A07E /* Pods-Muun */,
 				B9744DB64783D93A4F75BCC5F37E4953 /* Pods-Muun-falconUITests */,
@@ -1103,21 +406,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		40A6D7E3EE7D316E2E17638EB16E90ED /* Resources */ = {
+		A638F3C89B633B54200F481C271F8911 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		847647BC238E365579848E802B65056B /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		9B9E49A3217CECCF1516165FBF0B5E46 /* Resources */ = {
+		B6F9E64548B988B4F3E483DF7E056C7B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1127,14 +423,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		059857F7CDF03D27A3AE5EC2CA52D941 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				D2FC0A30143704EBA7CE0CD6013C2344 /* Pods-Muun-falconUITests-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		2D85DDF8CD76DECBAB3FAA916645AF01 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1143,392 +431,77 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7FFF150E31B435ECFB63678FC097D905 /* Sources */ = {
+		4D095FEFBC1C194CB37BA5245C4A28FC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				04083ECD8D47DAD1554F3125F4A78E9D /* Pods-falconPushNotifications-dummy.m in Sources */,
+				810C8B15E30C1BD1D73431FD9B6DB05C /* Pods-Muun-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		85DB55E8393A9193CB364C83C884BA7A /* Sources */ = {
+		6F80913573FC5B06910A08DE91B1F4A1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E92C7EB9C5E61175CD2817923F55F3B1 /* Pods-Muun-dummy.m in Sources */,
+				47FF2CDB8DA69DDE2077F925B3555804 /* Pods-Muun-falconUITests-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		017C21547D130CAE015D84B387F1B4A6 /* PBXTargetDependency */ = {
+		430ADAF855D5B076F107501599EE8737 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RxGRDB;
+			targetProxy = FC8B440ABA40A979C917C0C6224BFF52 /* PBXContainerItemProxy */;
+		};
+		446BA9FBDA572D9C08A3AE51526E14B4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Pods-Muun";
 			target = 3382B28DAD6293E86F2B58B05CA7A07E /* Pods-Muun */;
-			targetProxy = 6FC3193A94EF45114602C35B2DBBE70F /* PBXContainerItemProxy */;
+			targetProxy = 24B87FC7838B4A31C252008049E15125 /* PBXContainerItemProxy */;
 		};
-		0675F637D7406633DA946ECA9325C7C2 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Dip;
-			targetProxy = 3EF2A95CFE03990FDAECB76E8D8D9238 /* PBXContainerItemProxy */;
-		};
-		06FD0B1C9ACBD1B323678DE1A9927E85 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleAppMeasurement;
-			targetProxy = 75EFCE4CE9695B1AE8BD2D3A2901FFE5 /* PBXContainerItemProxy */;
-		};
-		097413BCFE46FE22877C51007C21A84C /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "Firebase-Analytics-Core-CoreOnly-Crashlytics-Messaging";
-			targetProxy = 232CA0FCC47BB1CC0A61753761B69344 /* PBXContainerItemProxy */;
-		};
-		0D6DBC4C7A8A87961C34936DFC3AF60D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesObjC;
-			targetProxy = C2CB74A79741DF75723D242F83309F1D /* PBXContainerItemProxy */;
-		};
-		18811BB1D078E98464915FB0C0CC538B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = AppAuth;
-			targetProxy = E0D53B94C681E9EDF3DAA282747F37F4 /* PBXContainerItemProxy */;
-		};
-		1E01134845DD9575411F0536374A0524 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreExtension;
-			targetProxy = 269F36F6C0C72E50908BA056EE7165C1 /* PBXContainerItemProxy */;
-		};
-		2670D1E39A73901D89127BCA7C7BE42B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleUtilities;
-			targetProxy = EEB861D647D8617CB9199C11C33C75EB /* PBXContainerItemProxy */;
-		};
-		277BAA51B1BAB890355956F96FC11200 /* PBXTargetDependency */ = {
+		4A7AA8AADFAFC0E7DCD4F624178A9BAC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = RxBlocking;
-			targetProxy = 739D90EBF21941F80D6842A04B391DAB /* PBXContainerItemProxy */;
+			targetProxy = 29A255D3A9062B3F32C3EF4CFADA0699 /* PBXContainerItemProxy */;
 		};
-		2802D315C9E3E0705835C8CD39814707 /* PBXTargetDependency */ = {
+		5BFC237768104CBA8B385554F03D5842 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = nanopb;
-			targetProxy = D0A2D370A5CFC7658CD8E92EE5B73C0C /* PBXContainerItemProxy */;
+			name = RxGRDB;
+			targetProxy = 6A8C70611F5E2EBF2289AB816C88BAD4 /* PBXContainerItemProxy */;
 		};
-		2C33723829BA5C6CBC0A92188668F8CD /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseRemoteConfigInterop;
-			targetProxy = A0956BB5F2FCC00739BB95E81EAC4B70 /* PBXContainerItemProxy */;
-		};
-		2F1770989D1B0E9CE43D96FF69CC76AA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleAppMeasurement;
-			targetProxy = 26603D32DCC0490A69A241CF3B3CABDA /* PBXContainerItemProxy */;
-		};
-		30A8BFFA09407F37125C0139EDD1746D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleAppMeasurement;
-			targetProxy = 74CE30853C5984EB047D9C3E213AB4B6 /* PBXContainerItemProxy */;
-		};
-		30CAF74E0B4E180E6A30D972F3C9E35F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreInternal;
-			targetProxy = 7FC62FC954784560E5DE98AB346C0636 /* PBXContainerItemProxy */;
-		};
-		31D0093DF1BDDE600AABA75D9DA58E83 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseInstallations;
-			targetProxy = F3832B77E7F95C971C72C512586DA70F /* PBXContainerItemProxy */;
-		};
-		37D86F95F015458DEC383D30CA2CB5C6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseInstallations;
-			targetProxy = 79CF8C70C49F95FBD3882796ED827847 /* PBXContainerItemProxy */;
-		};
-		39DFAA531E1A301CE92D8995193A229A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCrashlytics;
-			targetProxy = F2BCB6D3A31A2D5DFC39B09ED20BE36C /* PBXContainerItemProxy */;
-		};
-		3D32C46C777FAC41E49D8B0D530E8212 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GTMSessionFetcher;
-			targetProxy = A672C2AD741EDD8DBD78F810C714136B /* PBXContainerItemProxy */;
-		};
-		41DD3D594228BC99FDA78EA6C527CA0E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleDataTransport;
-			targetProxy = 20462804616D220EC67EC03AD1D7839E /* PBXContainerItemProxy */;
-		};
-		431888DA5CC1DBAF00E26357B0CE21A0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseRemoteConfigInterop;
-			targetProxy = 31C40D01D8077AB616B4688C7FC5B29C /* PBXContainerItemProxy */;
-		};
-		44216AD043FF5A6E218FEEF1B1538D2F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseSessions;
-			targetProxy = 6FFE753919307C76C342323212018674 /* PBXContainerItemProxy */;
-		};
-		447634439D3391632C641D9AB88E3B42 /* PBXTargetDependency */ = {
+		5CFF376BF5D72E0C519C6E480C0563AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = GRDB.swift;
-			targetProxy = E976E966330172FEF8D9A02118AB2431 /* PBXContainerItemProxy */;
+			targetProxy = 278E474E85CCDEF98A9CF34ED06CCA45 /* PBXContainerItemProxy */;
 		};
-		4662EFE6A3EE678A9EFC22280B926C78 /* PBXTargetDependency */ = {
+		701E4336ABC7B981ADF1FCADD9D6EF2F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RxSwift;
+			targetProxy = F2B70D807FA2BB456C96755CC21AE113 /* PBXContainerItemProxy */;
+		};
+		761DC0E5C15E4676093333000CDB0D54 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = RxBlocking;
-			targetProxy = 5E0DDD0AA3FD5A208A0CD34932ED4256 /* PBXContainerItemProxy */;
+			targetProxy = 689F87207A4268EA8C7E2ABEEC45792E /* PBXContainerItemProxy */;
 		};
-		4A43EE8555C77920A2F6428475E56E2A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = nanopb;
-			targetProxy = E73BA3D42A831E0FE5AA4BF9D6D3424B /* PBXContainerItemProxy */;
-		};
-		52F3A5A1879EB6B96DA9D1D72043A172 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = RxGRDB;
-			targetProxy = 7D0BD01598C645418B856E2B19261299 /* PBXContainerItemProxy */;
-		};
-		59938DD0A6CE291B5E0284ED645C10F7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = SwiftGen;
-			targetProxy = D3179AE5F257940095EDF776EFED1671 /* PBXContainerItemProxy */;
-		};
-		5A5AB2901B49DBB5B294D58928C728D3 /* PBXTargetDependency */ = {
+		D95C19AEAAF8ABC06AEB41ACCBD971CC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = RxSwift;
-			targetProxy = 62B2423A6AA89373B6928DBF9E5EE271 /* PBXContainerItemProxy */;
+			targetProxy = 3CA9BA4CB3C95D1595145C0FB8DEF1C5 /* PBXContainerItemProxy */;
 		};
-		5CEE412E96DD8394E9276B7C30EE8259 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseMessaging;
-			targetProxy = FD7BBF5B5066C9B64D0436E93765D808 /* PBXContainerItemProxy */;
-		};
-		63BAB560112B6136FF7FE7E1A430D7F8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GTMSessionFetcher;
-			targetProxy = 2CDD29719A52CF6BF0B2726868735F4C /* PBXContainerItemProxy */;
-		};
-		664A3EBE6109F133FDC28181268FD78A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseAnalytics;
-			targetProxy = 1624952B6932AAE89B10043F0394E43E /* PBXContainerItemProxy */;
-		};
-		678FEE7479BED42CF0D27AAD30DAB0C8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "Firebase-Analytics-Core-CoreOnly-Crashlytics-Messaging";
-			targetProxy = 387CFF1E12042E9A6C224163AFB56AA1 /* PBXContainerItemProxy */;
-		};
-		6A068115D16662475D3AFCAAEC942860 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleAPIClientForREST;
-			targetProxy = D5A7BC51C37171562261EFCE010E5325 /* PBXContainerItemProxy */;
-		};
-		6ED612EC83803A1BFDA9FA038E5CDC28 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCrashlytics;
-			targetProxy = 2286D19CF56CB79D51C863970A5326E2 /* PBXContainerItemProxy */;
-		};
-		73133CDA3F342733D7B5DC350609B7D9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = RxSwift;
-			targetProxy = 9376D54EB2B8FEF367325E2FCE1CCCA3 /* PBXContainerItemProxy */;
-		};
-		737A40F16D1D329819E6CCD62545ADAB /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GTMAppAuth;
-			targetProxy = D92EECE5250231F49F86B5B9007044CA /* PBXContainerItemProxy */;
-		};
-		78C728C65FE3849C0FC5C7541850EB6A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleUtilities;
-			targetProxy = 02897F751234F85B8A2FD223C4C23C4B /* PBXContainerItemProxy */;
-		};
-		7C435B4FF7E9F793B49F525050796AD9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesObjC;
-			targetProxy = 1B39303F80B25220CBC03C05356A48FD /* PBXContainerItemProxy */;
-		};
-		7D1A53012E0A1BBE42B47B58D27AA5DB /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Dip;
-			targetProxy = 859451FA1F5DD83F7F9A39AE9627D111 /* PBXContainerItemProxy */;
-		};
-		7F66C10EC17F7EF73BA228025B20568D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreExtension;
-			targetProxy = 1B792F12E2378A51ECCB9E4475C0E44D /* PBXContainerItemProxy */;
-		};
-		85A66BFCC15E62FA18E9623F22AC8985 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreInternal;
-			targetProxy = C19C4655D5F1853FA6432B4716481E8D /* PBXContainerItemProxy */;
-		};
-		88382E206D7937FAE8707548A9762714 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = SwiftLint;
-			targetProxy = A6F0209E3C07BCB43FD33F34080A9F7E /* PBXContainerItemProxy */;
-		};
-		8976C1F5694831FB2FBB9CBED5AD978A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleAPIClientForREST;
-			targetProxy = 88771F05505AA20EA3CE858DBA8EC16C /* PBXContainerItemProxy */;
-		};
-		8E3E79326226AFF3D59107EA99C0AC97 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseRemoteConfigInterop;
-			targetProxy = E1DE41666C29D003BBC0329506794FD3 /* PBXContainerItemProxy */;
-		};
-		8F7983B32546D82082230CB5B04643EC /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = RxGRDB;
-			targetProxy = 7439CDB62DADBFB97EEF328D3CC79ACF /* PBXContainerItemProxy */;
-		};
-		93D2D79C85760979A3A664A18599401F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesSwift;
-			targetProxy = 9CF5FA9F2D5AC807C2470473E5BF52FF /* PBXContainerItemProxy */;
-		};
-		9622FDBB2F0EA1154C59C7CFD98BFCCA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCrashlytics;
-			targetProxy = 754878DF68F542EA7930B03F32C7A77D /* PBXContainerItemProxy */;
-		};
-		9A05D3BA307AC30431216F7B5ECEBAB8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = AppAuth;
-			targetProxy = 1B2C62899F82F5A08DFC08CE8938329D /* PBXContainerItemProxy */;
-		};
-		A017B8A5094473C4B2BBC99A34445CCE /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseInstallations;
-			targetProxy = 24636E8AEA9957C9CF9A50F91BC2C852 /* PBXContainerItemProxy */;
-		};
-		A1A6CA335F2A56B9C0A75B7F7FB96B42 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleSignIn;
-			targetProxy = 24AB65BDB8B7F1E4E022555FAAAAF80D /* PBXContainerItemProxy */;
-		};
-		A2F0686754E9DBCBC3964BF55349FE25 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesObjC;
-			targetProxy = 7120AC58E0BDCBC2C30294D349FC816F /* PBXContainerItemProxy */;
-		};
-		A38DAA75EBC707406E73EAF54789EA36 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesSwift;
-			targetProxy = 5474E71856EF4F727DC91A7C8C6481C6 /* PBXContainerItemProxy */;
-		};
-		AA42DC06A76DC12F1E44A51FF09B5AB4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseMessaging;
-			targetProxy = 506C40FC21A6CCEC15755018B425FF6C /* PBXContainerItemProxy */;
-		};
-		B8D50A265F27945D927E6F2AF09C672C /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = SwiftLint;
-			targetProxy = C5C7F4CA9EB1612CDDEC6FCA5B26CE43 /* PBXContainerItemProxy */;
-		};
-		BABDBAAF58BB4ACFD5ABD1B023A78893 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreInternal;
-			targetProxy = A909F54F60FFD0AF66217058700E2025 /* PBXContainerItemProxy */;
-		};
-		BBFFAFBB15C431848F2F812D6C03BBD8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCore;
-			targetProxy = 10532D927F70BAD58EAC8119F69F7E8C /* PBXContainerItemProxy */;
-		};
-		BCBE2990804DA86F96FFD7F4BD515AB5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCore;
-			targetProxy = 3FDA3FB497355FA93BB1A2FB01004EF3 /* PBXContainerItemProxy */;
-		};
-		C0B75A61DB6E26D29D27C6FB2666A22B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleDataTransport;
-			targetProxy = D56DF785D919102A218BF503A33D7A24 /* PBXContainerItemProxy */;
-		};
-		C8B884505159364FF3CD45CE0A48F62D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseAnalytics;
-			targetProxy = 556BBEA5020F53836871F69C19524AD1 /* PBXContainerItemProxy */;
-		};
-		D4F407E7404321C8ACCA870558B617FE /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GTMAppAuth;
-			targetProxy = 8202F55AC98B59D923E52A563E0129F8 /* PBXContainerItemProxy */;
-		};
-		D78B8CABD356B78792CDE7F6586DDCCE /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseSessions;
-			targetProxy = CF6F61F44492FABDF58130DE7118A5D0 /* PBXContainerItemProxy */;
-		};
-		DA2E1DC9028D24096AA0BC92E99C5ED1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleDataTransport;
-			targetProxy = 4352B66CEFF1E9861DFECAAC72B18249 /* PBXContainerItemProxy */;
-		};
-		DCEA8AB027EDFA2B9DAF54FC85AD391E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseSessions;
-			targetProxy = 32023CD087262FCD8C93DC1795966A43 /* PBXContainerItemProxy */;
-		};
-		E0DBC3092D41352EA07A71C99373B449 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = SwiftGen;
-			targetProxy = C53345029B6BAC3FB609322CA43AE32E /* PBXContainerItemProxy */;
-		};
-		E2A24309983CCE148D1BB01B409A5C43 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCore;
-			targetProxy = 2AB3AD84D3107B15073CE08E0CA0390F /* PBXContainerItemProxy */;
-		};
-		EA05961F15BC1478AEB0F295289DB241 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = PromisesSwift;
-			targetProxy = C5D1DD2CF4D91C26BF7B6D9E3073B3C3 /* PBXContainerItemProxy */;
-		};
-		EED143FE987B59975DE1C53D0C1E7F1A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "Firebase.default-CoreOnly";
-			targetProxy = 50C4A034A121A746467303B953F8F8DB /* PBXContainerItemProxy */;
-		};
-		F262F0281BEDB4D6DF850DCEFF19D503 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseAnalytics;
-			targetProxy = 99BF03771910EBF15341FD50E2B12B17 /* PBXContainerItemProxy */;
-		};
-		F317FE66F2E8CFD83907BAF040CD7C3D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleSignIn;
-			targetProxy = D966A7F5B6EFBAA848A0BF01D43926E0 /* PBXContainerItemProxy */;
-		};
-		F342C0AC59EAB466A251FDC01DDA85D4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FirebaseCoreExtension;
-			targetProxy = FC46CF0DA332CCAE8CE18BC9EA303595 /* PBXContainerItemProxy */;
-		};
-		F8DCD609FB0BB08D9386BFDD60ACE7B5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GoogleUtilities;
-			targetProxy = B3FE4DF1F6A4E0AF8B8BF0A66A89BDFE /* PBXContainerItemProxy */;
-		};
-		FBBD5644F46AC819C2F2958CA7AC4455 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = nanopb;
-			targetProxy = 94514CF7E6A64363151FFDBA4F1950E2 /* PBXContainerItemProxy */;
-		};
-		FE5C7AD13E8713E359D014B9377A5FB9 /* PBXTargetDependency */ = {
+		F29B1BD6EA2768190CA1F8D5E9903DE6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = GRDB.swift;
-			targetProxy = 350FF58FCDE26E5493A3BBC2A9C7A794 /* PBXContainerItemProxy */;
+			targetProxy = EC11B0261203F5C6DDD75AB8A69738AA /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		05125E6277D51E0FC7F1A553A77B4F87 /* Release-Dogfood */ = {
+		3DA61F84B0AB335EF9446D839EBCB449 /* Release-Dogfood */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E242C22518D5E54173A48D0F5EACEE00 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */;
+			baseConfigurationReference = 2536D3E9DC753A1BDD5A709198E62923 /* Pods-Muun.release-dogfood.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1541,7 +514,7 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-Muun/Pods-Muun-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1550,7 +523,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests.modulemap";
+				MODULEMAP_FILE = "Target Support Files/Pods-Muun/Pods-Muun.modulemap";
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PODS_ROOT = "$(SRCROOT)";
@@ -1565,9 +538,9 @@
 			};
 			name = "Release-Dogfood";
 		};
-		25074250ACDA84F556F7BDB3E0FA717B /* Release */ = {
+		5205E0D9C442E2458D0435D101EA64FB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6482E62C8092CB074010B3F1A78933B1 /* Pods-Muun.release.xcconfig */;
+			baseConfigurationReference = 2D751158E52E94058F1735D39CF98BA1 /* Pods-Muun.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1603,83 +576,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
-		};
-		264FF404EBA657D6F74E3306DCA7096D /* Release-Dogfood */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = EBB857A701181A0FBD261ED444294CD0 /* Pods-falconPushNotifications.release-dogfood.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 5YYLBTUB6W;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = "Release-Dogfood";
-		};
-		2826B045342966DE569E6E4F35A04113 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6E3376B2BC052BF89DAF34B7DB50B7FA /* Pods-Muun-falconUITests.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 5YYLBTUB6W;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
 		};
 		58E494209AD2B59CD238664E59149F16 /* Release-Dogfood */ = {
 			isa = XCBuildConfiguration;
@@ -1746,7 +642,7 @@
 		};
 		5909CF82759C2DC799E2C219DC5558E5 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6014DC20CF2C41861D1489F744FFC4F9 /* Pods-falconTests.debug.xcconfig */;
+			baseConfigurationReference = CFBFBC512CEBB8E74A6B488AD1AA853D /* Pods-falconTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1784,7 +680,7 @@
 		};
 		77E0CFD0DB621FBCCE0076B169D6BCB5 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 133B157E2A8FF38A2EFFC83C0E011A0D /* Pods-falconTests.release.xcconfig */;
+			baseConfigurationReference = CE5FF8A7224E7A4E07CFD256DC28AF48 /* Pods-falconTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1821,9 +717,9 @@
 			};
 			name = Release;
 		};
-		870AD7BB7FB9BD24DCA9C4E793FFA50D /* Debug */ = {
+		8362B920A6E86818A3D06A260C89462F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CE19F3B6AE4B2C9FA66BFFB5529FB6F9 /* Pods-Muun.debug.xcconfig */;
+			baseConfigurationReference = 547BD3205A7A015E72544678080F8C2A /* Pods-Muun-falconUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1836,7 +732,7 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Muun/Pods-Muun-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1845,7 +741,46 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Muun/Pods-Muun.modulemap";
+				MODULEMAP_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		868CD4CB322D244890CF7C95119DEC45 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 58F730E05332E817F5315DED88A03A02 /* Pods-Muun-falconUITests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = 5YYLBTUB6W;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Muun-falconUITests/Pods-Muun-falconUITests.modulemap";
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PODS_ROOT = "$(SRCROOT)";
@@ -1989,9 +924,9 @@
 			};
 			name = Release;
 		};
-		B09D1304325EA31A62BD198AC151BFC0 /* Release */ = {
+		AE162BDFFD363F60A996899AA3342190 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D29DFC47635E0B4A3266B2D979C1DF13 /* Pods-falconPushNotifications.release.xcconfig */;
+			baseConfigurationReference = E32D2AFF3D34A353E3FC469E2F11EE0F /* Pods-Muun.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2004,7 +939,7 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-Muun/Pods-Muun-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2013,7 +948,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications.modulemap";
+				MODULEMAP_FILE = "Target Support Files/Pods-Muun/Pods-Muun.modulemap";
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PODS_ROOT = "$(SRCROOT)";
@@ -2022,15 +957,14 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 			};
-			name = Release;
+			name = Debug;
 		};
 		D0A4519BF23FE982678A9D36F67EE8A1 /* Release-Dogfood */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 40B91EAB305EBE5246EB1101D851A37B /* Pods-falconTests.release-dogfood.xcconfig */;
+			baseConfigurationReference = 53C00FB3A635E078FC2FBD37AF5A6972 /* Pods-falconTests.release-dogfood.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2067,86 +1001,9 @@
 			};
 			name = "Release-Dogfood";
 		};
-		DDE88DBA1CF617B28665DC90DDA9EFA5 /* Release-Dogfood */ = {
+		FDBB72FD45ACBF3A8067A951FA3D6B4A /* Release-Dogfood */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4A0046E6E25A7632012C060D9EA5E4CD /* Pods-Muun.release-dogfood.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 5YYLBTUB6W;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Muun/Pods-Muun-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Muun/Pods-Muun.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = "Release-Dogfood";
-		};
-		E2BCFB52D39C1780C9C897AAA663B28B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 47C9D5F2B6233A1C7BCDCAB345660D05 /* Pods-falconPushNotifications.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 5YYLBTUB6W;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-falconPushNotifications/Pods-falconPushNotifications.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		EB2DE6E9E7909C0546F5D1233961CD0C /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FA123661A1671EC3D595C4C43CD05C2D /* Pods-Muun-falconUITests.release.xcconfig */;
+			baseConfigurationReference = D40152E0E9003276D965FDC738D52249 /* Pods-Muun-falconUITests.release-dogfood.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2181,17 +1038,17 @@
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 			};
-			name = Release;
+			name = "Release-Dogfood";
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		17240D3A8485E4BF5F978A5441E573DB /* Build configuration list for PBXNativeTarget "Pods-Muun" */ = {
+		21B95CA6277B6F4B3C161577DB9BC639 /* Build configuration list for PBXNativeTarget "Pods-Muun" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				870AD7BB7FB9BD24DCA9C4E793FFA50D /* Debug */,
-				25074250ACDA84F556F7BDB3E0FA717B /* Release */,
-				DDE88DBA1CF617B28665DC90DDA9EFA5 /* Release-Dogfood */,
+				AE162BDFFD363F60A996899AA3342190 /* Debug */,
+				5205E0D9C442E2458D0435D101EA64FB /* Release */,
+				3DA61F84B0AB335EF9446D839EBCB449 /* Release-Dogfood */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2206,16 +1063,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		610C1C16EDD5CA225F5C9BCBBF03D448 /* Build configuration list for PBXNativeTarget "Pods-Muun-falconUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2826B045342966DE569E6E4F35A04113 /* Debug */,
-				EB2DE6E9E7909C0546F5D1233961CD0C /* Release */,
-				05125E6277D51E0FC7F1A553A77B4F87 /* Release-Dogfood */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		91503E32B7803B5DD4140DB35D981750 /* Build configuration list for PBXNativeTarget "Pods-falconTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2226,12 +1073,12 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FE0A5BBB5D01AF03850A70EB3EAB7583 /* Build configuration list for PBXNativeTarget "Pods-falconPushNotifications" */ = {
+		DF0B4EBDFF7339609EA34B1C4F9D287B /* Build configuration list for PBXNativeTarget "Pods-Muun-falconUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E2BCFB52D39C1780C9C897AAA663B28B /* Debug */,
-				B09D1304325EA31A62BD198AC151BFC0 /* Release */,
-				264FF404EBA657D6F74E3306DCA7096D /* Release-Dogfood */,
+				868CD4CB322D244890CF7C95119DEC45 /* Debug */,
+				8362B920A6E86818A3D06A260C89462F /* Release */,
+				FDBB72FD45ACBF3A8067A951FA3D6B4A /* Release-Dogfood */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
