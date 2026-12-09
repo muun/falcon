@@ -37,6 +37,12 @@ class FakeHoustonService: HoustonService {
         return Completable.error(error)
     }
     
+    var expectedPublicKeySet: PublicKeySet!
+
+    override func updatePublicKeySet(publicKey: WalletPublicKey) -> Single<PublicKeySet> {
+        return .just(expectedPublicKeySet)
+    }
+
     var updateCalls = 0
     
     override func update(externalAddressesRecord: ExternalAddressesRecord) -> Single<ExternalAddressesRecord> {
@@ -200,5 +206,19 @@ class FakeHoustonService: HoustonService {
     override func fetchRealTimeFees(realTimeFeesRequest: RealTimeFeesRequestJson) -> Single<RealTimeFees> {
         fetchRealTimeFeesCalledCount += 1
         return .just(self.fetchRealTimeFeesResult)
+    }
+
+    lazy var fetchRealTimeDataResult = RealTimeData(
+        feeWindow: feeWindow,
+        exchangeRateWindow: ExchangeRateWindow(id: 1, fetchDate: Date(), rates: ["USD": 1]),
+        currentBlockchainHeight: 1,
+        forwardingPolicies: [],
+        minFeeRateInWeightUnits: 0.25,
+        features: []
+    )
+    var fetchRealTimeDataCalledCount = 0
+    override func fetchRealTimeData() -> Single<RealTimeData> {
+        fetchRealTimeDataCalledCount += 1
+        return .just(self.fetchRealTimeDataResult)
     }
 }

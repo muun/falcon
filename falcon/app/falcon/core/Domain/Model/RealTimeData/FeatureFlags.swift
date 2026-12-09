@@ -17,7 +17,6 @@ public enum FeatureFlags: String, RawRepresentable, CaseIterable {
     case nfcCard = "NFC_CARD" // Deprecated: V1 card firmware removed, use nfcCardV2
     case nfcCardV2 = "NFC_CARD_V2"
     case securityCardsMarketplace = "SECURITY_CARDS_MARKETPLACE"
-    case ekGoRendering = "EK_GO_RENDERING"
 }
 
 enum FeatureFlagOverrideInfo {
@@ -26,7 +25,11 @@ enum FeatureFlagOverrideInfo {
     // override key exists in Libwallet Storage and matches exactly (case-sensitive).
     // See libwallet/storage/schema.go.
     // Otherwise, the Disable Feature Flags screen will crash.
-    case overridable(humanReadableDescription: String, libwalletKeySuffix: String)
+    case overridable(
+        humanReadableTitle: String,
+        humanReadableDescription: String,
+        libwalletKeySuffix: String
+    )
     case notOverridable
 
     var isOverridable: Bool {
@@ -44,7 +47,7 @@ enum FeatureFlagOverrideInfo {
 // - Return `.notOverridable` for flags that must not be overridden locally.
 // - Return `.overridable` for flags that support local overrides.
 //   When using `.overridable`, you MUST provide:
-//   - A human-readable description (shown in the Disable Feature Flags screen)
+//   - A human-readable title and description (shown in the Disable Feature Flags screen)
 //   - A libwallet key name that matches exactly the storage key suffix used by libwallet
 //     (see libwallet/storage/schema.go). The `featureFlagOverrides:` prefix
 //     is automatically added by the storage repository.
@@ -57,13 +60,10 @@ extension FeatureFlags {
             return .notOverridable
         case .nfcCardV2:
             return .overridable(
-                humanReadableDescription: "Enables NFC Security Card V2 support",
+                humanReadableTitle: "Security Card",
+                humanReadableDescription: "Confirm payments by tapping your Muun Security Card."
+                    + " Turn off if you have trouble scanning your card.",
                 libwalletKeySuffix: "nfcCardV2"
-            )
-        case .ekGoRendering:
-            return .overridable(
-                humanReadableDescription: "Enables Go-based emergency kit rendering",
-                libwalletKeySuffix: "ekGoRendering"
             )
         }
     }

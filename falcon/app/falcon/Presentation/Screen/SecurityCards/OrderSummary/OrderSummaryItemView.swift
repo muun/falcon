@@ -8,8 +8,8 @@
 
 import UIKit
 
-/// A label/value row used in the details and breakdown tables. The value fills the
-/// remaining width and wraps (e.g. a long address), right-aligned.
+/// A flat label/value row used in the price details section. The value fills the
+/// remaining width, right-aligned.
 final class OrderSummaryItemView: UIView {
 
     private let labelView = UILabel()
@@ -23,22 +23,18 @@ final class OrderSummaryItemView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(label: String, value: String, bold: Bool = false) {
+    func configure(label: String, value: String) {
         labelView.text = label
         valueView.text = value
-
-        let font = bold ? MuunTheme.Font.Body.mdStrong : MuunTheme.Font.Body.md
-        labelView.font = font
-        valueView.font = font
-        labelView.textColor = bold
-            ? MuunTheme.Color.Text.bodyPrimary
-            : MuunTheme.Color.Text.bodySecondary
     }
 
     private func setUp() {
+        labelView.font = MuunTheme.Font.Body.md
+        labelView.textColor = MuunTheme.Color.Text.bodySecondary
         labelView.setContentHuggingPriority(.required, for: .horizontal)
         labelView.setContentCompressionResistancePriority(.required, for: .horizontal)
 
+        valueView.font = MuunTheme.Font.Body.md
         valueView.textColor = MuunTheme.Color.Text.bodyPrimary
         valueView.textAlignment = .right
         valueView.numberOfLines = 0
@@ -53,13 +49,10 @@ final class OrderSummaryItemView: UIView {
 
         addSubview(stack)
         NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: topAnchor, constant: MuunTheme.Spacing.md),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: MuunTheme.Spacing.md),
-            stack.trailingAnchor.constraint(
-                equalTo: trailingAnchor,
-                constant: -MuunTheme.Spacing.md
-            ),
-            stack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -MuunTheme.Spacing.md)
+            stack.topAnchor.constraint(equalTo: topAnchor),
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
 }

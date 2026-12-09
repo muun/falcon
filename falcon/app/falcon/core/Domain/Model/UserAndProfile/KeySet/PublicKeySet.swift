@@ -10,26 +10,28 @@ struct PublicKeySet {
 
     let basePublicKey: WalletPublicKey
     let baseCosigningPublicKey: WalletPublicKey?
-    let baseSwapServerPublicKey: WalletPublicKey?
+    let lightningServerPublicKey: WalletPublicKey?
     let externalPublicKeyIndices: ExternalAddressesRecord?
 
+    /// Builds the key set returned by Houston in the PUT /user/public-key-set response.
     init(
         basePublicKey: WalletPublicKey,
         baseCosigningPublicKey: WalletPublicKey?,
-        baseSwapServerPublicKey: WalletPublicKey?,
+        lightningServerPublicKey: WalletPublicKey?,
         externalPublicKeyIndices: ExternalAddressesRecord?
     ) {
         self.basePublicKey = basePublicKey
         self.baseCosigningPublicKey = baseCosigningPublicKey
-        self.baseSwapServerPublicKey = baseSwapServerPublicKey
+        self.lightningServerPublicKey = lightningServerPublicKey
         self.externalPublicKeyIndices = externalPublicKeyIndices
     }
 
+    /// Builds the PUT /user/public-key-set request, sending only the user's base public key.
     init(basePublicKey: WalletPublicKey) {
         self.init(
             basePublicKey: basePublicKey,
             baseCosigningPublicKey: nil,
-            baseSwapServerPublicKey: nil,
+            lightningServerPublicKey: nil,
             externalPublicKeyIndices: nil
         )
     }

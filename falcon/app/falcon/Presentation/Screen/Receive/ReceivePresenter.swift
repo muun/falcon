@@ -26,6 +26,7 @@ class ReceivePresenter<Delegate: ReceivePresenterDelegate>: BasePresenter<Delega
     internal let fetchNotificationsAction: FetchNotificationsAction
     private let featureFlagsSelector: FeatureFlagsSelector
     private let userPreferencesSelector: UserPreferencesSelector
+    private let exchangeRateWindowRepository: ExchangeRateWindowRepository
 
     private let addressSet: AddressSet
     private var currentAddressType: AddressTypeViewModel?
@@ -49,7 +50,8 @@ class ReceivePresenter<Delegate: ReceivePresenterDelegate>: BasePresenter<Delega
         createBitcoinURIAction: CreateBitcoinURIAction,
         fetchNotificationsAction: FetchNotificationsAction,
         userPreferencesSelector: UserPreferencesSelector,
-        featureFlagsSelector: FeatureFlagsSelector
+        featureFlagsSelector: FeatureFlagsSelector,
+        exchangeRateWindowRepository: ExchangeRateWindowRepository
     ) {
         self.addressActions = addressActions
         self.preferences = preferences
@@ -59,6 +61,7 @@ class ReceivePresenter<Delegate: ReceivePresenterDelegate>: BasePresenter<Delega
         self.userPreferencesSelector = userPreferencesSelector
         self.createBitcoinURIAction = createBitcoinURIAction
         self.featureFlagsSelector = featureFlagsSelector
+        self.exchangeRateWindowRepository = exchangeRateWindowRepository
 
         do {
             self.addressSet = try addressActions.generateExternalAddresses()
@@ -91,6 +94,13 @@ class ReceivePresenter<Delegate: ReceivePresenterDelegate>: BasePresenter<Delega
 
     func getCustomAmount() -> BitcoinAmountWithSelectedCurrency? {
         return customAmount
+    }
+
+    // TODO(#17920): wait for the real-time fetch instead of reading the window once.
+    /// The amount input converts with the stored window, which is missing until the first
+    /// real-time sync saves one; that sync is retried, so the user can try again later.
+    func canEnterCustomAmount() -> Bool {
+        return exchangeRateWindowRepository.getExchangeRateWindow() != nil
     }
 
     func setCustomAmount(_ amount: BitcoinAmountWithSelectedCurrency?) {

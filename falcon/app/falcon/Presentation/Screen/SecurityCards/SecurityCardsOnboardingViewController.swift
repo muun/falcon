@@ -10,10 +10,6 @@ import UIKit
 
 final class SecurityCardsOnboardingViewController: MUViewController {
 
-    private enum Constants {
-        static let pageControlBottomInset: CGFloat = 80
-    }
-
     private let pageVC = UIPageViewController(
         transitionStyle: .scroll, navigationOrientation: .horizontal
     )
@@ -67,9 +63,9 @@ final class SecurityCardsOnboardingViewController: MUViewController {
 
         title = L10n.SecurityCardsOnboarding.title
         setupPageViewController()
+        setupButton()
         setupPageControl()
         setupHintLabel()
-        setupButton()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -120,9 +116,11 @@ final class SecurityCardsOnboardingViewController: MUViewController {
 
         NSLayoutConstraint.activate([
             pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            // Anchored above the finish button so the dots stay visible when
+            // the button slides in on the last slide (mirrors Apollo).
             pageControl.bottomAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.bottomAnchor,
-                constant: -Constants.pageControlBottomInset
+                equalTo: buttonView.topAnchor,
+                constant: -MuunTheme.Spacing.xs
             )
         ])
     }

@@ -1,0 +1,9 @@
+# The app's config excludes the UI tests, so they are linted with this one: only UI test rules.
+only_rules:
+  - custom_rules
+custom_rules:
+  slow_wait_for_existence:
+    name: "Slow waitForExistence"
+    regex: '\.waitForExistence\('
+    message: "waitForExistence polls once a second; use waitToExist instead."
+    severity: error

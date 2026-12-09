@@ -189,7 +189,7 @@ class NotificationService: UNNotificationServiceExtension {
         let amountString = "\(LocaleAmountFormatter.string(from: amount)) \(amount.currency)"
         // swiftlint:enable avoid_legacy_currency_formatter_ussage
         if newOp.direction == .OUTGOING {
-            return (L10n.NotificationService.opSentTitle(amount), "")
+            return (L10n.NotificationService.opSentTitle(amountString), "")
         }
 
         let description: String
@@ -276,10 +276,8 @@ class NotificationService: UNNotificationServiceExtension {
 
         let network: LibwalletNetwork
         switch Environment.current {
-        case .debug, .regtest:
+        case .debug:
             network = LibwalletRegtest()!
-        case .dev:
-            network = LibwalletTestnet()!
         case .prod:
             network = LibwalletMainnet()!
         }

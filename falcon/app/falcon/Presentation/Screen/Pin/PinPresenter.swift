@@ -13,8 +13,9 @@ protocol PinPresenterDelegate: BasePresenterDelegate {
     func pinChosen()
     func displayAttemptsLeftHint(attemptsLeft: Int)
     func unlockSuccessful(authMethod: AuthMethod)
-    func unlockUnsuccessful(attemptsLeft: Int, isUnrecoverableUser: Bool)
+    func unlockUnsuccessful(attemptsLeft: Int?, isUnrecoverableUser: Bool)
     func noMoreAttempts()
+    func unlockFailed()
 }
 
 enum PinPresenterState {
@@ -80,8 +81,8 @@ class PinPresenter<Delegate: PinPresenterDelegate>: BasePresenter<Delegate> {
     func setUp(isExistingUser: Bool) {
         super.setUp()
 
-        if shouldDisplayAttemptsLeftOnScreenStartup() {
-            delegate.displayAttemptsLeftHint(attemptsLeft: getAttemptsLeft())
+        if shouldDisplayAttemptsLeftOnScreenStartup(), let attemptsLeft = getAttemptsLeft() {
+            delegate.displayAttemptsLeftHint(attemptsLeft: attemptsLeft)
         }
 
         if state == .choosePin {
@@ -111,6 +112,9 @@ class PinPresenter<Delegate: PinPresenterDelegate>: BasePresenter<Delegate> {
             let isValid = secondLoopPin == firstLoopPin
             if isValid {
                 applicationLockManager.set(pin: pin)
+                // Handed off to set(pin:), so don't keep a plaintext copy around for the
+                // presenter's lifetime.
+                firstLoopPin = ""
             }
 
             delegate.pinRepeated(isValid: isValid)
@@ -124,19 +128,22 @@ class PinPresenter<Delegate: PinPresenterDelegate>: BasePresenter<Delegate> {
                 delegate.unlockSuccessful(authMethod: .pin)
             case .invalid(let isUnrecoverableUser):
                 delegate.unlockUnsuccessful(
-                    attemptsLeft: getAttemptsLeft(),
+                    attemptsLeft: isUnrecoverableUser ? nil : getAttemptsLeft(),
                     isUnrecoverableUser: isUnrecoverableUser
                 )
             case .noMoreAttempts:
                 delegate.noMoreAttempts()
+            case .unreadable:
+                delegate.unlockFailed()
             }
         }
     }
 
     func onBiometricsAuthFailed() {
         if applicationLockManager.getBiometricIdStatus() == true
-            && applicationLockManager.recoverableUserHasAttemptsAlreadySpent() {
-            delegate.displayAttemptsLeftHint(attemptsLeft: getAttemptsLeft())
+            && applicationLockManager.recoverableUserHasAttemptsAlreadySpent(),
+            let attemptsLeft = getAttemptsLeft() {
+            delegate.displayAttemptsLeftHint(attemptsLeft: attemptsLeft)
         }
     }
 
@@ -144,15 +151,16 @@ class PinPresenter<Delegate: PinPresenterDelegate>: BasePresenter<Delegate> {
         do {
             try applicationLockManager.resetNumberOfAttemptsAfterValidAuthMethod()
         } catch {
-            Logger.log(error: error)
+            Logger.log(.err, "Couldn't reset the pin attempts counter")
         }
     }
 
     func resetChoose() {
+        firstLoopPin = ""
         state = .choosePin
     }
 
-    func getAttemptsLeft() -> Int {
+    func getAttemptsLeft() -> Int? {
         return applicationLockManager.attemptsLeft()
     }
 

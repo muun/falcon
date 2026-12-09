@@ -39,7 +39,7 @@ public extension DependencyContainer {
 
             container.register(factory: FeeWindowRepository.init)
             container.register(factory: UserRepository.init)
-            container.register(factory: ExchangeRateWindowRepository.init)
+            container.register(.singleton, factory: ExchangeRateWindowRepository.init)
             container.register(factory: KeysRepository.init)
             container.register(factory: NextTransactionSizeRepository.init)
             container.register(factory: SessionRepository.init)
@@ -77,8 +77,16 @@ public extension DependencyContainer {
             container.register(factory: HoustonService.init)
             container.register(.singleton, factory: WalletService.init)
             container.register(.singleton, factory: HttpClientSessionProvider.init)
+            container.register(.singleton, factory: SessionProvider.init)
+            container.register(.singleton, factory: PeriodicActionsBridge.init)
+            container.register { AppleBGTaskSchedulerAdapter() as BGTaskSchedulerAdapter }
+            container.register { AppleUIApplicationAdapter() as UIApplicationAdapter }
+            container.register(.singleton, factory: BackgroundActionsScheduler.init)
+            container.register(.singleton, factory: BackgroundActionsForegroundRunner.init)
             container.register(.singleton, factory: KeyProvider.init)
-            container.register(.singleton, factory: LibwalletSecureKeyValueStorage.init)
+            container.register(.singleton, factory: SecureKeyValueStore.init)
+            container.register(.singleton, factory: SecureKeyValueStoreBridge.init)
+            container.register(.singleton, factory: SecureKeyValueStoreRepository.init)
             container.register(.singleton, factory: BiometricsStatusProvider.init)
             container.register(.singleton) { NfcSessionImpl() as NfcSession }
         }

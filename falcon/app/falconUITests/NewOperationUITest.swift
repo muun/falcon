@@ -29,6 +29,7 @@ enum BTCCurrencyFormat {
 func formatBTCAmount(_ amount: Decimal, format: BTCCurrencyFormat = .long) -> String {
 
     let formatter = NumberFormatter()
+    formatter.locale = Locale(identifier: "en_US")
     formatter.numberStyle = .decimal
     formatter.maximumFractionDigits = 8
     formatter.minimumFractionDigits = format.minimumFractionDigits()
@@ -230,8 +231,7 @@ class NewOperationUITest: FalconUITests {
         let homePage = setupUser()
         let initialMempoolSize = TestLapp.mempoolCount()
         let initialOperationCount = 2 // The user just received 2 operations
-        var currentBalance = formatBTCAmount(1.00, format: .short)
-        homePage.assert(balance: currentBalance)
+        homePage.assert(balance: formatBTCAmount(1.00, format: .short))
 
         let bip70Url = TestLapp.bip70Invoice()
         addSection("New op - 10.000 sats BIP0070")
@@ -243,6 +243,7 @@ class NewOperationUITest: FalconUITests {
             descriptionText: "Payment Request BIP0070",
             in: newOpPage
         )
+        let fee = newOpPage.filledData().fee
         assertPay(newOpPage, homePage)
         let expectedOperationCount = initialOperationCount + 1
         let expectedMempoolSize = initialMempoolSize + 1
@@ -253,9 +254,19 @@ class NewOperationUITest: FalconUITests {
 
         backTo(page: homePage)
 
-        // Current balance is 1 BTC - 10000 sats of the bip70 invoice - 83600 sats for next block fee = 0.99906400
-        currentBalance = formatBTCAmount(0.99906400, format: .short)
-        homePage.assert(balance: currentBalance)
+        // The fee is 200 vB at the 400 sat/vB next block rate, plus the bump of the unconfirmed
+        // funding tx to that rate. The lapp funds the spent utxo with one input (164.25 vB, 165 sats
+        // of fee, 65535 sats of bump) or two (211.5 vB, 212 sats of fee, 84388 sats of bump).
+        // Balance is 1 BTC - 10000 sats of the bip70 invoice - the fee.
+        let balanceByFee = [
+            formatBTCAmount(0.00145535): formatBTCAmount(0.99844465, format: .short),
+            formatBTCAmount(0.00164388): formatBTCAmount(0.99825612, format: .short)
+        ]
+        guard let expectedBalance = balanceByFee[fee] else {
+            XCTFail("unexpected fee \(fee)")
+            return
+        }
+        homePage.assert(balance: expectedBalance)
     }
 
     /**
@@ -268,9 +279,12 @@ class NewOperationUITest: FalconUITests {
     func testUserDebt() {
         addSection("setup user")
 
-        let homePage = setupUser()
+        let fundingUtxos: [Decimal] = [0.5, 0.5]
+        let homePage = createUser(utxos: fundingUtxos)
+        // Swapper won't take 0-conf swaps with RBF ancestors, and bitcoind's wallet signals RBF
+        TestLapp.generate(blocks: 1)
         var mempoolSize = TestLapp.mempoolCount()
-        var operationCount = mempoolSize
+        var operationCount = fundingUtxos.count
         var currentBalance = formatBTCAmount(1.00, format: .short)
 
         homePage.assert(balance: currentBalance)
@@ -315,9 +329,16 @@ class NewOperationUITest: FalconUITests {
 
         backTo(page: homePage)
 
-        // This tx will use 1 sat/vbyte -> 209 sats (using 0 sats for routing fee)
-        currentBalance = formatBTCAmount(0.99969776, format: .short)
+        // This tx will use the 0.1 sat/vbyte minimum -> 20 sats (using 0 sats for routing fee)
+        currentBalance = formatBTCAmount(0.99969965, format: .short)
         homePage.assert(balance: currentBalance)
+
+        // The collect swap also lends its own amount until its funding tx settles, which leaves
+        // no room under the debt limit for another lend
+        TestLapp.generate(blocks: 6)
+        waitUntil(condition: { TestLapp.isSynced() }, timeout: 20,
+                  description: "waiting for syncer to settle the collect swap's debt")
+        mempoolSize = TestLapp.mempoolCount()
 
         addSection("New op - 200 sats Lend swap")
         let (lendInvoice2, destination3) = TestLapp.getLightningInvoice(satoshis: "200")
@@ -337,8 +358,7 @@ class NewOperationUITest: FalconUITests {
         backTo(page: homePage)
 
         // This assert will crash if we ever change the fees for debug mode
-        // 0.99969776 balance - 0.000002 invoice - 0.00000555
-        currentBalance = formatBTCAmount(0.99969021, format: .short)
+        currentBalance = formatBTCAmount(0.99969765, format: .short) // 200 sats less for the invoice
         homePage.assert(balance: currentBalance)
 
         addSection("Sweep funds - Forgive debt test")
@@ -516,7 +536,8 @@ class NewOperationUITest: FalconUITests {
 
         addSection("pay to fixed amount uris - amount plus minimum fee greater than total balance")
 
-        let amountPlusMinimumFeeTooHighUri = "bitcoin:\(address)?amount=0.999999"
+        // 10 sats short of the balance: below the fee even at the 0.1 sat/vB minimum fee rate
+        let amountPlusMinimumFeeTooHighUri = "bitcoin:\(address)?amount=0.9999999"
         tryInsufficientFundsScreen(address: amountPlusMinimumFeeTooHighUri, homePage: homePage)
 
         addSection("pay to fixed amount uris - amount not payable with fast fee but payable with the minimum fee")
@@ -526,7 +547,7 @@ class NewOperationUITest: FalconUITests {
         // Continue button should be disabled
         XCTAssertFalse(newOpPage.isContinueEnabled())
         // Error page wont exist
-        XCTAssertFalse(errorPage.exists())
+        XCTAssertFalse(errorPage.element.exists)
 
         back()
         abortNewOp()
@@ -569,6 +590,14 @@ class NewOperationUITest: FalconUITests {
         addSection("pay to address - description")
 
         enterDescription(newOpPage, descriptionPage)
+
+        // Funds may sit in an unconfirmed low-fee parent, and bumping it at the default fee rate
+        // can cost more than the whole balance, so pay a low fixed rate (1 sat/vB) instead
+        newOpPage.waitForConfirm()
+        newOpPage.touchEditFee()
+            .tapEnterFeeManually()
+            .changeFee(satsPerVByte: 1)
+        newOpPage.waitForConfirm()
 
         addSection("pay to address - send and wait for home screen")
 

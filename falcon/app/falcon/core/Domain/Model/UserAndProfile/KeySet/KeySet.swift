@@ -45,7 +45,7 @@ public struct ChallengeKey: Equatable {
                 privateKey.key,
                 recoveryCodeSalt: salt,
                 birthday: 0xFFFF, // The birthday for the user key isn't used
-                muunPrivateKey: muunPrivateKey,
+                cosignerPrivateKey: muunPrivateKey,
                 error: error
             )
         })

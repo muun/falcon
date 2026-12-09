@@ -27,7 +27,7 @@ final class ChangePasswordEnterRecoveryCodePage: UIElementPage<UIElements.Pages.
     }
 
     func isInvalid() -> Bool {
-        return errorLabel.waitForExistence(timeout: 1)
+        return errorLabel.waitToExist(timeout: 1)
     }
 
     func touchContinueButton() -> ChangePasswordEnterNewPage {

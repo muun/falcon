@@ -12,7 +12,8 @@ struct TimeTrackerEvent: AnalyticsEvent {
     var parameters: [String: AnalyticsValue]? {
         var params: [String: AnalyticsValue] = [
             "label": label,
-            "elapsed_ms": elapsedMs
+            "elapsed_ms": elapsedMs,
+            "outcome": outcome
         ]
         children.forEach { params["child_\($0.key)"] = $0.value }
         return params
@@ -20,6 +21,7 @@ struct TimeTrackerEvent: AnalyticsEvent {
 
     let label: String
     let elapsedMs: Int
+    let outcome: TraceOutcome
     // Children are stored as flat params (e.g. "child_user_key": 210) instead of a nested JSON
     // string to keep compatibility with Firebase Analytics' flat key-value model, which makes
     // BigQuery queries straightforward without needing JSON_VALUE() parsing.

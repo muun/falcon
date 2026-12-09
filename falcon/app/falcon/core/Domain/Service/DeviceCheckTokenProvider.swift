@@ -11,6 +11,8 @@ public class DeviceCheckTokenProvider {
     private let paranoidRefreshTimeInSeconds: TimeInterval = 10
     private let attemptsLeftToGenerateTokenOnRequestSucceed = 1
     private var attemptsBurnToGenerateTokenOnRequestSucceed = 0
+    // Requests, the refresh timer and DCDevice's completion use the tokens from different threads.
+    private let tokensLock = NSLock()
     private var rateLimitedToken: String?
     private var cachedDeviceToken: String?
     private let deviceCheckAdapter: DeviceCheckAdapter
@@ -27,19 +29,22 @@ public class DeviceCheckTokenProvider {
     /// If *false* after the token is provided you will need to wait 60 seconds to get a new one.
     func provide(ignoreRateLimit: Bool) -> String? {
         guard ignoreRateLimit else {
-            let token = rateLimitedToken
-            rateLimitedToken = nil
-            return token
+            return tokensLock.withLock {
+                let token = rateLimitedToken
+                rateLimitedToken = nil
+                return token
+            }
         }
 
-        if deviceCheckAdapter.isSupported() && cachedDeviceToken == nil {
+        let token = tokensLock.withLock { cachedDeviceToken }
+        if deviceCheckAdapter.isSupported() && token == nil {
             Logger.log(error: NSError(
                 domain: "device_check_persistent_token_not_found",
                 code: 1
             ))
         }
 
-        return cachedDeviceToken
+        return token
     }
 
     public func start() {
@@ -85,7 +90,8 @@ private extension DeviceCheckTokenProvider {
 
     @objc
     func checkForToken() {
-        guard rateLimitedToken == nil, deviceCheckAdapter.isSupported() else {
+        let hasPendingToken = tokensLock.withLock { rateLimitedToken != nil }
+        guard !hasPendingToken, deviceCheckAdapter.isSupported() else {
             return
         }
 
@@ -98,8 +104,10 @@ private extension DeviceCheckTokenProvider {
                 return
             }
             let encodedDeviceToken = cachedTokenBetweenPeriods.base64EncodedString()
-            self.rateLimitedToken = encodedDeviceToken
-            self.cachedDeviceToken = encodedDeviceToken
+            self.tokensLock.withLock {
+                self.rateLimitedToken = encodedDeviceToken
+                self.cachedDeviceToken = encodedDeviceToken
+            }
             self.autoRefreshTokenNormalMode()
         }
     }
@@ -115,7 +123,7 @@ private extension DeviceCheckTokenProvider {
     }
 
     func neverSuccededGeneratingAToken() -> Bool {
-        return cachedDeviceToken == nil
+        return tokensLock.withLock { cachedDeviceToken == nil }
     }
 
     func isInParanoidMode() -> Bool {

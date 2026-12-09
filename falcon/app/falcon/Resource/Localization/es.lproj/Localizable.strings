@@ -315,6 +315,7 @@ Para que tus transacciones sean más eficientes, Muun muestra las direcciones de
 "ReceiveViewController.detailedURIDisclaimer" = "🧪 Los códigos QR unificados son experimentales (más información)";
 "ReceiveViewController.detailedURIBTCTitle" = "Tu dirección de bitcoin";
 "ReceiveViewController.detailedURILNTitle" = "Tu factura de lightning";
+"ReceiveViewController.ratesUnavailable" = "Las cotizaciones todavía se están cargando. Por favor, intenta de nuevo.";
 
 /* Presentation/Screen/Receive/AddressTypeSelectViewController.swift */
 "AddressTypeSelectViewController.title" = "Elige tu tipo de dirección";
@@ -909,7 +910,7 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 "NotificationService.taprootActivatedBody" = "La Red de Bitcoin activó Taproot. Ahora puedes disfrutar de pagos más baratos.";
 "NotificationService.taprootPreactivationTitle" = "Mejora tus pagos";
 "NotificationService.taprootPreactivationBody" = "Ahorra con cada pago activando Taproot.";
-"NotificationService.opSentTitle" = "%@ sent";
+"NotificationService.opSentTitle" = "%@ enviados";
 "NotificationService.opReceivedTitle" = "%@ recibidos";
 "NotificationService.opFromContactTitle" = "%@ te ha enviado %@";
 
@@ -945,9 +946,13 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 
 /* Marketplace */
 "MarketplaceViewController.title" = "Marketplace";
+"MarketplaceViewController.emptyMessage" = "Lamentablemente, ningún proveedor hace envíos a %@ por el momento.";
+"MarketplaceViewController.emptyAddYourVoice" = "Suma tu voz";
+"MarketplaceViewController.emptyContactUs" = "%@ para ayudarnos a priorizar qué país agregar próximamente.";
+"MarketplaceViewController.emptyChooseCountry" = "Elegir otro país";
 
 /* Security Card Price Footer */
-"SecurityCardPriceFooterView.shippingAndTaxes" = "envío e impuestos";
+"SecurityCardPriceFooterView.shippingAndTaxes" = "+ %@ envío e impuestos";
 
 /* Country Onboarding */
 "CountryOnboardingViewController.title" = "Elegí tu ubicación";
@@ -965,6 +970,14 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 "BuyDetailsViewController.shipsFrom" = "Envío desde";
 "BuyDetailsViewController.deliveryTime" = "Tiempo de entrega";
 "BuyDetailsViewController.seeFullSpecs" = "Ver especificaciones";
+"SecurityCards.materialPlastic" = "Plástico";
+"SecurityCards.materialMetal" = "Metal";
+"SecurityCards.secureElementEal5" = "EAL 5";
+"SecurityCards.secureElementEal5Plus" = "EAL 5+";
+"SecurityCards.secureElementEal6" = "EAL 6";
+"SecurityCards.secureElementEal6Plus" = "EAL 6+";
+"SecurityCards.specUnknown" = "—";
+"SecurityCards.deliveryDaysRange" = "%1$@–%2$@ días";
 "BuyDetailsViewController.additionalCosts" = "+%@ envío e impuestos";
 "BuyDetailsViewController.goTo" = "IR A %@";
 "BuyDetailsViewController.trustedBecause" = "Confiable porque %@.";
@@ -976,18 +989,22 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 "SecurityCardFullSpecsViewController.thickness" = "Grosor";
 "SecurityCardFullSpecsViewController.weight" = "Peso";
 "SecurityCardFullSpecsViewController.firmware" = "Firmware";
-"SecurityCardFullSpecsViewController.firmwareOpenSource" = "Código abierto";
+"SecurityCardFullSpecsViewController.firmwareDesignedByMuun" = "Diseñado por Muun";
 "SecurityCardFullSpecsViewController.packaging" = "Empaque";
 "SecurityCardFullSpecsViewController.packagingTamperResistant" = "Resistente a manipulación";
 "SecurityCardFullSpecsViewController.secureElement" = "Elemento seguro";
 "SecurityCardFullSpecsViewController.dataWiping" = "Borrado de datos";
-"SecurityCardFullSpecsViewController.soldShippedBy" = "Vendido y enviado por";
-"SecurityCardFullSpecsViewController.shipsFrom" = "Envío desde";
-"SecurityCardFullSpecsViewController.deliversIn" = "Entrega en";
+"SecurityCardFullSpecsViewController.shippedBy" = "Enviado por";
+"SecurityCardFullSpecsViewController.from" = "Desde";
+"SecurityCardFullSpecsViewController.arrivesIn" = "Llega en";
 "SecurityCardFullSpecsViewController.mmFormat" = "%@mm";
 "SecurityCardFullSpecsViewController.weightFormat" = "%@g";
 "SecurityCardFullSpecsViewController.heightFormat" = "%@\nmm";
 "SecurityCardFullSpecsViewController.firmwareInfoHTMLFormat" = "<p>El firmware es el software principal que gobierna el comportamiento de tu tarjeta. Construido y mantenido por Muun.</p><p>Es código abierto, disponible públicamente para revisión. Encontralo y más información en <a href=\"%@\">GitHub</a>.</p>";
+"SecurityCardFullSpecsViewController.secureElementInfoHTML" = "<p>El elemento seguro es un chip resistente a manipulación que almacena tus claves privadas.<br/>Está certificado bajo los estándares EAL (Evaluation Assurance Level).</p><p>• EAL5+ ofrece alta garantía con verificación semiformal del diseño.<br/>• EAL6+ suma métodos formales para una protección aún más fuerte.</p><p>A mayor certificación EAL, más rigurosas las pruebas y mejores las garantías de seguridad.</p>";
+"SecurityCardFullSpecsViewController.shippingData" = "Datos de envío";
+"SecurityCardFullSpecsViewController.shippingDataVariesByProvider" = "Según el proveedor";
+"SecurityCardFullSpecsViewController.shippingDataInfoHTML" = "<p>Para enviarte la tarjeta, el proveedor necesita tu dirección. Cada proveedor tiene su propia política sobre cuánto tiempo conserva esos datos.</p><p>Algunos proveedores borran tu información de envío automáticamente (90 o 180 días después de que se despacha tu orden).<br/>Otros siguen GDPR o regulaciones similares, o la borran a pedido.</p><p>Muun nunca ve ni almacena tu información personal.</p>";
 
 "SecurityCardConnectingOverlayView.connectingTo" = "Conectando con %@";
 
@@ -1004,6 +1021,10 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 
 "SecurityCardProviderPillView.accessibilityHint" = "Muestra información sobre el proveedor.";
 
+"SecurityCardProviderData.constellationsDescription" = "Las constelaciones son patrones de estrellas oficialmente reconocidos en el cielo nocturno que forman figuras, formas o contornos reconocibles.";
+"SecurityCardProviderData.numbersDescription" = "Los números son objetos matemáticos usados para contar, medir y etiquetar; sus tipos principales incluyen los números naturales (1, 2, 3…), los enteros no negativos y los enteros.";
+"SecurityCardProviderData.planetsDescription" = "Hay ocho planetas oficialmente reconocidos en nuestro sistema solar, orbitando el Sol en este orden: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.";
+
 "ShippingFormView.fullName" = "Nombre completo";
 "ShippingFormView.email" = "Email";
 "ShippingFormView.shippingAddress" = "Dirección de envío";
@@ -1011,25 +1032,25 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 "ShippingFormView.city" = "Ciudad";
 "ShippingFormView.state" = "Provincia";
 "ShippingFormView.zipCode" = "Código postal";
-"ShippingFormView.fullNameRequired" = "El nombre completo es obligatorio";
-"ShippingFormView.emailRequired" = "El email es obligatorio";
+"ShippingFormView.fullNameRequired" = "Falta el nombre completo";
+"ShippingFormView.emailRequired" = "Falta el email";
 "ShippingFormView.emailInvalid" = "Ingresá un email válido";
-"ShippingFormView.shippingAddressRequired" = "La dirección de envío es obligatoria";
-"ShippingFormView.cityRequired" = "La ciudad es obligatoria";
-"ShippingFormView.stateRequired" = "La provincia es obligatoria";
-"ShippingFormView.zipCodeRequired" = "El código postal es obligatorio";
+"ShippingFormView.shippingAddressRequired" = "Falta la dirección de envío";
+"ShippingFormView.cityRequired" = "Falta la ciudad";
+"ShippingFormView.stateRequired" = "Falta la provincia";
+"ShippingFormView.zipCodeRequired" = "Falta el código postal";
 
 /* Order Summary */
 "OrderSummaryViewController.title" = "Tu pedido";
 "OrderSummaryViewController.subtitle" = "Revisá tu pedido y continuá con el pago.";
-"OrderSummaryViewController.summaryTitle" = "Resumen";
+"OrderSummaryViewController.securityCard" = "Tarjeta de seguridad";
+"OrderSummaryViewController.byProvider" = "Por %@";
+"OrderSummaryViewController.priceDetails" = "Detalles del precio";
 "OrderSummaryViewController.goToPayment" = "IR AL PAGO";
 "OrderSummaryViewController.cardPrice" = "Precio de la tarjeta";
 "OrderSummaryViewController.shippingAndTaxes" = "Envío e impuestos";
 "OrderSummaryViewController.total" = "Total";
-"OrderSummaryViewController.detailName" = "Nombre";
-"OrderSummaryViewController.detailEmail" = "Email";
-"OrderSummaryViewController.detailAddress" = "Dirección";
+"OrderSummaryViewController.edit" = "EDITAR";
 
 /* Pay with Muun */
 "PayWithMuunViewController.title" = "Pagar con Muun";
@@ -1047,5 +1068,4 @@ Muchos servicios aún no son compatibles con Taproot y pueden marcar tus direcci
 "DeliveryMethodPicker.expressShipping" = "Envío exprés";
 "DeliveryMethodPicker.standardEta" = "5 a 10 días hábiles";
 "DeliveryMethodPicker.expressEta" = "2 a 4 días hábiles";
-"DeliveryMethodPicker.free" = "GRATIS";
-"DeliveryMethodPicker.surcharge" = "+%@";
+"DeliveryMethodPicker.free" = "Gratis";

@@ -24,16 +24,12 @@ final class SecurityCardSpecsListView: UIView {
     struct ViewModel {
         let title: String
         let rows: [SpecItemViewModel]
-        let providerColor: UIColor
     }
 
     private enum Constants {
-        static let cornerRadius: CGFloat = 8
-        static let borderWidth: CGFloat = 0.5
-        static let backgroundAlpha: CGFloat = 0.05
-        static let rowHeight = MuunTheme.Legacy.s44
         static let iconSize = MuunTheme.Legacy.s18
-        static let titleSpacing = MuunTheme.Spacing.xs
+        static let titleSpacing = MuunTheme.Spacing.md
+        static let rowSpacing = MuunTheme.Spacing.md
     }
 
     private weak var delegate: SecurityCardSpecsListViewDelegate?
@@ -49,10 +45,7 @@ final class SecurityCardSpecsListView: UIView {
         titleLabel.textColor = MuunTheme.Color.Text.bodyPrimary
 
         rowsStack.axis = .vertical
-        rowsStack.spacing = 0
-        rowsStack.clipsToBounds = true
-        rowsStack.layer.cornerRadius = Constants.cornerRadius
-        rowsStack.layer.borderWidth = Constants.borderWidth
+        rowsStack.spacing = Constants.rowSpacing
 
         let outerStack = UIStackView(arrangedSubviews: [titleLabel, rowsStack])
         outerStack.axis = .vertical
@@ -70,15 +63,8 @@ final class SecurityCardSpecsListView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        rowsStack.layer.borderColor = MuunTheme.Color.Border.primary.cgColor
-    }
-
     func configure(viewModel: ViewModel) {
         titleLabel.text = viewModel.title
-        rowsStack.backgroundColor = viewModel.providerColor
-            .withAlphaComponent(Constants.backgroundAlpha)
 
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         for item in viewModel.rows {
@@ -122,9 +108,6 @@ final class SecurityCardSpecsListView: UIView {
         }
 
         let container = SpecRowContainer(item: item, arrangedSubviews: subviews)
-        container.heightAnchor.constraint(equalToConstant: Constants.rowHeight)
-
-            .isActive = true
         if item.additionalHTMLData != nil {
             container.isUserInteractionEnabled = true
             container.addGestureRecognizer(
@@ -141,6 +124,8 @@ final class SecurityCardSpecsListView: UIView {
 }
 
 private final class SpecRowContainer: UIStackView {
+    private static let minTapTargetHeight = MuunTheme.Legacy.s44
+
     let item: SecurityCardSpecsListView.SpecItemViewModel
 
     init(
@@ -155,12 +140,19 @@ private final class SpecRowContainer: UIStackView {
         axis = .horizontal
         alignment = .center
         spacing = MuunTheme.Spacing.xs
-        isLayoutMarginsRelativeArrangement = true
-        directionalLayoutMargins = .init(
-            top: 0, leading: MuunTheme.Spacing.xs, bottom: 0, trailing: MuunTheme.Spacing.xs
-        )
     }
 
     @available(*, unavailable)
     required init(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    // Rows hug their content (~20pt), well below the minimum recommended tap
+    // target. Tappable rows accept touches beyond their bounds instead of
+    // growing, so the flat layout keeps its row spacing.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        guard item.additionalHTMLData != nil else {
+            return super.point(inside: point, with: event)
+        }
+        let dy = min(0, (bounds.height - Self.minTapTargetHeight) / 2)
+        return bounds.insetBy(dx: 0, dy: dy).contains(point)
+    }
 }

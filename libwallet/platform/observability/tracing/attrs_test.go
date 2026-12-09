@@ -1,13 +1,18 @@
 package tracing
 
 import (
+	"log/slog"
 	"math"
+	"strings"
 	"testing"
 
 	"github.com/go-errors/errors"
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/otel/attribute"
 )
+
+// testExtendedPrivateKey has the shape of a base58 xprv.
+var testExtendedPrivateKey = "xprv" + strings.Repeat("9s21ZrQH143K", 9)
 
 func TestToAttribute(t *testing.T) {
 	tests := []struct {
@@ -42,7 +47,18 @@ func TestToAttribute(t *testing.T) {
 		{"stringer", testStringer{}, attribute.StringValue("stringer value")},
 		{"error", errors.New("boom"), attribute.StringValue("boom")},
 		{"stringer wins over error", testStringerError{}, attribute.StringValue("from stringer")},
+		{"log valuer wins over stringer", testLogValuer{}, attribute.StringValue("from valuer")},
 		{"fallback to %v", struct{ N int }{5}, attribute.StringValue("{5}")},
+		{
+			"string with an extended private key",
+			"key " + testExtendedPrivateKey,
+			attribute.StringValue("key <scrubbed secret>"),
+		},
+		{
+			"error with an extended private key",
+			errors.Errorf("can't derive %s", testExtendedPrivateKey),
+			attribute.StringValue("can't derive <scrubbed secret>"),
+		},
 	}
 
 	for _, tt := range tests {
@@ -52,6 +68,14 @@ func TestToAttribute(t *testing.T) {
 			require.Equal(t, tt.want, attr.Value)
 		})
 	}
+}
+
+func TestToAttributeRecoversFromPanickingLogValue(t *testing.T) {
+	var nilValuer *testValueLogValuer
+
+	var attr attribute.KeyValue
+	require.NotPanics(t, func() { attr = toAttribute("key", nilValuer) })
+	require.Contains(t, attr.Value.AsString(), "LogValue panicked")
 }
 
 func TestToAttributes(t *testing.T) {
@@ -67,6 +91,18 @@ func TestToAttributes(t *testing.T) {
 		attribute.Int64("int", 42),
 		attribute.Bool("keyvalue", true),
 		attribute.Float64("float", 1.5),
+	}, attrs)
+}
+
+func TestToAttributes_ScrubsKeyValues(t *testing.T) {
+	attrs := toAttributes([]any{
+		attribute.String("key", testExtendedPrivateKey),
+		attribute.StringSlice("keys", []string{"clean", testExtendedPrivateKey}),
+	})
+
+	require.Equal(t, []attribute.KeyValue{
+		attribute.String("key", "<scrubbed secret>"),
+		attribute.StringSlice("keys", []string{"clean", "<scrubbed secret>"}),
 	}, attrs)
 }
 
@@ -113,3 +149,16 @@ type testStringerError struct{}
 func (testStringerError) String() string { return "from stringer" }
 
 func (testStringerError) Error() string { return "from error" }
+
+// testLogValuer implements both slog.LogValuer and fmt.Stringer: toAttribute prefers LogValuer.
+type testLogValuer struct{}
+
+func (testLogValuer) LogValue() slog.Value { return slog.StringValue("from valuer") }
+
+func (testLogValuer) String() string { return "from stringer" }
+
+// testValueLogValuer implements slog.LogValuer on a value receiver, which panics through a nil
+// pointer.
+type testValueLogValuer struct{ name string }
+
+func (v testValueLogValuer) LogValue() slog.Value { return slog.StringValue(v.name) }

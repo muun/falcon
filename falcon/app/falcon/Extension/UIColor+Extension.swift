@@ -40,4 +40,13 @@ extension UIColor {
         }
     }
 
+    /// Builds an opaque color from a packed `0xRRGGBB` value, as delivered by
+    /// libwallet's security cards provider themes.
+    convenience init(rgbHex: UInt32) {
+        let r = CGFloat((rgbHex >> 16) & 0xff) / 255
+        let g = CGFloat((rgbHex >> 8) & 0xff) / 255
+        let b = CGFloat(rgbHex & 0xff) / 255
+        self.init(red: r, green: g, blue: b, alpha: 1)
+    }
+
 }

@@ -1,6 +1,6 @@
 // Package otel configures OpenTelemetry tracing for libwallet against Honeycomb.
-// Configure a new OpenTelemetry Setup using a Config derived from the environment,
-// and then include it in the context using the tracing package.
+// Configure a new OpenTelemetry Setup using a Config, and then include it in the context using
+// the tracing package.
 package otel
 
 import (
@@ -23,6 +23,7 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"github.com/muun/libwallet/platform/observability/logging"
+	"github.com/muun/libwallet/platform/tlsdistrust"
 )
 
 // Setup is a struct that encapsulates an OpenTelemetry setup.
@@ -46,7 +47,7 @@ func NoopSetup() *Setup {
 }
 
 // NewSetup builds a Setup for the given config.
-func NewSetup(ctx context.Context, cfg Config) (*Setup, error) {
+func NewSetup(ctx context.Context, cfg *Config) (*Setup, error) {
 	if cfg.HoneycombAPIKey == "" && !cfg.LogSpans {
 		logging.Info(ctx, "OpenTelemetry tracing disabled")
 		return newNoopSetup(cfg.ServiceName), nil
@@ -108,18 +109,19 @@ func (s *Setup) Shutdown(ctx context.Context) error {
 
 // newHoneycombExporter builds an OTLP gRPC Honeycomb exporter that points at Config.HoneycombEndpoint
 // and authenticates using headers with Config.HoneycombAPIKey and Config.HoneycombDataset.
-func newHoneycombExporter(ctx context.Context, cfg Config) (*otlptrace.Exporter, error) {
+func newHoneycombExporter(ctx context.Context, cfg *Config) (*otlptrace.Exporter, error) {
 	headers := map[string]string{"x-honeycomb-team": cfg.HoneycombAPIKey}
 	if cfg.HoneycombDataset != "" {
 		headers["x-honeycomb-dataset"] = cfg.HoneycombDataset
 	}
 
+	tlsConfig := tlsdistrust.Config()
+	tlsConfig.MinVersion = tls.VersionTLS12
+
 	opts := []otlptracegrpc.Option{
 		otlptracegrpc.WithEndpoint(cfg.HoneycombEndpoint),
 		otlptracegrpc.WithHeaders(headers),
-		otlptracegrpc.WithTLSCredentials(credentials.NewTLS(
-			&tls.Config{MinVersion: tls.VersionTLS12},
-		)),
+		otlptracegrpc.WithTLSCredentials(credentials.NewTLS(tlsConfig)),
 	}
 
 	return otlptrace.New(ctx, otlptracegrpc.NewClient(opts...))
@@ -129,7 +131,7 @@ func newHoneycombExporter(ctx context.Context, cfg Config) (*otlptrace.Exporter,
 // It defines all tags that will be added to all spans created. They are:
 // - `service.name`: Config.ServiceName
 // - Config.ExtraAttrs
-func buildResource(ctx context.Context, cfg Config) (*resource.Resource, error) {
+func buildResource(ctx context.Context, cfg *Config) (*resource.Resource, error) {
 	attrs := slices.Concat(
 		[]attribute.KeyValue{semconv.ServiceName(cfg.ServiceName)},
 		cfg.ExtraAttrs,

@@ -11,7 +11,7 @@ import UIKit
 struct SecurityCardFullSpecsViewModel {
     let title: String
     let providerColor: UIColor
-    let imageName: String
+    let imageURL: String
     let heightMm: String
     let widthMm: String
     let sections: [SecurityCardSpecsListView.ViewModel]

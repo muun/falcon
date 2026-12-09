@@ -4,8 +4,8 @@
 //
 
 import GoogleSignIn
-import GoogleAPIClientForREST
-import GTMSessionFetcher
+import GoogleAPIClientForRESTCore
+import GoogleAPIClientForREST_Drive
 import CryptoKit
 import Libwallet
 

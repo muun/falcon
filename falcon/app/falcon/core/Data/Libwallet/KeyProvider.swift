@@ -16,8 +16,18 @@ class KeyProvider: NSObject, App_provided_dataKeyProviderProtocol {
         self.keysRepository = keysRepository
     }
 
-    func fetchUserKey() throws -> App_provided_dataKeyData {
-        let userKey = try keysRepository.getBasePrivateKey()
+    func fetchUserKeyPath(_ error: NSErrorPointer) -> String {
+        do {
+            return try keysRepository.getBasePrivateKeyPath()
+        } catch let thrownError as NSError {
+            error?.pointee = thrownError
+
+            return ""
+        }
+    }
+
+    func fetchUserPublicKey() throws -> App_provided_dataKeyData {
+        let userKey = try keysRepository.getBasePublicKey()
 
         let keyData = App_provided_dataKeyData()
         keyData.serialized = userKey.toBase58()
@@ -25,7 +35,7 @@ class KeyProvider: NSObject, App_provided_dataKeyProviderProtocol {
         return keyData
     }
 
-    func fetchMuunKey() throws -> App_provided_dataKeyData {
+    func fetchCosignerKey() throws -> App_provided_dataKeyData {
         let muunKey = try keysRepository.getCosigningKey()
 
         let keyData = App_provided_dataKeyData()
@@ -34,7 +44,7 @@ class KeyProvider: NSObject, App_provided_dataKeyProviderProtocol {
         return keyData
     }
 
-    func fetchEncryptedMuunPrivateKey(_ error: NSErrorPointer) -> String {
+    func fetchEncryptedCosignerPrivateKey(_ error: NSErrorPointer) -> String {
         do {
             let encryptedKey = try keysRepository.getMuunPrivateKey()
 

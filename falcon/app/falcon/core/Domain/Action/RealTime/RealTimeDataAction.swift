@@ -21,6 +21,7 @@ public class RealTimeDataAction: AsyncAction<RealTimeData> {
     private let minFeeRateRepository: MinFeeRateRepository
     private let featureFlagsRepository: FeatureFlagsRepository
     private let userRepository: UserRepository
+    private let walletService: WalletService
 
     private let secondsForFreshData: Double = 5 * 60
     // .distantPast ensures the first check after a cold launch always refreshes.
@@ -34,7 +35,8 @@ public class RealTimeDataAction: AsyncAction<RealTimeData> {
         forwardingPoliciesRepository: ForwardingPolicyRepository,
         minFeeRateRepository: MinFeeRateRepository,
         featureFlagsRepository: FeatureFlagsRepository,
-        userRepository: UserRepository
+        userRepository: UserRepository,
+        walletService: WalletService
     ) {
 
         self.houstonService = houstonService
@@ -46,6 +48,7 @@ public class RealTimeDataAction: AsyncAction<RealTimeData> {
         self.minFeeRateRepository = minFeeRateRepository
         self.featureFlagsRepository = featureFlagsRepository
         self.userRepository = userRepository
+        self.walletService = walletService
 
         super.init(name: "RealTimeDataAction")
     }
@@ -55,51 +58,58 @@ public class RealTimeDataAction: AsyncAction<RealTimeData> {
     }
 
     private func fetchRealTimeData(forceUpdate: Bool = false) -> Single<RealTimeData> {
-        if shouldUpdateData() || forceUpdate {
-            return houstonService.fetchRealTimeData()
-                .do(onSuccess: { (data) in
-                    self.exchangeRateWindowRepository.setExchangeRateWindow(data.exchangeRateWindow)
-                    self.blockchainHeightRepository.setBlockchainHeight(
-                        data.currentBlockchainHeight
-                    )
-                    self.forwardingPoliciesRepository.store(policies: data.forwardingPolicies)
-                    self.featureFlagsRepository.store(flags: data.features)
+        if !forceUpdate, let storedData = freshStoredData() {
+            return Single.just(storedData)
+        }
 
-                    // When the FF is ON, this data will be stored by PreloadFeeDataAction
-                    if !data.features.contains(.effectiveFeesCalculation) {
-                        self.feeWindowRepository.setFeeWindow(data.feeWindow)
-                        self.minFeeRateRepository
-                            .store(satsPerWeightUnit: data.minFeeRateInWeightUnits)
-                    }
+        return houstonService.fetchRealTimeData()
+            .do(onSuccess: { (data) in
+                self.exchangeRateWindowRepository.setExchangeRateWindow(data.exchangeRateWindow)
+                self.blockchainHeightRepository.setBlockchainHeight(
+                    data.currentBlockchainHeight
+                )
+                self.forwardingPoliciesRepository.store(policies: data.forwardingPolicies)
+                self.featureFlagsRepository.store(flags: data.features)
+                self.storeMarketplaceControlPlane()
 
-                    self.lastSyncTime = Date()
-                })
-        } else {
-            let realData = RealTimeData(
-                feeWindow: feeWindowRepository.getFeeWindow()!,
-                exchangeRateWindow: exchangeRateWindowRepository.getExchangeRateWindow()!,
-                currentBlockchainHeight: blockchainHeightRepository.getCurrentBlockchainHeight(),
-                forwardingPolicies: forwardingPoliciesRepository.fetch(),
-                minFeeRateInWeightUnits: NSDecimalNumber(
-                    decimal: minFeeRateRepository.fetch().satsPerWeightUnit
-                ).doubleValue,
-                features: featureFlagsRepository.fetch()
-            )
-            return Single.just(realData)
+                // When the FF is ON, this data will be stored by PreloadFeeDataAction
+                if !data.features.contains(.effectiveFeesCalculation) {
+                    self.feeWindowRepository.setFeeWindow(data.feeWindow)
+                    self.minFeeRateRepository
+                        .store(satsPerWeightUnit: data.minFeeRateInWeightUnits)
+                }
+
+                self.lastSyncTime = Date()
+            })
+    }
+
+    // TODO: source the control plane from the RealTimeData response once houston serves it
+    // there; until then the dev stub stands in for it. A failure leaves the marketplace on the
+    // last stored control plane (or closed), and must not fail the sync.
+    private func storeMarketplaceControlPlane() {
+        walletService.saveSecurityCardsMarketplaceControlPlane(
+            MarketplaceControlPlaneDevStub.controlPlane
+        ) { result in
+            if case .failure(let error) = result {
+                Logger.log(error: error)
+            }
         }
     }
 
-    private func shouldUpdateData() -> Bool {
+    /// The stored data, or nil when it has to be fetched. Each window is read once and the
+    /// result is built from those values: a logout clearing a repository in between falls back
+    /// to a fetch instead of finding it empty on a second read.
+    private func freshStoredData() -> RealTimeData? {
         #if DEBUG
         if ProcessInfo().arguments.contains("testMode") {
-            return true
+            return nil
         }
         #endif
 
         // Refresh if we don't have any cache to fall back to.
-        guard exchangeRateWindowRepository.getExchangeRateWindow() != nil,
-              feeWindowRepository.getFeeWindow() != nil else {
-            return true
+        guard let exchangeRateWindow = exchangeRateWindowRepository.getExchangeRateWindow(),
+              let feeWindow = feeWindowRepository.getFeeWindow() else {
+            return nil
         }
 
         // Compare against the device-local timestamp of the last successful
@@ -110,6 +120,19 @@ public class RealTimeDataAction: AsyncAction<RealTimeData> {
 
         // Clock moved backward since lastSyncTime (manual change, NTP
         // correction): treat as stale to recover from a stuck state.
-        return elapsedTime < 0 || elapsedTime >= secondsForFreshData
+        guard elapsedTime >= 0 && elapsedTime < secondsForFreshData else {
+            return nil
+        }
+
+        return RealTimeData(
+            feeWindow: feeWindow,
+            exchangeRateWindow: exchangeRateWindow,
+            currentBlockchainHeight: blockchainHeightRepository.getCurrentBlockchainHeight(),
+            forwardingPolicies: forwardingPoliciesRepository.fetch(),
+            minFeeRateInWeightUnits: NSDecimalNumber(
+                decimal: minFeeRateRepository.fetch().satsPerWeightUnit
+            ).doubleValue,
+            features: featureFlagsRepository.fetch()
+        )
     }
 }

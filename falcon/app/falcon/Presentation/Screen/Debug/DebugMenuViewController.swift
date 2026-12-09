@@ -78,10 +78,10 @@ extension DebugMenuViewController: DebugMenuPresenterDelegate {
         }
     }
 
-    func showSecureKeyValueStorage() {
+    func showSecurityCardDebug() {
         DispatchQueue.main.async {
             self.navigationController?.pushViewController(
-                SecureKeyValueStorageDebugViewController(),
+                SecurityCardDebugHostingController(),
                 animated: true
             )
         }

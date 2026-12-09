@@ -61,7 +61,8 @@ public extension DependencyContainer {
                     forwardingPoliciesRepository: $4,
                     minFeeRateRepository: $5,
                     featureFlagsRepository: try container.resolve(),
-                    userRepository: try container.resolve()
+                    userRepository: try container.resolve(),
+                    walletService: try container.resolve()
                 )
             }
             container.register(.singleton, factory: PreloadFeeDataAction.init)
@@ -107,19 +108,24 @@ public extension DependencyContainer {
             container.register(.singleton, factory: CreateBitcoinURIAction.init)
             container.register(.singleton, factory: RefreshInvoicesAction.init)
             container.register(.singleton, factory: FulfillIncomingSwapAction.init)
-            container.register(.singleton, factory: FetchSwapServerKeyAction.init)
             container.register(.singleton, factory: MigrateFingerprintsAction.init)
             container.register(.singleton, factory: MigrateUserSkippedEmailAction.init)
             container.register(.singleton, factory: ApiMigrationAction.init)
             container.register(.singleton, factory: UpdateUserPreferencesAction.init)
             container.register(.singleton, factory: VerifyFulfillableAction.init)
             container.register(.singleton, factory: LNURLWithdrawAction.init)
-            container.register(.singleton, factory: GetSecurityCardsMarketplaceAction.init)
             container.register(.singleton) {
                 DefaultCardPriceFormatter(exchangeRateRepository: $0) as CardPriceFormatter
             }
             container.register(.singleton, factory: GetSecurityCardCountryAction.init)
             container.register(.singleton, factory: SetSecurityCardCountryAction.init)
+            container.register(.singleton, factory: FetchSecurityCardsCountriesAction.init)
+            container.register(
+                .singleton,
+                factory: FetchMarketplaceByCountryAction.init
+            )
+            container.register(.singleton, factory: FetchSecurityCardDetailAction.init)
+            container.register(.singleton, factory: FetchSecurityCardFullSpecsAction.init)
 
             container.register(.singleton, factory: UserSelector.init)
             container.register(.singleton, factory: EmergencyKitDataSelector.init)
@@ -201,8 +207,7 @@ public extension DependencyContainer {
                         userPreferencesSelector: $4
                     ),
                     NodeHandlingGroup(),
-                    NfcCardGroup(),
-                    SecureKeyValueStorageGroup()
+                    SecurityCardGroup()
                 ] as [DebugExecutablesGroup]
             }
         }

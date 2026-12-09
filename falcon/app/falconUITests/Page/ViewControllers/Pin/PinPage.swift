@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import XCTest
 
 final class PinPage: UIElementPage<UIElements.Pages.PinPage> {
 
@@ -32,11 +33,7 @@ final class PinPage: UIElementPage<UIElements.Pages.PinPage> {
         print("GCM TOKEN: \(gcmTokenlabel.label)")
 
         enterPin(pin)
-
-        // Give the next pin page time to appear
-        Thread.sleep(forTimeInterval: 1)
-        
-        // Repeat the pin
+        waitForRepeatStage()
         enterPin(pin)
 
         let homePage = HomePage()
@@ -46,16 +43,23 @@ final class PinPage: UIElementPage<UIElements.Pages.PinPage> {
         return homePage
     }
 
+    func waitForRepeatStage() {
+        XCTAssert(
+            Page.app.staticTexts[L10n.PinPresenter.s2].waitToExist(timeout: 4),
+            "Pin screen didn't ask to repeat the pin"
+        )
+    }
+
     func isInLockModeAndPresent() -> Bool {
-        return Page.app.staticTexts[L10n.PinPresenter.s3].waitForExistence(timeout: 1)
+        return Page.app.staticTexts[L10n.PinPresenter.s3].waitToExist(timeout: 1)
     }
 
     func isDisplayingInvalidPinHint() -> Bool {
-        return Page.app.staticTexts[L10n.PinViewController.s4].waitForExistence(timeout: 1)
+        return Page.app.staticTexts[L10n.PinViewController.s4].waitToExist(timeout: 1)
     }
 
     func isDisplayingAttemptsLeftHint(numberOfAttempts: Int) -> Bool {
         return Page.app.staticTexts[L10n.PinViewController.s5("\(numberOfAttempts)")]
-            .waitForExistence(timeout: 1)
+            .waitToExist(timeout: 1)
     }
 }

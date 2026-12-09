@@ -41,6 +41,15 @@ class MUViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
+        #if DEBUG
+        // Directly launched screens skip analytics logging (their generated names
+        // can exceed the 40-char event-name limit, a fatalError in DEBUG) and the
+        // env label overlay.
+        if DebugScreenLauncher.isActive {
+            return
+        }
+        #endif
+
         logScreen()
 
         #if DEBUG

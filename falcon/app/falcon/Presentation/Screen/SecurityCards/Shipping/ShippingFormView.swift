@@ -58,8 +58,8 @@ final class ShippingFormView: UIView {
     /// display, delegate wiring and keyboard navigation pick them up automatically. The
     /// country row is excluded: it's a picker that opens a modal instead of the keyboard.
     private lazy var editableFields: [(key: ShippingFormField, field: SecurityCardTextField)] = [
-        (.fullName, fullNameField),
         (.email, emailField),
+        (.fullName, fullNameField),
         (.shippingAddress, shippingAddressField),
         (.city, cityField),
         (.state, stateField),
@@ -110,6 +110,13 @@ final class ShippingFormView: UIView {
         }
     }
 
+    func clearFields(_ keys: Set<ShippingFormField>) {
+        for (key, field) in editableFields where keys.contains(key) {
+            field.text = ""
+            field.errorText = nil
+        }
+    }
+
     // MARK: - Layout
 
     private func setupLayout() {
@@ -119,12 +126,10 @@ final class ShippingFormView: UIView {
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
 
-        let countryRow = makeRow(countryField, cityField)
         let stateRow = makeRow(stateField, zipCodeField)
 
-        [fullNameField, emailField, shippingAddressField, countryRow, stateRow].forEach {
-            stack.addArrangedSubview($0)
-        }
+        [emailField, fullNameField, shippingAddressField, cityField, stateRow, countryField]
+            .forEach { stack.addArrangedSubview($0) }
 
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo: topAnchor),

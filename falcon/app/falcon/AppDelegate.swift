@@ -58,14 +58,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private let preloadFeeDataAction: PreloadFeeDataAction = resolve()
     private let feeDataSyncer: FeeDataSyncer = resolve()
     internal let httpClientSessionProvider: HttpClientSessionProvider = resolve()
+    internal let sessionProvider: SessionProvider = resolve()
+    internal let periodicActionsBridge: PeriodicActionsBridge = resolve()
+    internal let backgroundActionsScheduler: BackgroundActionsScheduler = resolve()
+    internal let backgroundActionsForegroundRunner: BackgroundActionsForegroundRunner = resolve()
     internal let nfcSession: NfcSession = resolve()
     internal let keyProvider: KeyProvider = resolve()
-    internal let libwalletSecureKeyValueStorage: LibwalletSecureKeyValueStorage = resolve()
+    internal let secureKeyValueStoreBridge: SecureKeyValueStoreBridge = resolve()
+    internal let processInfoProvider: ProcessInfoProvider = resolve()
 
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
+
+        // Register background launch handlers as soon as possible.
+        backgroundActionsScheduler.registerLaunchHandlers()
 
         configureLibwallet()
         do {
@@ -114,6 +122,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         if application.applicationState != .background {
             setInitialWindow()
+
+            // A launch into the foreground gets no applicationWillEnterForeground.
+            backgroundActionsForegroundRunner.onEnterForeground()
         }
 
         checkIfAppWasOpenByNotification(launchOptions)
@@ -227,6 +238,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func applicationWillEnterForeground(_ application: UIApplication) {
         walletService.connect()
+        backgroundActionsForegroundRunner.onEnterForeground()
 
         if lockManager.shouldShowLockScreen() {
             presentLockWindow()
@@ -257,6 +269,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func applicationDidEnterBackground(_ application: UIApplication) {
         DeviceUtils.appState = application.applicationState
         backgroundTimesProcessor.onEnterBackground()
+        backgroundActionsForegroundRunner.onEnterBackground()
     }
 
     func getRootNavigationControllerOnMainWindow() -> UINavigationController? {

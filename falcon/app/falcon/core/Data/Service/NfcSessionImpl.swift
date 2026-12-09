@@ -42,6 +42,10 @@ final class NfcSessionImpl: NSObject, NfcSession {
         return subject.ignoreElements()
     }
 
+    func updateMessage(_ message: String) {
+        session?.alertMessage = message
+    }
+
     func transmit(message: Data) -> Single<CardNfcResponse> {
         return Single.create { single in
             if case let .iso7816(tag) = self.session?.connectedTag {

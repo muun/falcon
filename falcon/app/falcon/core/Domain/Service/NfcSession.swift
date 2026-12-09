@@ -36,6 +36,8 @@ protocol NfcSession {
     /// registered in DataDependencyContainer. Therefore, the textProvider must be passed
     /// in connect() since different use cases could require different texts.
     func connect(textProvider: NfcTextProvider) -> Completable
+    /// Replaces the text of the open NFC sheet, to tell the user what is happening mid-tap.
+    func updateMessage(_ message: String)
     func transmit(message: Data) -> Single<CardNfcResponse>
     func close(withErrorMessage msg: String?)
 }

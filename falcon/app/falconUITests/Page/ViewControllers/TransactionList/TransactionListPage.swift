@@ -12,11 +12,18 @@ final class TransactionListPage: UIElementPage<UIElements.Pages.TransactionListP
 
     private lazy var tableView = table(.tableView)
 
-    var operationCells: [OperationCellPage] {
-        let elements = tableView.cells.allElementsBoundByIndex.filter {
-            $0.identifier.contains(UIElements.Cells.OperationCellPage.root.rawValue)
-        }
-        return elements.map({ OperationCellPage(element: $0) })
+    /// One query: listing the cells and reading each identifier costs a query per cell.
+    var operationCount: Int {
+        let operation = NSPredicate(
+            format: "identifier CONTAINS %@", UIElements.Cells.OperationCellPage.root.rawValue
+        )
+        return tableView.cells.matching(operation).count
+    }
+
+    /// Pending operations show their status before the description, settled ones show none.
+    var hasPendingOperations: Bool {
+        let pending = NSPredicate(format: "label BEGINSWITH %@", L10n.OperationFormatter.s4)
+        return tableView.staticTexts.matching(pending).count > 0
     }
 
     init() {
@@ -24,8 +31,8 @@ final class TransactionListPage: UIElementPage<UIElements.Pages.TransactionListP
     }
 
     func assertOperationsCount(equalTo count: Int) {
-        _ = tableView.waitForExistence(timeout: 4)
-        XCTAssertEqual(operationCells.count, count)
+        _ = tableView.waitToExist(timeout: 4)
+        XCTAssertEqual(operationCount, count)
     }
 
 }

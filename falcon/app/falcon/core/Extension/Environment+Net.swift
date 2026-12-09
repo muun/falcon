@@ -11,10 +11,8 @@ import Libwallet
 extension Environment {
     public var network: LibwalletNetwork {
         switch self {
-        case .debug, .regtest:
+        case .debug:
             return LibwalletRegtest()!
-        case .dev:
-            return LibwalletTestnet()!
         case .prod:
             return LibwalletMainnet()!
         }

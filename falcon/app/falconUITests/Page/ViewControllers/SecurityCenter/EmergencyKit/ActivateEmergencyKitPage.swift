@@ -70,20 +70,19 @@ final class ActivateEmergencyKitPage: UIElementPage<UIElements.Pages.EmergencyKi
     }
 
     private func write(_ code: [String]) {
-        for i in 0..<code.count {
-            let seg = segment(index: i)
-            seg.doubleTap()
-            if let text = seg.value as? String, text != "" {
-                seg.typeText(XCUIKeyboardKey.delete.rawValue)
-            }
-
-            seg.typeText(code[i])
-        }
+        // Tapping focuses the first empty segment, and each digit moves the focus to the next one.
+        segment0.tap()
+        Page.app.typeText(code.joined())
     }
 
     private func clearText(codeLength: Int) {
-        for i in 0..<codeLength {
+        // Tapping an empty segment focuses the first empty one instead, so only filled ones are
+        // cleared, last to first.
+        for i in (0..<codeLength).reversed() {
             let seg = segment(index: i)
+            guard let text = seg.value as? String, text != "" else {
+                continue
+            }
             seg.doubleTap()
             seg.typeText(XCUIKeyboardKey.delete.rawValue)
         }

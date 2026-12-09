@@ -9,8 +9,8 @@ import UIKit
 
 protocol SecurityCardsProviderCarouselViewControllerDelegate: AnyObject {
     func carouselDidSelectCard(
-        provider: SecurityCardProvider,
-        card: SecurityCard,
+        providerUuid: String,
+        cardUuid: String,
         fromView: UIView,
         fromPriceFooter: UIView
     )
@@ -22,9 +22,10 @@ final class SecurityCardsProviderCarouselViewController: UIViewController {
         static let cardHorizontalInset: CGFloat = 22
         static let cardAspectRatio: CGFloat = 0.63
         static let cardFooterHeight: CGFloat = 72
+        static let neighborPeek: CGFloat = 40
     }
 
-    private let provider: SecurityCardProvider
+    private let provider: MarketplaceProviderViewModel
     private let footerView = SecurityCardPriceFooterView()
     private weak var priceFormatter: CardPriceFormatter?
     private var isShowingBTC = false
@@ -53,7 +54,7 @@ final class SecurityCardsProviderCarouselViewController: UIViewController {
     weak var delegate: SecurityCardsProviderCarouselViewControllerDelegate?
 
     init(
-        provider: SecurityCardProvider,
+        provider: MarketplaceProviderViewModel,
         priceFormatter: CardPriceFormatter
     ) {
         self.provider = provider
@@ -72,20 +73,36 @@ final class SecurityCardsProviderCarouselViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let size = itemSize(for: view.bounds.width)
+        let size = itemSize(
+            for: collectionView.bounds.width,
+            availableHeight: collectionView.bounds.height
+        )
         layout.itemSize = size
 
-        let availableHeight = collectionView.bounds.height
-        let verticalInset = max(0, (availableHeight - size.height) / 2)
+        let verticalInset = max(0, (collectionView.bounds.height - size.height) / 2)
+        let horizontalInset = max(0, (collectionView.bounds.width - size.width) / 2)
         layout.sectionInset = UIEdgeInsets(
-            top: verticalInset, left: 0, bottom: verticalInset, right: 0
+            top: verticalInset,
+            left: horizontalInset,
+            bottom: verticalInset,
+            right: horizontalInset
         )
     }
 
-    private func itemSize(for viewWidth: CGFloat) -> CGSize {
-        let width = viewWidth - Constants.cardHorizontalInset
-        let height = (width * Constants.cardAspectRatio) + Constants.cardFooterHeight
-        return CGSize(width: width, height: height)
+    private func itemSize(for collectionViewWidth: CGFloat, availableHeight: CGFloat) -> CGSize {
+        let width = collectionViewWidth - Constants.cardHorizontalInset
+        let naturalHeight = (width * Constants.cardAspectRatio) + Constants.cardFooterHeight
+        // Bounding the height keeps neighborPeek points of the previous and
+        // next cards on screen on short devices (e.g. iPhone SE).
+        let maxHeight = layout.maxItemHeight(
+            forPeek: Constants.neighborPeek,
+            in: availableHeight
+        )
+        guard naturalHeight > maxHeight, maxHeight > Constants.cardFooterHeight else {
+            return CGSize(width: width, height: naturalHeight)
+        }
+        let cardWidth = (maxHeight - Constants.cardFooterHeight) / Constants.cardAspectRatio
+        return CGSize(width: cardWidth, height: maxHeight)
     }
 
     private func centeredIndex() -> Int {
@@ -141,9 +158,12 @@ final class SecurityCardsProviderCarouselViewController: UIViewController {
             footerView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
 
-        let initialPrice = priceFormatter?.formattedPrice(for: provider, showBTC: false)
-            ?? FormattedCardPrice(price: "", shipping: "")
-        footerView.configure(colorHex: provider.colorHex, price: initialPrice)
+        let initialPrice = priceFormatter?.formatted(
+            cardPrice: provider.cardPrice,
+            shippingPrice: provider.shippingPrice,
+            showBTC: false
+        ) ?? FormattedCardPrice(price: "", shipping: "")
+        footerView.configure(colorHex: provider.primaryColorHex, price: initialPrice)
     }
 }
 
@@ -152,8 +172,11 @@ final class SecurityCardsProviderCarouselViewController: UIViewController {
 extension SecurityCardsProviderCarouselViewController: SecurityCardPriceFooterViewDelegate {
     func footerViewDidTapPrice(_ footerView: SecurityCardPriceFooterView) {
         let newValue = !isShowingBTC
-        guard let price = priceFormatter?.formattedPrice(for: provider, showBTC: newValue)
-            else { return }
+        guard let price = priceFormatter?.formatted(
+            cardPrice: provider.cardPrice,
+            shippingPrice: provider.shippingPrice,
+            showBTC: newValue
+        ) else { return }
         isShowingBTC = newValue
         footerView.updatePrice(price)
     }
@@ -176,7 +199,7 @@ extension SecurityCardsProviderCarouselViewController: UICollectionViewDataSourc
         cellForItemAt indexPath: IndexPath
     ) -> UICollectionViewCell {
         let cell = collectionView.dequeue(type: SecurityCardCell.self, indexPath: indexPath)
-        cell.configure(imageName: provider.cards[indexPath.item].imageName)
+        cell.configure(imageURL: provider.cards[indexPath.item].imageURL)
         return cell
     }
 
@@ -184,7 +207,7 @@ extension SecurityCardsProviderCarouselViewController: UICollectionViewDataSourc
         guard !(collectionView.isDragging || collectionView.isDecelerating) else { return }
 
         let card = provider.cards[indexPath.item]
-        guard card.stock > 0 else { return }
+        guard card.hasStock else { return }
 
         let current = centeredIndex()
         guard indexPath.item == current else {
@@ -194,8 +217,8 @@ extension SecurityCardsProviderCarouselViewController: UICollectionViewDataSourc
 
         guard let cell = collectionView.cellForItem(at: indexPath) else { return }
         delegate?.carouselDidSelectCard(
-            provider: provider,
-            card: card,
+            providerUuid: provider.uuid,
+            cardUuid: card.uuid,
             fromView: cell,
             fromPriceFooter: footerView
         )

@@ -20,7 +20,7 @@ class EmailSetupUITests: FalconUITests {
         backUpEmailPage.type(email: newRandomEmail)
 
         let setUpPasswordPage = SetUpPasswordPage()
-        _ = setUpPasswordPage.element.waitForExistence(timeout: 20)
+        _ = setUpPasswordPage.element.waitToExist(timeout: 20)
         let finishSetup = setUpPasswordPage.createPassword(genericPassword)
 
         let feedbackPage = finishSetup.confirm()
@@ -60,11 +60,10 @@ class EmailSetupUITests: FalconUITests {
         backUpEmailPage.type(email: newRandomEmail)
 
         let setUpPasswordPage = SetUpPasswordPage()
-        _ = setUpPasswordPage.element.waitForExistence(timeout: 20)
+        _ = setUpPasswordPage.element.waitToExist(timeout: 20)
         setUpPasswordPage.type(password: genericPassword)
         setUpPasswordPage.repeatPassword("holahola")
 
-        _ = app.wait(for: .unknown, timeout: 1) // This is to wait for the label to change its text
         setUpPasswordPage.secondTextInputView.bottomLabelTextMatches(L10n.SignUpPasswordViewController.s6, in: self)
         _ = app.wait(for: .unknown, timeout: 1) // This is to wait for the label to change its text
 

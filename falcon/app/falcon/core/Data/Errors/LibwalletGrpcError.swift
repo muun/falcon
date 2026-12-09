@@ -17,10 +17,15 @@ enum LibwalletGrpcErrorDetailType: Int {
 }
 
 struct LibwalletGrpcErrorDetail {
+    // Context key under which libwallet names the firmware version of the security card an
+    // error happened with.
+    static let cardFirmwareVersionKey = "card_firmware_version"
+
     let type: LibwalletGrpcErrorDetailType
     let code: Int64
     let message: String
     let developerMessage: String
+    let context: [String: String]
 
     var libwalletCode: LibwalletGrpcErrorCodes {
         LibwalletGrpcErrorCodes(rawValue: code) ?? .unknown
@@ -34,6 +39,7 @@ enum LibwalletGrpcErrorCodes: Int64 {
     case pairInternalError = 14_103
     case noSlotsAvailable = 14_104
     case muunAppletNotFound = 14_105
+    case unsupportedCardVersion = 14_106
     case unknown = 14_999
 }
 
@@ -70,7 +76,8 @@ struct LibwalletGrpcError: Error {
                     type: mapToErrorDetailType(grpcErrorType: detail.type),
                     code: detail.code,
                     message: detail.message,
-                    developerMessage: detail.developerMessage
+                    developerMessage: detail.developerMessage,
+                    context: detail.context
                 )
                 return
             }
@@ -101,7 +108,7 @@ extension LibwalletGrpcError: ClassifiedError {
             return .unexpected
         }
         switch detail.libwalletCode {
-        case .challengeExpired, .noSlotsAvailable, .muunAppletNotFound:
+        case .challengeExpired, .noSlotsAvailable, .muunAppletNotFound, .unsupportedCardVersion:
             return .expected
         case .signInternalError, .signMacValidationFailed, .pairInternalError, .unknown:
             return .unexpected

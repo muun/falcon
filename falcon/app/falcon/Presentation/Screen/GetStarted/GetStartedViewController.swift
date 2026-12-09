@@ -11,6 +11,10 @@ import Lottie
 
 class GetStartedViewController: MUViewController {
 
+    private enum Constants {
+        static let logoRestingProgress: AnimationProgressTime = 0.7
+    }
+
     @IBOutlet private weak var descriptionLabel: UILabel!
     @IBOutlet private weak var muunLogo: LottieAnimationView!
     @IBOutlet private weak var createWalletButton: ButtonView!
@@ -67,30 +71,41 @@ class GetStartedViewController: MUViewController {
     private func beginShowUpAnimation() {
         hideEverything()
 
-        muunLogo.play(toProgress: 0.7) { (_) in
-            UIView.animate(withDuration: 0.4, animations: {
-                let scale = CGAffineTransform(scaleX: 0.8, y: 0.8)
-                let translate = CGAffineTransform(translationX: 0, y: -80)
-                self.muunLogo.transform = scale.concatenating(translate)
-
-                self.descriptionLabel.animate(
-                    direction: .bottomToTop,
-                    duration: .short,
-                    delay: .short
-                )
-                self.createWalletButton.animate(
-                    direction: .bottomToTop,
-                    duration: .short,
-                    delay: .short2
-                )
-                self.recoverWalletButton.animate(
-                    direction: .bottomToTop,
-                    duration: .short,
-                    delay: .short2
-                )
-                self.muunLogo.pause()
-            })
+        // Lottie doesn't honor UIView.setAnimationsEnabled, so skip its intro when UIKit's are off.
+        guard UIView.areAnimationsEnabled else {
+            muunLogo.currentProgress = Constants.logoRestingProgress
+            showEverything()
+            return
         }
+
+        muunLogo.play(toProgress: Constants.logoRestingProgress) { (_) in
+            self.showEverything()
+        }
+    }
+
+    private func showEverything() {
+        UIView.animate(withDuration: 0.4, animations: {
+            let scale = CGAffineTransform(scaleX: 0.8, y: 0.8)
+            let translate = CGAffineTransform(translationX: 0, y: -80)
+            self.muunLogo.transform = scale.concatenating(translate)
+
+            self.descriptionLabel.animate(
+                direction: .bottomToTop,
+                duration: .short,
+                delay: .short
+            )
+            self.createWalletButton.animate(
+                direction: .bottomToTop,
+                duration: .short,
+                delay: .short2
+            )
+            self.recoverWalletButton.animate(
+                direction: .bottomToTop,
+                duration: .short,
+                delay: .short2
+            )
+            self.muunLogo.pause()
+        })
     }
 
     private func hideEverything() {

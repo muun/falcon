@@ -73,10 +73,10 @@ class SignInUITests: FalconUITests {
 
     private func startSignInFlow() {
         getStartedPage = GetStartedPage()
-        _ = getStartedPage.createWalletButton.element.waitForExistence(timeout: 10)
+        _ = getStartedPage.createWalletButton.element.waitToExist(timeout: 10)
 
         signInEmailPage = getStartedPage.touchRecoverWallet()
-        _ = signInEmailPage.element.waitForExistence(timeout: 2)
+        _ = signInEmailPage.element.waitToExist(timeout: 2)
     }
 
     private func tryUserFacingErrors(registeredEmail: String) {
@@ -110,19 +110,19 @@ class SignInUITests: FalconUITests {
 
         signInEmailPage.type(email: "\(registeredEmail)test")
 
-        // This is to wait for the label to change its text
-        _ = app.wait(for: .unknown, timeout: 1)
-        signInEmailPage.textInputView.bottomLabelTextMatches(L10n.SignInEmailViewController.s8, in: self)
+        signInEmailPage.textInputView.bottomLabelTextMatches(
+            L10n.SignInEmailViewController.s8, in: self, timeout: 10
+        )
     }
 
     private func tryInvalidPassword(email: String, password: String) {
         addSection("SignIn.tryInvalidPassword")
 
         enterPassword(email: email, password: password)
-        // Wait for the request to finish
-        sleep(2)
 
-        signInPasswordPage.textInputView.bottomLabelTextMatches(L10n.SignInPasswordViewController.s12, in: self)
+        signInPasswordPage.textInputView.bottomLabelTextMatches(
+            L10n.SignInPasswordViewController.s12, in: self, timeout: 10
+        )
     }
 
     private func enterValidEmail(email: String) -> SignInPasswordPage {
@@ -133,7 +133,7 @@ class SignInUITests: FalconUITests {
 
     private func enterPassword(email: String, password: String) {
         signInPasswordPage = enterValidEmail(email: email)
-        _ = signInPasswordPage.element.waitForExistence(timeout: 10)
+        _ = signInPasswordPage.element.waitToExist(timeout: 10)
 
         signInPasswordPage.type(password: password)
     }

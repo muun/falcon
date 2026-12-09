@@ -14,11 +14,18 @@ class KeysRepository {
     private let preferences: Preferences
     private let secureStorage: SecureStorage
     private let userRepository: UserRepository
+    private let walletService: WalletService
 
-    init(preferences: Preferences, secureStorage: SecureStorage, userRepository: UserRepository) {
+    init(
+        preferences: Preferences,
+        secureStorage: SecureStorage,
+        userRepository: UserRepository,
+        walletService: WalletService
+    ) {
         self.preferences = preferences
         self.secureStorage = secureStorage
         self.userRepository = userRepository
+        self.walletService = walletService
     }
 
     func updateMaxWatchingIndex(_ index: Int) {
@@ -56,9 +63,13 @@ class KeysRepository {
     func getBasePrivateKey() throws -> WalletPrivateKey {
 
         let privateKey = try secureStorage.get(.privateKey)
-        let path = try secureStorage.get(.baseKeyDerivationPath)
+        let path = try getBasePrivateKeyPath()
 
         return WalletPrivateKey.fromBase58(privateKey, on: path)
+    }
+
+    func getBasePrivateKeyPath() throws -> String {
+        return try secureStorage.get(.baseKeyDerivationPath)
     }
 
     func getBasePublicKey() throws -> WalletPublicKey {
@@ -71,9 +82,8 @@ class KeysRepository {
         preferences.set(value: cosigningKey.fingerprint.toHexString(), forKey: .muunKeyFingerprint)
     }
 
-    func store(swapServerKey: WalletPublicKey) {
-        preferences.set(value: swapServerKey.toBase58(), forKey: .swapServerPublicKey)
-        preferences.set(value: swapServerKey.path, forKey: .swapServerPublicKeyPath)
+    func store(lightningServerPublicKey: WalletPublicKey) throws {
+        try walletService.saveLightningServerPublicKey(lightningServerPublicKey)
     }
 
     func getCosigningKey() throws -> WalletPublicKey {

@@ -25,12 +25,15 @@ final class SecurityCardFullSpecsViewController: MUViewController {
 
     override var screenLoggingName: String { "security_cards_full_specs" }
 
-    init(provider: SecurityCardProvider, card: SecurityCard) {
+    init(countryCode: String, cardUuid: String, showsDeliveryEstimate: Bool = true) {
         super.init(nibName: nil, bundle: nil)
         presenter = SecurityCardFullSpecsPresenter(
             delegate: self,
-            provider: provider,
-            card: card
+            state: .init(
+                countryCode: countryCode,
+                cardUuid: cardUuid,
+                showsDeliveryEstimate: showsDeliveryEstimate
+            )
         )
     }
 
@@ -135,7 +138,7 @@ final class SecurityCardFullSpecsViewController: MUViewController {
 
     private func setupSections() {
         sectionsStack.axis = .vertical
-        sectionsStack.spacing = MuunTheme.Spacing.xl3
+        sectionsStack.spacing = MuunTheme.Spacing.xl
         sectionsStack.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(sectionsStack)
 
@@ -161,11 +164,20 @@ final class SecurityCardFullSpecsViewController: MUViewController {
 
     private func renderSections(_ sections: [SecurityCardSpecsListView.ViewModel]) {
         sectionsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for section in sections {
+        for (index, section) in sections.enumerated() {
+            if index > 0 {
+                sectionsStack.addArrangedSubview(makeSectionSeparator())
+            }
             let listView = SecurityCardSpecsListView(delegate: self)
             listView.configure(viewModel: section)
             sectionsStack.addArrangedSubview(listView)
         }
+    }
+
+    private func makeSectionSeparator() -> UIView {
+        let separator = HairlineView()
+        separator.color = MuunTheme.Color.Border.primary
+        return separator
     }
 }
 
@@ -206,7 +218,7 @@ extension SecurityCardFullSpecsViewController: SecurityCardFullSpecsPresenterDel
             backgroundColor: MuunTheme.Color.Surface.background
         )
         measurementsView.configure(
-            imageName: viewModel.imageName,
+            imageURL: viewModel.imageURL,
             heightMm: viewModel.heightMm,
             widthMm: viewModel.widthMm,
             color: viewModel.providerColor

@@ -17,6 +17,8 @@ public class SecureStorage {
     }
 
     enum Keys: String, CaseIterable {
+        // libwallet reads the user key by this raw value
+        // (app_provided_data/adapted/key_provider.go). Renaming it breaks that read at runtime.
         case privateKey
         case encriptedUserPrivateKey
         case muunPrivateKey

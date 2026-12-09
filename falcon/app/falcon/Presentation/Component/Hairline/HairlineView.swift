@@ -34,6 +34,11 @@ class HairlineView: UIView {
         self.backgroundColor = UIColor.clear
     }
 
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        self.layer.borderColor = color.cgColor
+    }
+
     override var intrinsicContentSize: CGSize {
         return CGSize(width: UIView.noIntrinsicMetric, height: (1.0 / UIScreen.main.scale))
     }

@@ -13,7 +13,7 @@ protocol DebugMenuPresenterDelegate: BasePresenterDelegate,
     func askUserForText(message: String, completion: @escaping (String) -> Void)
     func showRequests()
     func showAnalytics()
-    func showSecureKeyValueStorage()
+    func showSecurityCardDebug()
     func showAlert(title: String?, message: String?)
 }
 
@@ -72,8 +72,8 @@ extension DebugMenuPresenter: DebugMenuExecutableContext {
         delegate.showAnalytics()
     }
 
-    func showSecureKeyValueStorage() {
-        delegate.showSecureKeyValueStorage()
+    func showSecurityCardDebug() {
+        delegate.showSecurityCardDebug()
     }
 
     func showAlert(title: String?, message: String?) {

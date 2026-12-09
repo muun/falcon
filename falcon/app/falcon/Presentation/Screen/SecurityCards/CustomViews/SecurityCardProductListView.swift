@@ -136,7 +136,7 @@ final class SecurityCardProductListView: UIView {
             shimmer.text = material.displayName
             shimmer.font = Constant.Fonts.system(size: .opDesc)
             return shimmer
-        case .plastic:
+        case .plastic, .unknown:
             return makeValueLabel(material.displayName)
         }
     }

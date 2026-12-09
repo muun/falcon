@@ -428,7 +428,7 @@ extension NewOperationViewController: NewOpStateMachineDelegate {
                     has2fa: self.presenter.hasNfc2fa
                 ))
                 self.forceHideKeyboard()
-                self.navigationController!.popToRootViewController(animated: true)
+                self.navigationController?.popToRootViewController(animated: true)
             }
         ))
 

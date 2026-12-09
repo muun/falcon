@@ -8,7 +8,6 @@
 // For information on using the generated types, please see the documentation:
 //   https://github.com/apple/swift-protobuf/
 
-import Foundation
 import SwiftProtobuf
 
 // If the compiler emits an error on this type, it is because this file
@@ -91,76 +90,160 @@ enum Rpc_NullValue: SwiftProtobuf.Enum, Swift.CaseIterable {
 
 enum Rpc_SCMCardMaterial: SwiftProtobuf.Enum, Swift.CaseIterable {
   typealias RawValue = Int
-  case scmMaterialPlastic // = 0
-  case scmMaterialMetal // = 1
+  case plastic // = 0
+  case metal // = 1
   case UNRECOGNIZED(Int)
 
   init() {
-    self = .scmMaterialPlastic
+    self = .plastic
   }
 
   init?(rawValue: Int) {
     switch rawValue {
-    case 0: self = .scmMaterialPlastic
-    case 1: self = .scmMaterialMetal
+    case 0: self = .plastic
+    case 1: self = .metal
     default: self = .UNRECOGNIZED(rawValue)
     }
   }
 
   var rawValue: Int {
     switch self {
-    case .scmMaterialPlastic: return 0
-    case .scmMaterialMetal: return 1
+    case .plastic: return 0
+    case .metal: return 1
     case .UNRECOGNIZED(let i): return i
     }
   }
 
   // The compiler won't synthesize support with the UNRECOGNIZED case.
   static let allCases: [Rpc_SCMCardMaterial] = [
-    .scmMaterialPlastic,
-    .scmMaterialMetal,
+    .plastic,
+    .metal,
   ]
 
 }
 
 enum Rpc_SCMSecureElement: SwiftProtobuf.Enum, Swift.CaseIterable {
   typealias RawValue = Int
-  case scmEal5 // = 0
-  case scmEal5Plus // = 1
-  case scmEal6 // = 2
-  case scmEal6Plus // = 3
+  case eal5 // = 0
+  case eal5Plus // = 1
+  case eal6 // = 2
+  case eal6Plus // = 3
   case UNRECOGNIZED(Int)
 
   init() {
-    self = .scmEal5
+    self = .eal5
   }
 
   init?(rawValue: Int) {
     switch rawValue {
-    case 0: self = .scmEal5
-    case 1: self = .scmEal5Plus
-    case 2: self = .scmEal6
-    case 3: self = .scmEal6Plus
+    case 0: self = .eal5
+    case 1: self = .eal5Plus
+    case 2: self = .eal6
+    case 3: self = .eal6Plus
     default: self = .UNRECOGNIZED(rawValue)
     }
   }
 
   var rawValue: Int {
     switch self {
-    case .scmEal5: return 0
-    case .scmEal5Plus: return 1
-    case .scmEal6: return 2
-    case .scmEal6Plus: return 3
+    case .eal5: return 0
+    case .eal5Plus: return 1
+    case .eal6: return 2
+    case .eal6Plus: return 3
     case .UNRECOGNIZED(let i): return i
     }
   }
 
   // The compiler won't synthesize support with the UNRECOGNIZED case.
   static let allCases: [Rpc_SCMSecureElement] = [
-    .scmEal5,
-    .scmEal5Plus,
-    .scmEal6,
-    .scmEal6Plus,
+    .eal5,
+    .eal5Plus,
+    .eal6,
+    .eal6Plus,
+  ]
+
+}
+
+enum Rpc_SCMShippingMethod: SwiftProtobuf.Enum, Swift.CaseIterable {
+  typealias RawValue = Int
+  case mail // = 0
+  case courier // = 1
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .mail
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .mail
+    case 1: self = .courier
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .mail: return 0
+    case .courier: return 1
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static let allCases: [Rpc_SCMShippingMethod] = [
+    .mail,
+    .courier,
+  ]
+
+}
+
+enum Rpc_ExecutionContext: SwiftProtobuf.Enum, Swift.CaseIterable {
+  typealias RawValue = Int
+  case unspecified // = 0
+  case androidBackground // = 1
+  case androidForeground // = 2
+  case iosBackgroundRefresh // = 3
+  case iosBackgroundProcessing // = 4
+  case iosForeground // = 5
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .unspecified
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .unspecified
+    case 1: self = .androidBackground
+    case 2: self = .androidForeground
+    case 3: self = .iosBackgroundRefresh
+    case 4: self = .iosBackgroundProcessing
+    case 5: self = .iosForeground
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .unspecified: return 0
+    case .androidBackground: return 1
+    case .androidForeground: return 2
+    case .iosBackgroundRefresh: return 3
+    case .iosBackgroundProcessing: return 4
+    case .iosForeground: return 5
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static let allCases: [Rpc_ExecutionContext] = [
+    .unspecified,
+    .androidBackground,
+    .androidForeground,
+    .iosBackgroundRefresh,
+    .iosBackgroundProcessing,
+    .iosForeground,
   ]
 
 }
@@ -178,23 +261,79 @@ struct Rpc_ErrorDetail: Sendable {
 
   var developerMessage: String = String()
 
+  var stackTrace: Rpc_ErrorStackTrace {
+    get {return _stackTrace ?? Rpc_ErrorStackTrace()}
+    set {_stackTrace = newValue}
+  }
+  /// Returns true if `stackTrace` has been explicitly set.
+  var hasStackTrace: Bool {return self._stackTrace != nil}
+  /// Clears the value of `stackTrace`. Subsequent reads from it will return its default value.
+  mutating func clearStackTrace() {self._stackTrace = nil}
+
+  /// Key-values the error carries for the native layer to report along with it, such as the
+  /// firmware version of the security card a sign failed with.
+  var context: Dictionary<String,String> = [:]
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _stackTrace: Rpc_ErrorStackTrace? = nil
+}
+
+struct Rpc_StackFrame: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var file: String = String()
+
+  var line: Int32 = 0
+
+  var function: String = String()
+
+  var package: String = String()
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 }
 
-struct Rpc_SetupSecurityCardResponse: Sendable {
+/// ErrorStackTrace is a representation of a Go error tree.
+struct Rpc_ErrorStackTrace: @unchecked Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var isKnownProvider: Bool = false
+  var message: String {
+    get {return _storage._message}
+    set {_uniqueStorage()._message = newValue}
+  }
 
-  var isCardAlreadyUsed: Bool = false
+  var frames: [Rpc_StackFrame] {
+    get {return _storage._frames}
+    set {_uniqueStorage()._frames = newValue}
+  }
+
+  var cause: Rpc_ErrorStackTrace {
+    get {return _storage._cause ?? Rpc_ErrorStackTrace()}
+    set {_uniqueStorage()._cause = newValue}
+  }
+  /// Returns true if `cause` has been explicitly set.
+  var hasCause: Bool {return _storage._cause != nil}
+  /// Clears the value of `cause`. Subsequent reads from it will return its default value.
+  mutating func clearCause() {_uniqueStorage()._cause = nil}
+
+  var siblings: [Rpc_ErrorStackTrace] {
+    get {return _storage._siblings}
+    set {_uniqueStorage()._siblings = newValue}
+  }
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
+
+  fileprivate var _storage = _StorageClass.defaultInstance
 }
 
 struct Rpc_PairSignAndSubmitChallengeResponse: Sendable {
@@ -205,6 +344,19 @@ struct Rpc_PairSignAndSubmitChallengeResponse: Sendable {
   var isKnownProvider: Bool = false
 
   var isCardAlreadyUsed: Bool = false
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+struct Rpc_SignMessageSecurityCardResponse: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// The firmware version the card that signed named itself with, as major.minor ("3.1").
+  var firmwareVersion: String = String()
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -489,30 +641,30 @@ struct Rpc_SetupChallengeResponse: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var muunKey: String {
-    get {return _muunKey ?? String()}
-    set {_muunKey = newValue}
+  var cosignerKey: String {
+    get {return _cosignerKey ?? String()}
+    set {_cosignerKey = newValue}
   }
-  /// Returns true if `muunKey` has been explicitly set.
-  var hasMuunKey: Bool {return self._muunKey != nil}
-  /// Clears the value of `muunKey`. Subsequent reads from it will return its default value.
-  mutating func clearMuunKey() {self._muunKey = nil}
+  /// Returns true if `cosignerKey` has been explicitly set.
+  var hasCosignerKey: Bool {return self._cosignerKey != nil}
+  /// Clears the value of `cosignerKey`. Subsequent reads from it will return its default value.
+  mutating func clearCosignerKey() {self._cosignerKey = nil}
 
-  var muunKeyFingerprint: String {
-    get {return _muunKeyFingerprint ?? String()}
-    set {_muunKeyFingerprint = newValue}
+  var cosignerKeyFingerprint: String {
+    get {return _cosignerKeyFingerprint ?? String()}
+    set {_cosignerKeyFingerprint = newValue}
   }
-  /// Returns true if `muunKeyFingerprint` has been explicitly set.
-  var hasMuunKeyFingerprint: Bool {return self._muunKeyFingerprint != nil}
-  /// Clears the value of `muunKeyFingerprint`. Subsequent reads from it will return its default value.
-  mutating func clearMuunKeyFingerprint() {self._muunKeyFingerprint = nil}
+  /// Returns true if `cosignerKeyFingerprint` has been explicitly set.
+  var hasCosignerKeyFingerprint: Bool {return self._cosignerKeyFingerprint != nil}
+  /// Clears the value of `cosignerKeyFingerprint`. Subsequent reads from it will return its default value.
+  mutating func clearCosignerKeyFingerprint() {self._cosignerKeyFingerprint = nil}
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 
-  fileprivate var _muunKey: String? = nil
-  fileprivate var _muunKeyFingerprint: String? = nil
+  fileprivate var _cosignerKey: String? = nil
+  fileprivate var _cosignerKeyFingerprint: String? = nil
 }
 
 struct Rpc_FinishRecoveryCodeSetupRequest: Sendable {
@@ -527,7 +679,7 @@ struct Rpc_FinishRecoveryCodeSetupRequest: Sendable {
   init() {}
 }
 
-struct Rpc_PopulateEncryptedMuunKeyRequest: Sendable {
+struct Rpc_PopulateEncryptedCosignerKeyRequest: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
@@ -756,215 +908,6 @@ struct Rpc_GetByPrefixRequest: Sendable {
   init() {}
 }
 
-/// Deprecated: old monolithic marketplace response types.
-/// Use the new screen-specific SC* messages and endpoints instead.
-struct Rpc_SCMDeprecated: Sendable {
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  struct SecurityCardsProviderTheme: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var primaryColor: String = String()
-
-    var surfaceColor: String = String()
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct PriceInfo: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var currencyCode: String = String()
-
-    var amount: String = String()
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct CountryInfo: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var code: String = String()
-
-    var name: String = String()
-
-    var flag: String = String()
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct ShippingPriceInfo: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var price: Rpc_SCMDeprecated.PriceInfo {
-      get {return _price ?? Rpc_SCMDeprecated.PriceInfo()}
-      set {_price = newValue}
-    }
-    /// Returns true if `price` has been explicitly set.
-    var hasPrice: Bool {return self._price != nil}
-    /// Clears the value of `price`. Subsequent reads from it will return its default value.
-    mutating func clearPrice() {self._price = nil}
-
-    var countries: [Rpc_SCMDeprecated.CountryInfo] = []
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-
-    fileprivate var _price: Rpc_SCMDeprecated.PriceInfo? = nil
-  }
-
-  struct SecurityCardsProvider: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var id: String = String()
-
-    var name: String = String()
-
-    var description_p: String = String()
-
-    var siteURL: String = String()
-
-    var lightTheme: Rpc_SCMDeprecated.SecurityCardsProviderTheme {
-      get {return _lightTheme ?? Rpc_SCMDeprecated.SecurityCardsProviderTheme()}
-      set {_lightTheme = newValue}
-    }
-    /// Returns true if `lightTheme` has been explicitly set.
-    var hasLightTheme: Bool {return self._lightTheme != nil}
-    /// Clears the value of `lightTheme`. Subsequent reads from it will return its default value.
-    mutating func clearLightTheme() {self._lightTheme = nil}
-
-    var darkTheme: Rpc_SCMDeprecated.SecurityCardsProviderTheme {
-      get {return _darkTheme ?? Rpc_SCMDeprecated.SecurityCardsProviderTheme()}
-      set {_darkTheme = newValue}
-    }
-    /// Returns true if `darkTheme` has been explicitly set.
-    var hasDarkTheme: Bool {return self._darkTheme != nil}
-    /// Clears the value of `darkTheme`. Subsequent reads from it will return its default value.
-    mutating func clearDarkTheme() {self._darkTheme = nil}
-
-    var securityCards: [Rpc_SCMDeprecated.SecurityCard] = []
-
-    var estimatedShippingPrices: [Rpc_SCMDeprecated.ShippingPriceInfo] = []
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-
-    fileprivate var _lightTheme: Rpc_SCMDeprecated.SecurityCardsProviderTheme? = nil
-    fileprivate var _darkTheme: Rpc_SCMDeprecated.SecurityCardsProviderTheme? = nil
-  }
-
-  struct SecurityCard: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var id: String = String()
-
-    var assetURL: String = String()
-
-    var tag: String = String()
-
-    var specID: String = String()
-
-    var cardCost: Rpc_SCMDeprecated.PriceInfo {
-      get {return _cardCost ?? Rpc_SCMDeprecated.PriceInfo()}
-      set {_cardCost = newValue}
-    }
-    /// Returns true if `cardCost` has been explicitly set.
-    var hasCardCost: Bool {return self._cardCost != nil}
-    /// Clears the value of `cardCost`. Subsequent reads from it will return its default value.
-    mutating func clearCardCost() {self._cardCost = nil}
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-
-    fileprivate var _cardCost: Rpc_SCMDeprecated.PriceInfo? = nil
-  }
-
-  struct SpecsItem: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var iconURL: String = String()
-
-    var label: String = String()
-
-    var value: String = String()
-
-    var additionalData: String = String()
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct SpecsItemList: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var items: [Rpc_SCMDeprecated.SpecsItem] = []
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct SecurityCardSpec: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var specID: String = String()
-
-    var items: Dictionary<String,Rpc_SCMDeprecated.SpecsItemList> = [:]
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  struct GetSecurityCardsMarketplaceResponse: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var providers: [Rpc_SCMDeprecated.SecurityCardsProvider] = []
-
-    var specs: [Rpc_SCMDeprecated.SecurityCardSpec] = []
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-  }
-
-  init() {}
-}
-
 struct Rpc_SCMCountryInfo: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -1088,6 +1031,8 @@ struct Rpc_SCMCard: Sendable {
 
   var hasStock_p: Bool = false
 
+  var material: Rpc_SCMCardMaterial = .plastic
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -1099,6 +1044,51 @@ struct Rpc_SCMCountriesResponse: Sendable {
   // methods supported on all messages.
 
   var countries: [Rpc_SCMCountryInfo] = []
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+struct Rpc_SCMCountriesByProviderRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var providerUuid: String = String()
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+struct Rpc_SCMSaveControlPlaneRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// Whitelisted shipping countries (ISO 3166-1 alpha-2).
+  var countries: [String] = []
+
+  /// Per-provider listings. A provider with no entry is deactivated.
+  var listings: [Rpc_SCMControlPlaneListing] = []
+
+  /// Whitelisted card UUIDs.
+  var cards: [String] = []
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+struct Rpc_SCMControlPlaneListing: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var providerUuid: String = String()
+
+  var countries: [String] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1219,8 +1209,8 @@ struct Rpc_SCMCardDetailResponse: Sendable {
   /// Clears the value of `provider`. Subsequent reads from it will return its default value.
   mutating func clearProvider() {self._provider = nil}
 
-  var card: Rpc_SCMCardDetailResponse.Card {
-    get {return _card ?? Rpc_SCMCardDetailResponse.Card()}
+  var card: Rpc_SCMCard {
+    get {return _card ?? Rpc_SCMCard()}
     set {_card = newValue}
   }
   /// Returns true if `card` has been explicitly set.
@@ -1288,33 +1278,10 @@ struct Rpc_SCMCardDetailResponse: Sendable {
     fileprivate var _storage = _StorageClass.defaultInstance
   }
 
-  struct Card: Sendable {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
-
-    var card: Rpc_SCMCard {
-      get {return _card ?? Rpc_SCMCard()}
-      set {_card = newValue}
-    }
-    /// Returns true if `card` has been explicitly set.
-    var hasCard: Bool {return self._card != nil}
-    /// Clears the value of `card`. Subsequent reads from it will return its default value.
-    mutating func clearCard() {self._card = nil}
-
-    var material: Rpc_SCMCardMaterial = .scmMaterialPlastic
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    init() {}
-
-    fileprivate var _card: Rpc_SCMCard? = nil
-  }
-
   init() {}
 
   fileprivate var _provider: Rpc_SCMCardDetailResponse.Provider? = nil
-  fileprivate var _card: Rpc_SCMCardDetailResponse.Card? = nil
+  fileprivate var _card: Rpc_SCMCard? = nil
 }
 
 struct Rpc_SCMFullSpecsRequest: Sendable {
@@ -1418,13 +1385,11 @@ struct Rpc_SCMFullSpecsResponse: @unchecked Sendable {
 
     var heightMm: Float = 0
 
-    var material: Rpc_SCMCardMaterial = .scmMaterialPlastic
-
     var thicknessMm: Float = 0
 
     var weightGrams: Float = 0
 
-    var secureElement: Rpc_SCMSecureElement = .scmEal5
+    var secureElement: Rpc_SCMSecureElement = .eal5
 
     var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1436,6 +1401,56 @@ struct Rpc_SCMFullSpecsResponse: @unchecked Sendable {
   init() {}
 
   fileprivate var _storage = _StorageClass.defaultInstance
+}
+
+struct Rpc_SCMShippingMethodsRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var country: Rpc_SCMCountryInfo {
+    get {return _country ?? Rpc_SCMCountryInfo()}
+    set {_country = newValue}
+  }
+  /// Returns true if `country` has been explicitly set.
+  var hasCountry: Bool {return self._country != nil}
+  /// Clears the value of `country`. Subsequent reads from it will return its default value.
+  mutating func clearCountry() {self._country = nil}
+
+  var securityCardUuid: String = String()
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _country: Rpc_SCMCountryInfo? = nil
+}
+
+struct Rpc_SCMShippingMethodsResponse: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var shippingOptions: [Rpc_SCMShippingOption] = []
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Wraps a shipping method instead of repeating the enum directly: Android
+/// compiles its proto code with protoc 4.x against protobuf-javalite 3.22,
+/// which can't build the code generated for repeated enum fields.
+struct Rpc_SCMShippingOption: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var method: Rpc_SCMShippingMethod = .mail
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
 }
 
 struct Rpc_EKInputRequest: Sendable {
@@ -1524,13 +1539,12 @@ struct Rpc_RenderProfiling: Sendable {
 
   var componentsRenderingMs: Int64 = 0
 
+  /// Serialization (including the metadata attachment) plus the write to disk.
   var createAndSaveOnDiskMs: Int64 = 0
 
   var totalHeapAllocatedBytes: Int64 = 0
 
   var totalObjectsAllocated: Int64 = 0
-
-  var embedMetadataMs: Int64 = 0
 
   var totalInsideGoMs: Int64 = 0
 
@@ -1555,54 +1569,145 @@ struct Rpc_ZipDataDirRequest: Sendable {
   init() {}
 }
 
-struct Rpc_SecureKeyValueStoragePutRequest: @unchecked Sendable {
+struct Rpc_RunDueBackgroundActionsRequest: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var key: String = String()
-
-  var value: Data = Data()
+  var executionContext: Rpc_ExecutionContext = .unspecified
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 }
 
-struct Rpc_SecureKeyValueStorageGetRequest: Sendable {
+struct Rpc_RunDueBackgroundActionsResponse: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
-
-  var key: String = String()
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 }
 
-struct Rpc_SecureKeyValueStorageGetResponse: @unchecked Sendable {
+/// ExchangeRateWindow is a snapshot of exchange rates from BTC to every currency we handle,
+/// as fetched from Houston.
+struct Rpc_ExchangeRateWindow: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var value: Data = Data()
+  var windowID: Int64 = 0
+
+  var fetchDateInMillis: Int64 = 0
+
+  var rates: Dictionary<String,Double> = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
 }
 
-struct Rpc_SecureKeyValueStorageDeleteRequest: Sendable {
+struct Rpc_SaveExchangeRateWindowRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var window: Rpc_ExchangeRateWindow {
+    get {return _window ?? Rpc_ExchangeRateWindow()}
+    set {_window = newValue}
+  }
+  /// Returns true if `window` has been explicitly set.
+  var hasWindow: Bool {return self._window != nil}
+  /// Clears the value of `window`. Subsequent reads from it will return its default value.
+  mutating func clearWindow() {self._window = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _window: Rpc_ExchangeRateWindow? = nil
+}
+
+struct Rpc_GetExchangeRateWindowResponse: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// Unset when no window has been stored yet.
+  var window: Rpc_ExchangeRateWindow {
+    get {return _window ?? Rpc_ExchangeRateWindow()}
+    set {_window = newValue}
+  }
+  /// Returns true if `window` has been explicitly set.
+  var hasWindow: Bool {return self._window != nil}
+  /// Clears the value of `window`. Subsequent reads from it will return its default value.
+  mutating func clearWindow() {self._window = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _window: Rpc_ExchangeRateWindow? = nil
+}
+
+/// The root extended public key supplied by Houston, on the wallet's network.
+struct Rpc_LightningServerPublicKey: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
   var key: String = String()
 
+  var path: String = String()
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
+}
+
+struct Rpc_SaveLightningServerPublicKeyRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var publicKey: Rpc_LightningServerPublicKey {
+    get {return _publicKey ?? Rpc_LightningServerPublicKey()}
+    set {_publicKey = newValue}
+  }
+  /// Returns true if `publicKey` has been explicitly set.
+  var hasPublicKey: Bool {return self._publicKey != nil}
+  /// Clears the value of `publicKey`. Subsequent reads from it will return its default value.
+  mutating func clearPublicKey() {self._publicKey = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _publicKey: Rpc_LightningServerPublicKey? = nil
+}
+
+struct Rpc_GetLightningServerPublicKeyResponse: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// Unset until the key has been fetched from Houston.
+  var publicKey: Rpc_LightningServerPublicKey {
+    get {return _publicKey ?? Rpc_LightningServerPublicKey()}
+    set {_publicKey = newValue}
+  }
+  /// Returns true if `publicKey` has been explicitly set.
+  var hasPublicKey: Bool {return self._publicKey != nil}
+  /// Clears the value of `publicKey`. Subsequent reads from it will return its default value.
+  mutating func clearPublicKey() {self._publicKey = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _publicKey: Rpc_LightningServerPublicKey? = nil
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
@@ -1625,17 +1730,35 @@ extension Rpc_NullValue: SwiftProtobuf._ProtoNameProviding {
 
 extension Rpc_SCMCardMaterial: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    0: .same(proto: "SCM_MATERIAL_PLASTIC"),
-    1: .same(proto: "SCM_MATERIAL_METAL"),
+    0: .same(proto: "PLASTIC"),
+    1: .same(proto: "METAL"),
   ]
 }
 
 extension Rpc_SCMSecureElement: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    0: .same(proto: "SCM_EAL_5"),
-    1: .same(proto: "SCM_EAL_5_PLUS"),
-    2: .same(proto: "SCM_EAL_6"),
-    3: .same(proto: "SCM_EAL_6_PLUS"),
+    0: .same(proto: "EAL_5"),
+    1: .same(proto: "EAL_5_PLUS"),
+    2: .same(proto: "EAL_6"),
+    3: .same(proto: "EAL_6_PLUS"),
+  ]
+}
+
+extension Rpc_SCMShippingMethod: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    0: .same(proto: "MAIL"),
+    1: .same(proto: "COURIER"),
+  ]
+}
+
+extension Rpc_ExecutionContext: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    0: .same(proto: "EXECUTION_CONTEXT_UNSPECIFIED"),
+    1: .same(proto: "ANDROID_BACKGROUND"),
+    2: .same(proto: "ANDROID_FOREGROUND"),
+    3: .same(proto: "IOS_BACKGROUND_REFRESH"),
+    4: .same(proto: "IOS_BACKGROUND_PROCESSING"),
+    5: .same(proto: "IOS_FOREGROUND"),
   ]
 }
 
@@ -1646,6 +1769,8 @@ extension Rpc_ErrorDetail: SwiftProtobuf.Message, SwiftProtobuf._MessageImplemen
     2: .same(proto: "code"),
     3: .same(proto: "message"),
     4: .standard(proto: "developer_message"),
+    5: .standard(proto: "stack_trace"),
+    6: .same(proto: "context"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -1658,12 +1783,18 @@ extension Rpc_ErrorDetail: SwiftProtobuf.Message, SwiftProtobuf._MessageImplemen
       case 2: try { try decoder.decodeSingularInt64Field(value: &self.code) }()
       case 3: try { try decoder.decodeSingularStringField(value: &self.message) }()
       case 4: try { try decoder.decodeSingularStringField(value: &self.developerMessage) }()
+      case 5: try { try decoder.decodeSingularMessageField(value: &self._stackTrace) }()
+      case 6: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufString,SwiftProtobuf.ProtobufString>.self, value: &self.context) }()
       default: break
       }
     }
   }
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
     if self.type != .client {
       try visitor.visitSingularEnumField(value: self.type, fieldNumber: 1)
     }
@@ -1676,6 +1807,12 @@ extension Rpc_ErrorDetail: SwiftProtobuf.Message, SwiftProtobuf._MessageImplemen
     if !self.developerMessage.isEmpty {
       try visitor.visitSingularStringField(value: self.developerMessage, fieldNumber: 4)
     }
+    try { if let v = self._stackTrace {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 5)
+    } }()
+    if !self.context.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufString,SwiftProtobuf.ProtobufString>.self, value: self.context, fieldNumber: 6)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -1684,16 +1821,20 @@ extension Rpc_ErrorDetail: SwiftProtobuf.Message, SwiftProtobuf._MessageImplemen
     if lhs.code != rhs.code {return false}
     if lhs.message != rhs.message {return false}
     if lhs.developerMessage != rhs.developerMessage {return false}
+    if lhs._stackTrace != rhs._stackTrace {return false}
+    if lhs.context != rhs.context {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
 }
 
-extension Rpc_SetupSecurityCardResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SetupSecurityCardResponse"
+extension Rpc_StackFrame: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".StackFrame"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "is_known_provider"),
-    2: .standard(proto: "is_card_already_used"),
+    1: .same(proto: "file"),
+    2: .same(proto: "line"),
+    3: .same(proto: "function"),
+    4: .same(proto: "package"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -1702,26 +1843,132 @@ extension Rpc_SetupSecurityCardResponse: SwiftProtobuf.Message, SwiftProtobuf._M
       // allocates stack space for every case branch when no optimizations are
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try { try decoder.decodeSingularBoolField(value: &self.isKnownProvider) }()
-      case 2: try { try decoder.decodeSingularBoolField(value: &self.isCardAlreadyUsed) }()
+      case 1: try { try decoder.decodeSingularStringField(value: &self.file) }()
+      case 2: try { try decoder.decodeSingularInt32Field(value: &self.line) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.function) }()
+      case 4: try { try decoder.decodeSingularStringField(value: &self.package) }()
       default: break
       }
     }
   }
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if self.isKnownProvider != false {
-      try visitor.visitSingularBoolField(value: self.isKnownProvider, fieldNumber: 1)
+    if !self.file.isEmpty {
+      try visitor.visitSingularStringField(value: self.file, fieldNumber: 1)
     }
-    if self.isCardAlreadyUsed != false {
-      try visitor.visitSingularBoolField(value: self.isCardAlreadyUsed, fieldNumber: 2)
+    if self.line != 0 {
+      try visitor.visitSingularInt32Field(value: self.line, fieldNumber: 2)
+    }
+    if !self.function.isEmpty {
+      try visitor.visitSingularStringField(value: self.function, fieldNumber: 3)
+    }
+    if !self.package.isEmpty {
+      try visitor.visitSingularStringField(value: self.package, fieldNumber: 4)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Rpc_SetupSecurityCardResponse, rhs: Rpc_SetupSecurityCardResponse) -> Bool {
-    if lhs.isKnownProvider != rhs.isKnownProvider {return false}
-    if lhs.isCardAlreadyUsed != rhs.isCardAlreadyUsed {return false}
+  static func ==(lhs: Rpc_StackFrame, rhs: Rpc_StackFrame) -> Bool {
+    if lhs.file != rhs.file {return false}
+    if lhs.line != rhs.line {return false}
+    if lhs.function != rhs.function {return false}
+    if lhs.package != rhs.package {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_ErrorStackTrace: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ErrorStackTrace"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "message"),
+    2: .same(proto: "frames"),
+    3: .same(proto: "cause"),
+    4: .same(proto: "siblings"),
+  ]
+
+  fileprivate class _StorageClass {
+    var _message: String = String()
+    var _frames: [Rpc_StackFrame] = []
+    var _cause: Rpc_ErrorStackTrace? = nil
+    var _siblings: [Rpc_ErrorStackTrace] = []
+
+      // This property is used as the initial default value for new instances of the type.
+      // The type itself is protecting the reference to its storage via CoW semantics.
+      // This will force a copy to be made of this reference when the first mutation occurs;
+      // hence, it is safe to mark this as `nonisolated(unsafe)`.
+      static nonisolated(unsafe) let defaultInstance = _StorageClass()
+
+    private init() {}
+
+    init(copying source: _StorageClass) {
+      _message = source._message
+      _frames = source._frames
+      _cause = source._cause
+      _siblings = source._siblings
+    }
+  }
+
+  fileprivate mutating func _uniqueStorage() -> _StorageClass {
+    if !isKnownUniquelyReferenced(&_storage) {
+      _storage = _StorageClass(copying: _storage)
+    }
+    return _storage
+  }
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    _ = _uniqueStorage()
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      while let fieldNumber = try decoder.nextFieldNumber() {
+        // The use of inline closures is to circumvent an issue where the compiler
+        // allocates stack space for every case branch when no optimizations are
+        // enabled. https://github.com/apple/swift-protobuf/issues/1034
+        switch fieldNumber {
+        case 1: try { try decoder.decodeSingularStringField(value: &_storage._message) }()
+        case 2: try { try decoder.decodeRepeatedMessageField(value: &_storage._frames) }()
+        case 3: try { try decoder.decodeSingularMessageField(value: &_storage._cause) }()
+        case 4: try { try decoder.decodeRepeatedMessageField(value: &_storage._siblings) }()
+        default: break
+        }
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every if/case branch local when no optimizations
+      // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+      // https://github.com/apple/swift-protobuf/issues/1182
+      if !_storage._message.isEmpty {
+        try visitor.visitSingularStringField(value: _storage._message, fieldNumber: 1)
+      }
+      if !_storage._frames.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._frames, fieldNumber: 2)
+      }
+      try { if let v = _storage._cause {
+        try visitor.visitSingularMessageField(value: v, fieldNumber: 3)
+      } }()
+      if !_storage._siblings.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._siblings, fieldNumber: 4)
+      }
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_ErrorStackTrace, rhs: Rpc_ErrorStackTrace) -> Bool {
+    if lhs._storage !== rhs._storage {
+      let storagesAreEqual: Bool = withExtendedLifetime((lhs._storage, rhs._storage)) { (_args: (_StorageClass, _StorageClass)) in
+        let _storage = _args.0
+        let rhs_storage = _args.1
+        if _storage._message != rhs_storage._message {return false}
+        if _storage._frames != rhs_storage._frames {return false}
+        if _storage._cause != rhs_storage._cause {return false}
+        if _storage._siblings != rhs_storage._siblings {return false}
+        return true
+      }
+      if !storagesAreEqual {return false}
+    }
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -1760,6 +2007,38 @@ extension Rpc_PairSignAndSubmitChallengeResponse: SwiftProtobuf.Message, SwiftPr
   static func ==(lhs: Rpc_PairSignAndSubmitChallengeResponse, rhs: Rpc_PairSignAndSubmitChallengeResponse) -> Bool {
     if lhs.isKnownProvider != rhs.isKnownProvider {return false}
     if lhs.isCardAlreadyUsed != rhs.isCardAlreadyUsed {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SignMessageSecurityCardResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SignMessageSecurityCardResponse"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "firmware_version"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.firmwareVersion) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.firmwareVersion.isEmpty {
+      try visitor.visitSingularStringField(value: self.firmwareVersion, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SignMessageSecurityCardResponse, rhs: Rpc_SignMessageSecurityCardResponse) -> Bool {
+    if lhs.firmwareVersion != rhs.firmwareVersion {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -2346,8 +2625,8 @@ extension Rpc_ChallengeSetupRequest: SwiftProtobuf.Message, SwiftProtobuf._Messa
 extension Rpc_SetupChallengeResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".SetupChallengeResponse"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "muun_key"),
-    2: .standard(proto: "muun_key_fingerprint"),
+    1: .standard(proto: "cosigner_key"),
+    2: .standard(proto: "cosigner_key_fingerprint"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -2356,8 +2635,8 @@ extension Rpc_SetupChallengeResponse: SwiftProtobuf.Message, SwiftProtobuf._Mess
       // allocates stack space for every case branch when no optimizations are
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self._muunKey) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self._muunKeyFingerprint) }()
+      case 1: try { try decoder.decodeSingularStringField(value: &self._cosignerKey) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self._cosignerKeyFingerprint) }()
       default: break
       }
     }
@@ -2368,18 +2647,18 @@ extension Rpc_SetupChallengeResponse: SwiftProtobuf.Message, SwiftProtobuf._Mess
     // allocates stack space for every if/case branch local when no optimizations
     // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
     // https://github.com/apple/swift-protobuf/issues/1182
-    try { if let v = self._muunKey {
+    try { if let v = self._cosignerKey {
       try visitor.visitSingularStringField(value: v, fieldNumber: 1)
     } }()
-    try { if let v = self._muunKeyFingerprint {
+    try { if let v = self._cosignerKeyFingerprint {
       try visitor.visitSingularStringField(value: v, fieldNumber: 2)
     } }()
     try unknownFields.traverse(visitor: &visitor)
   }
 
   static func ==(lhs: Rpc_SetupChallengeResponse, rhs: Rpc_SetupChallengeResponse) -> Bool {
-    if lhs._muunKey != rhs._muunKey {return false}
-    if lhs._muunKeyFingerprint != rhs._muunKeyFingerprint {return false}
+    if lhs._cosignerKey != rhs._cosignerKey {return false}
+    if lhs._cosignerKeyFingerprint != rhs._cosignerKeyFingerprint {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -2417,8 +2696,8 @@ extension Rpc_FinishRecoveryCodeSetupRequest: SwiftProtobuf.Message, SwiftProtob
   }
 }
 
-extension Rpc_PopulateEncryptedMuunKeyRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".PopulateEncryptedMuunKeyRequest"
+extension Rpc_PopulateEncryptedCosignerKeyRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".PopulateEncryptedCosignerKeyRequest"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .standard(proto: "recovery_code_public_key_hex"),
   ]
@@ -2442,7 +2721,7 @@ extension Rpc_PopulateEncryptedMuunKeyRequest: SwiftProtobuf.Message, SwiftProto
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Rpc_PopulateEncryptedMuunKeyRequest, rhs: Rpc_PopulateEncryptedMuunKeyRequest) -> Bool {
+  static func ==(lhs: Rpc_PopulateEncryptedCosignerKeyRequest, rhs: Rpc_PopulateEncryptedCosignerKeyRequest) -> Bool {
     if lhs.recoveryCodePublicKeyHex != rhs.recoveryCodePublicKeyHex {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
@@ -2871,483 +3150,6 @@ extension Rpc_GetByPrefixRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageI
   }
 }
 
-extension Rpc_SCMDeprecated: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SCMDeprecated"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap()
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    // Load everything into unknown fields
-    while try decoder.nextFieldNumber() != nil {}
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated, rhs: Rpc_SCMDeprecated) -> Bool {
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SecurityCardsProviderTheme: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SecurityCardsProviderTheme"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "primary_color"),
-    2: .standard(proto: "surface_color"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.primaryColor) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.surfaceColor) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.primaryColor.isEmpty {
-      try visitor.visitSingularStringField(value: self.primaryColor, fieldNumber: 1)
-    }
-    if !self.surfaceColor.isEmpty {
-      try visitor.visitSingularStringField(value: self.surfaceColor, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SecurityCardsProviderTheme, rhs: Rpc_SCMDeprecated.SecurityCardsProviderTheme) -> Bool {
-    if lhs.primaryColor != rhs.primaryColor {return false}
-    if lhs.surfaceColor != rhs.surfaceColor {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.PriceInfo: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".PriceInfo"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "currency_code"),
-    2: .same(proto: "amount"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.currencyCode) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.amount) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.currencyCode.isEmpty {
-      try visitor.visitSingularStringField(value: self.currencyCode, fieldNumber: 1)
-    }
-    if !self.amount.isEmpty {
-      try visitor.visitSingularStringField(value: self.amount, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.PriceInfo, rhs: Rpc_SCMDeprecated.PriceInfo) -> Bool {
-    if lhs.currencyCode != rhs.currencyCode {return false}
-    if lhs.amount != rhs.amount {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.CountryInfo: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".CountryInfo"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "code"),
-    2: .same(proto: "name"),
-    3: .same(proto: "flag"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.code) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.name) }()
-      case 3: try { try decoder.decodeSingularStringField(value: &self.flag) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.code.isEmpty {
-      try visitor.visitSingularStringField(value: self.code, fieldNumber: 1)
-    }
-    if !self.name.isEmpty {
-      try visitor.visitSingularStringField(value: self.name, fieldNumber: 2)
-    }
-    if !self.flag.isEmpty {
-      try visitor.visitSingularStringField(value: self.flag, fieldNumber: 3)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.CountryInfo, rhs: Rpc_SCMDeprecated.CountryInfo) -> Bool {
-    if lhs.code != rhs.code {return false}
-    if lhs.name != rhs.name {return false}
-    if lhs.flag != rhs.flag {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.ShippingPriceInfo: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".ShippingPriceInfo"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "price"),
-    2: .same(proto: "countries"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularMessageField(value: &self._price) }()
-      case 2: try { try decoder.decodeRepeatedMessageField(value: &self.countries) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    try { if let v = self._price {
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
-    } }()
-    if !self.countries.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.countries, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.ShippingPriceInfo, rhs: Rpc_SCMDeprecated.ShippingPriceInfo) -> Bool {
-    if lhs._price != rhs._price {return false}
-    if lhs.countries != rhs.countries {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SecurityCardsProvider: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SecurityCardsProvider"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "id"),
-    2: .same(proto: "name"),
-    3: .same(proto: "description"),
-    4: .standard(proto: "site_url"),
-    5: .standard(proto: "light_theme"),
-    6: .standard(proto: "dark_theme"),
-    7: .standard(proto: "security_cards"),
-    8: .standard(proto: "estimated_shipping_prices"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.id) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.name) }()
-      case 3: try { try decoder.decodeSingularStringField(value: &self.description_p) }()
-      case 4: try { try decoder.decodeSingularStringField(value: &self.siteURL) }()
-      case 5: try { try decoder.decodeSingularMessageField(value: &self._lightTheme) }()
-      case 6: try { try decoder.decodeSingularMessageField(value: &self._darkTheme) }()
-      case 7: try { try decoder.decodeRepeatedMessageField(value: &self.securityCards) }()
-      case 8: try { try decoder.decodeRepeatedMessageField(value: &self.estimatedShippingPrices) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    if !self.id.isEmpty {
-      try visitor.visitSingularStringField(value: self.id, fieldNumber: 1)
-    }
-    if !self.name.isEmpty {
-      try visitor.visitSingularStringField(value: self.name, fieldNumber: 2)
-    }
-    if !self.description_p.isEmpty {
-      try visitor.visitSingularStringField(value: self.description_p, fieldNumber: 3)
-    }
-    if !self.siteURL.isEmpty {
-      try visitor.visitSingularStringField(value: self.siteURL, fieldNumber: 4)
-    }
-    try { if let v = self._lightTheme {
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5)
-    } }()
-    try { if let v = self._darkTheme {
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 6)
-    } }()
-    if !self.securityCards.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.securityCards, fieldNumber: 7)
-    }
-    if !self.estimatedShippingPrices.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.estimatedShippingPrices, fieldNumber: 8)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SecurityCardsProvider, rhs: Rpc_SCMDeprecated.SecurityCardsProvider) -> Bool {
-    if lhs.id != rhs.id {return false}
-    if lhs.name != rhs.name {return false}
-    if lhs.description_p != rhs.description_p {return false}
-    if lhs.siteURL != rhs.siteURL {return false}
-    if lhs._lightTheme != rhs._lightTheme {return false}
-    if lhs._darkTheme != rhs._darkTheme {return false}
-    if lhs.securityCards != rhs.securityCards {return false}
-    if lhs.estimatedShippingPrices != rhs.estimatedShippingPrices {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SecurityCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SecurityCard"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "id"),
-    2: .standard(proto: "asset_url"),
-    3: .same(proto: "tag"),
-    4: .standard(proto: "spec_id"),
-    5: .standard(proto: "card_cost"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.id) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.assetURL) }()
-      case 3: try { try decoder.decodeSingularStringField(value: &self.tag) }()
-      case 4: try { try decoder.decodeSingularStringField(value: &self.specID) }()
-      case 5: try { try decoder.decodeSingularMessageField(value: &self._cardCost) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    if !self.id.isEmpty {
-      try visitor.visitSingularStringField(value: self.id, fieldNumber: 1)
-    }
-    if !self.assetURL.isEmpty {
-      try visitor.visitSingularStringField(value: self.assetURL, fieldNumber: 2)
-    }
-    if !self.tag.isEmpty {
-      try visitor.visitSingularStringField(value: self.tag, fieldNumber: 3)
-    }
-    if !self.specID.isEmpty {
-      try visitor.visitSingularStringField(value: self.specID, fieldNumber: 4)
-    }
-    try { if let v = self._cardCost {
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5)
-    } }()
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SecurityCard, rhs: Rpc_SCMDeprecated.SecurityCard) -> Bool {
-    if lhs.id != rhs.id {return false}
-    if lhs.assetURL != rhs.assetURL {return false}
-    if lhs.tag != rhs.tag {return false}
-    if lhs.specID != rhs.specID {return false}
-    if lhs._cardCost != rhs._cardCost {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SpecsItem: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SpecsItem"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "icon_url"),
-    2: .same(proto: "label"),
-    3: .same(proto: "value"),
-    4: .standard(proto: "additional_data"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.iconURL) }()
-      case 2: try { try decoder.decodeSingularStringField(value: &self.label) }()
-      case 3: try { try decoder.decodeSingularStringField(value: &self.value) }()
-      case 4: try { try decoder.decodeSingularStringField(value: &self.additionalData) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.iconURL.isEmpty {
-      try visitor.visitSingularStringField(value: self.iconURL, fieldNumber: 1)
-    }
-    if !self.label.isEmpty {
-      try visitor.visitSingularStringField(value: self.label, fieldNumber: 2)
-    }
-    if !self.value.isEmpty {
-      try visitor.visitSingularStringField(value: self.value, fieldNumber: 3)
-    }
-    if !self.additionalData.isEmpty {
-      try visitor.visitSingularStringField(value: self.additionalData, fieldNumber: 4)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SpecsItem, rhs: Rpc_SCMDeprecated.SpecsItem) -> Bool {
-    if lhs.iconURL != rhs.iconURL {return false}
-    if lhs.label != rhs.label {return false}
-    if lhs.value != rhs.value {return false}
-    if lhs.additionalData != rhs.additionalData {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SpecsItemList: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SpecsItemList"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "items"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeRepeatedMessageField(value: &self.items) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.items.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.items, fieldNumber: 1)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SpecsItemList, rhs: Rpc_SCMDeprecated.SpecsItemList) -> Bool {
-    if lhs.items != rhs.items {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.SecurityCardSpec: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".SecurityCardSpec"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "spec_id"),
-    2: .same(proto: "items"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.specID) }()
-      case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufString,Rpc_SCMDeprecated.SpecsItemList>.self, value: &self.items) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.specID.isEmpty {
-      try visitor.visitSingularStringField(value: self.specID, fieldNumber: 1)
-    }
-    if !self.items.isEmpty {
-      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufString,Rpc_SCMDeprecated.SpecsItemList>.self, value: self.items, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.SecurityCardSpec, rhs: Rpc_SCMDeprecated.SecurityCardSpec) -> Bool {
-    if lhs.specID != rhs.specID {return false}
-    if lhs.items != rhs.items {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMDeprecated.protoMessageName + ".GetSecurityCardsMarketplaceResponse"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "providers"),
-    2: .same(proto: "specs"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeRepeatedMessageField(value: &self.providers) }()
-      case 2: try { try decoder.decodeRepeatedMessageField(value: &self.specs) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.providers.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.providers, fieldNumber: 1)
-    }
-    if !self.specs.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.specs, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse, rhs: Rpc_SCMDeprecated.GetSecurityCardsMarketplaceResponse) -> Bool {
-    if lhs.providers != rhs.providers {return false}
-    if lhs.specs != rhs.specs {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
 extension Rpc_SCMCountryInfo: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".SCMCountryInfo"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
@@ -3571,6 +3373,7 @@ extension Rpc_SCMCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementati
     2: .same(proto: "sku"),
     3: .standard(proto: "image_url"),
     4: .standard(proto: "has_stock"),
+    5: .same(proto: "material"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -3583,6 +3386,7 @@ extension Rpc_SCMCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementati
       case 2: try { try decoder.decodeSingularStringField(value: &self.sku) }()
       case 3: try { try decoder.decodeSingularStringField(value: &self.imageURL) }()
       case 4: try { try decoder.decodeSingularBoolField(value: &self.hasStock_p) }()
+      case 5: try { try decoder.decodeSingularEnumField(value: &self.material) }()
       default: break
       }
     }
@@ -3601,6 +3405,9 @@ extension Rpc_SCMCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementati
     if self.hasStock_p != false {
       try visitor.visitSingularBoolField(value: self.hasStock_p, fieldNumber: 4)
     }
+    if self.material != .plastic {
+      try visitor.visitSingularEnumField(value: self.material, fieldNumber: 5)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -3609,6 +3416,7 @@ extension Rpc_SCMCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementati
     if lhs.sku != rhs.sku {return false}
     if lhs.imageURL != rhs.imageURL {return false}
     if lhs.hasStock_p != rhs.hasStock_p {return false}
+    if lhs.material != rhs.material {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -3640,6 +3448,120 @@ extension Rpc_SCMCountriesResponse: SwiftProtobuf.Message, SwiftProtobuf._Messag
   }
 
   static func ==(lhs: Rpc_SCMCountriesResponse, rhs: Rpc_SCMCountriesResponse) -> Bool {
+    if lhs.countries != rhs.countries {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMCountriesByProviderRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMCountriesByProviderRequest"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "provider_uuid"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.providerUuid) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.providerUuid.isEmpty {
+      try visitor.visitSingularStringField(value: self.providerUuid, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMCountriesByProviderRequest, rhs: Rpc_SCMCountriesByProviderRequest) -> Bool {
+    if lhs.providerUuid != rhs.providerUuid {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMSaveControlPlaneRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMSaveControlPlaneRequest"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "countries"),
+    2: .same(proto: "listings"),
+    3: .same(proto: "cards"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedStringField(value: &self.countries) }()
+      case 2: try { try decoder.decodeRepeatedMessageField(value: &self.listings) }()
+      case 3: try { try decoder.decodeRepeatedStringField(value: &self.cards) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.countries.isEmpty {
+      try visitor.visitRepeatedStringField(value: self.countries, fieldNumber: 1)
+    }
+    if !self.listings.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.listings, fieldNumber: 2)
+    }
+    if !self.cards.isEmpty {
+      try visitor.visitRepeatedStringField(value: self.cards, fieldNumber: 3)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMSaveControlPlaneRequest, rhs: Rpc_SCMSaveControlPlaneRequest) -> Bool {
+    if lhs.countries != rhs.countries {return false}
+    if lhs.listings != rhs.listings {return false}
+    if lhs.cards != rhs.cards {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMControlPlaneListing: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMControlPlaneListing"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "provider_uuid"),
+    2: .same(proto: "countries"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.providerUuid) }()
+      case 2: try { try decoder.decodeRepeatedStringField(value: &self.countries) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.providerUuid.isEmpty {
+      try visitor.visitSingularStringField(value: self.providerUuid, fieldNumber: 1)
+    }
+    if !self.countries.isEmpty {
+      try visitor.visitRepeatedStringField(value: self.countries, fieldNumber: 2)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMControlPlaneListing, rhs: Rpc_SCMControlPlaneListing) -> Bool {
+    if lhs.providerUuid != rhs.providerUuid {return false}
     if lhs.countries != rhs.countries {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
@@ -4006,48 +3928,6 @@ extension Rpc_SCMCardDetailResponse.Provider: SwiftProtobuf.Message, SwiftProtob
   }
 }
 
-extension Rpc_SCMCardDetailResponse.Card: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = Rpc_SCMCardDetailResponse.protoMessageName + ".Card"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "card"),
-    2: .same(proto: "material"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularMessageField(value: &self._card) }()
-      case 2: try { try decoder.decodeSingularEnumField(value: &self.material) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    try { if let v = self._card {
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
-    } }()
-    if self.material != .scmMaterialPlastic {
-      try visitor.visitSingularEnumField(value: self.material, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SCMCardDetailResponse.Card, rhs: Rpc_SCMCardDetailResponse.Card) -> Bool {
-    if lhs._card != rhs._card {return false}
-    if lhs.material != rhs.material {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
 extension Rpc_SCMFullSpecsRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".SCMFullSpecsRequest"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
@@ -4230,10 +4110,9 @@ extension Rpc_SCMFullSpecsResponse.Card: SwiftProtobuf.Message, SwiftProtobuf._M
     1: .same(proto: "card"),
     2: .standard(proto: "width_mm"),
     3: .standard(proto: "height_mm"),
-    4: .same(proto: "material"),
-    5: .standard(proto: "thickness_mm"),
-    6: .standard(proto: "weight_grams"),
-    7: .standard(proto: "secure_element"),
+    4: .standard(proto: "thickness_mm"),
+    5: .standard(proto: "weight_grams"),
+    6: .standard(proto: "secure_element"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -4245,10 +4124,9 @@ extension Rpc_SCMFullSpecsResponse.Card: SwiftProtobuf.Message, SwiftProtobuf._M
       case 1: try { try decoder.decodeSingularMessageField(value: &self._card) }()
       case 2: try { try decoder.decodeSingularFloatField(value: &self.widthMm) }()
       case 3: try { try decoder.decodeSingularFloatField(value: &self.heightMm) }()
-      case 4: try { try decoder.decodeSingularEnumField(value: &self.material) }()
-      case 5: try { try decoder.decodeSingularFloatField(value: &self.thicknessMm) }()
-      case 6: try { try decoder.decodeSingularFloatField(value: &self.weightGrams) }()
-      case 7: try { try decoder.decodeSingularEnumField(value: &self.secureElement) }()
+      case 4: try { try decoder.decodeSingularFloatField(value: &self.thicknessMm) }()
+      case 5: try { try decoder.decodeSingularFloatField(value: &self.weightGrams) }()
+      case 6: try { try decoder.decodeSingularEnumField(value: &self.secureElement) }()
       default: break
       }
     }
@@ -4268,17 +4146,14 @@ extension Rpc_SCMFullSpecsResponse.Card: SwiftProtobuf.Message, SwiftProtobuf._M
     if self.heightMm.bitPattern != 0 {
       try visitor.visitSingularFloatField(value: self.heightMm, fieldNumber: 3)
     }
-    if self.material != .scmMaterialPlastic {
-      try visitor.visitSingularEnumField(value: self.material, fieldNumber: 4)
-    }
     if self.thicknessMm.bitPattern != 0 {
-      try visitor.visitSingularFloatField(value: self.thicknessMm, fieldNumber: 5)
+      try visitor.visitSingularFloatField(value: self.thicknessMm, fieldNumber: 4)
     }
     if self.weightGrams.bitPattern != 0 {
-      try visitor.visitSingularFloatField(value: self.weightGrams, fieldNumber: 6)
+      try visitor.visitSingularFloatField(value: self.weightGrams, fieldNumber: 5)
     }
-    if self.secureElement != .scmEal5 {
-      try visitor.visitSingularEnumField(value: self.secureElement, fieldNumber: 7)
+    if self.secureElement != .eal5 {
+      try visitor.visitSingularEnumField(value: self.secureElement, fieldNumber: 6)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -4287,10 +4162,115 @@ extension Rpc_SCMFullSpecsResponse.Card: SwiftProtobuf.Message, SwiftProtobuf._M
     if lhs._card != rhs._card {return false}
     if lhs.widthMm != rhs.widthMm {return false}
     if lhs.heightMm != rhs.heightMm {return false}
-    if lhs.material != rhs.material {return false}
     if lhs.thicknessMm != rhs.thicknessMm {return false}
     if lhs.weightGrams != rhs.weightGrams {return false}
     if lhs.secureElement != rhs.secureElement {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMShippingMethodsRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMShippingMethodsRequest"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "country"),
+    2: .standard(proto: "security_card_uuid"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._country) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.securityCardUuid) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._country {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    if !self.securityCardUuid.isEmpty {
+      try visitor.visitSingularStringField(value: self.securityCardUuid, fieldNumber: 2)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMShippingMethodsRequest, rhs: Rpc_SCMShippingMethodsRequest) -> Bool {
+    if lhs._country != rhs._country {return false}
+    if lhs.securityCardUuid != rhs.securityCardUuid {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMShippingMethodsResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMShippingMethodsResponse"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "shipping_options"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedMessageField(value: &self.shippingOptions) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.shippingOptions.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.shippingOptions, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMShippingMethodsResponse, rhs: Rpc_SCMShippingMethodsResponse) -> Bool {
+    if lhs.shippingOptions != rhs.shippingOptions {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SCMShippingOption: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SCMShippingOption"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "method"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularEnumField(value: &self.method) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.method != .mail {
+      try visitor.visitSingularEnumField(value: self.method, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SCMShippingOption, rhs: Rpc_SCMShippingOption) -> Bool {
+    if lhs.method != rhs.method {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -4450,19 +4430,21 @@ extension Rpc_GenerateEmergencyKitPDFResponse: SwiftProtobuf.Message, SwiftProto
 
 extension Rpc_RenderProfiling: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".RenderProfiling"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "load_translations_ms"),
-    2: .standard(proto: "register_fonts_ms"),
-    3: .standard(proto: "register_images_ms"),
-    4: .standard(proto: "components_rendering_ms"),
-    5: .standard(proto: "create_and_save_on_disk_ms"),
-    6: .standard(proto: "total_heap_allocated_bytes"),
-    7: .standard(proto: "total_objects_allocated"),
-    8: .standard(proto: "embed_metadata_ms"),
-    9: .standard(proto: "total_inside_go_ms"),
-    10: .standard(proto: "kit_size_bytes"),
-    11: .standard(proto: "draw_icons_ms"),
-  ]
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(
+      reservedNames: ["embed_metadata_ms"],
+      reservedRanges: [8..<9],
+      numberNameMappings: [
+        1: .standard(proto: "load_translations_ms"),
+        2: .standard(proto: "register_fonts_ms"),
+        3: .standard(proto: "register_images_ms"),
+        4: .standard(proto: "components_rendering_ms"),
+        5: .standard(proto: "create_and_save_on_disk_ms"),
+        6: .standard(proto: "total_heap_allocated_bytes"),
+        7: .standard(proto: "total_objects_allocated"),
+        9: .standard(proto: "total_inside_go_ms"),
+        10: .standard(proto: "kit_size_bytes"),
+        11: .standard(proto: "draw_icons_ms"),
+  ])
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -4477,7 +4459,6 @@ extension Rpc_RenderProfiling: SwiftProtobuf.Message, SwiftProtobuf._MessageImpl
       case 5: try { try decoder.decodeSingularInt64Field(value: &self.createAndSaveOnDiskMs) }()
       case 6: try { try decoder.decodeSingularInt64Field(value: &self.totalHeapAllocatedBytes) }()
       case 7: try { try decoder.decodeSingularInt64Field(value: &self.totalObjectsAllocated) }()
-      case 8: try { try decoder.decodeSingularInt64Field(value: &self.embedMetadataMs) }()
       case 9: try { try decoder.decodeSingularInt64Field(value: &self.totalInsideGoMs) }()
       case 10: try { try decoder.decodeSingularInt64Field(value: &self.kitSizeBytes) }()
       case 11: try { try decoder.decodeSingularInt64Field(value: &self.drawIconsMs) }()
@@ -4508,9 +4489,6 @@ extension Rpc_RenderProfiling: SwiftProtobuf.Message, SwiftProtobuf._MessageImpl
     if self.totalObjectsAllocated != 0 {
       try visitor.visitSingularInt64Field(value: self.totalObjectsAllocated, fieldNumber: 7)
     }
-    if self.embedMetadataMs != 0 {
-      try visitor.visitSingularInt64Field(value: self.embedMetadataMs, fieldNumber: 8)
-    }
     if self.totalInsideGoMs != 0 {
       try visitor.visitSingularInt64Field(value: self.totalInsideGoMs, fieldNumber: 9)
     }
@@ -4531,7 +4509,6 @@ extension Rpc_RenderProfiling: SwiftProtobuf.Message, SwiftProtobuf._MessageImpl
     if lhs.createAndSaveOnDiskMs != rhs.createAndSaveOnDiskMs {return false}
     if lhs.totalHeapAllocatedBytes != rhs.totalHeapAllocatedBytes {return false}
     if lhs.totalObjectsAllocated != rhs.totalObjectsAllocated {return false}
-    if lhs.embedMetadataMs != rhs.embedMetadataMs {return false}
     if lhs.totalInsideGoMs != rhs.totalInsideGoMs {return false}
     if lhs.kitSizeBytes != rhs.kitSizeBytes {return false}
     if lhs.drawIconsMs != rhs.drawIconsMs {return false}
@@ -4572,11 +4549,178 @@ extension Rpc_ZipDataDirRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
   }
 }
 
-extension Rpc_SecureKeyValueStoragePutRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SecureKeyValueStoragePutRequest"
+extension Rpc_RunDueBackgroundActionsRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".RunDueBackgroundActionsRequest"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "execution_context"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularEnumField(value: &self.executionContext) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.executionContext != .unspecified {
+      try visitor.visitSingularEnumField(value: self.executionContext, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_RunDueBackgroundActionsRequest, rhs: Rpc_RunDueBackgroundActionsRequest) -> Bool {
+    if lhs.executionContext != rhs.executionContext {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_RunDueBackgroundActionsResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".RunDueBackgroundActionsResponse"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap()
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    // Load everything into unknown fields
+    while try decoder.nextFieldNumber() != nil {}
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_RunDueBackgroundActionsResponse, rhs: Rpc_RunDueBackgroundActionsResponse) -> Bool {
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_ExchangeRateWindow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ExchangeRateWindow"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .standard(proto: "window_id"),
+    2: .standard(proto: "fetch_date_in_millis"),
+    3: .same(proto: "rates"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.windowID) }()
+      case 2: try { try decoder.decodeSingularInt64Field(value: &self.fetchDateInMillis) }()
+      case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufString,SwiftProtobuf.ProtobufDouble>.self, value: &self.rates) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.windowID != 0 {
+      try visitor.visitSingularInt64Field(value: self.windowID, fieldNumber: 1)
+    }
+    if self.fetchDateInMillis != 0 {
+      try visitor.visitSingularInt64Field(value: self.fetchDateInMillis, fieldNumber: 2)
+    }
+    if !self.rates.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufString,SwiftProtobuf.ProtobufDouble>.self, value: self.rates, fieldNumber: 3)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_ExchangeRateWindow, rhs: Rpc_ExchangeRateWindow) -> Bool {
+    if lhs.windowID != rhs.windowID {return false}
+    if lhs.fetchDateInMillis != rhs.fetchDateInMillis {return false}
+    if lhs.rates != rhs.rates {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_SaveExchangeRateWindowRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SaveExchangeRateWindowRequest"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "window"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._window) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._window {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_SaveExchangeRateWindowRequest, rhs: Rpc_SaveExchangeRateWindowRequest) -> Bool {
+    if lhs._window != rhs._window {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_GetExchangeRateWindowResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".GetExchangeRateWindowResponse"
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "window"),
+  ]
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._window) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._window {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: Rpc_GetExchangeRateWindowResponse, rhs: Rpc_GetExchangeRateWindowResponse) -> Bool {
+    if lhs._window != rhs._window {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Rpc_LightningServerPublicKey: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".LightningServerPublicKey"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "key"),
-    2: .same(proto: "value"),
+    2: .same(proto: "path"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -4586,7 +4730,7 @@ extension Rpc_SecureKeyValueStoragePutRequest: SwiftProtobuf.Message, SwiftProto
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
       case 1: try { try decoder.decodeSingularStringField(value: &self.key) }()
-      case 2: try { try decoder.decodeSingularBytesField(value: &self.value) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.path) }()
       default: break
       }
     }
@@ -4596,24 +4740,24 @@ extension Rpc_SecureKeyValueStoragePutRequest: SwiftProtobuf.Message, SwiftProto
     if !self.key.isEmpty {
       try visitor.visitSingularStringField(value: self.key, fieldNumber: 1)
     }
-    if !self.value.isEmpty {
-      try visitor.visitSingularBytesField(value: self.value, fieldNumber: 2)
+    if !self.path.isEmpty {
+      try visitor.visitSingularStringField(value: self.path, fieldNumber: 2)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Rpc_SecureKeyValueStoragePutRequest, rhs: Rpc_SecureKeyValueStoragePutRequest) -> Bool {
+  static func ==(lhs: Rpc_LightningServerPublicKey, rhs: Rpc_LightningServerPublicKey) -> Bool {
     if lhs.key != rhs.key {return false}
-    if lhs.value != rhs.value {return false}
+    if lhs.path != rhs.path {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
 }
 
-extension Rpc_SecureKeyValueStorageGetRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SecureKeyValueStorageGetRequest"
+extension Rpc_SaveLightningServerPublicKeyRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".SaveLightningServerPublicKeyRequest"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "key"),
+    1: .standard(proto: "public_key"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -4622,30 +4766,34 @@ extension Rpc_SecureKeyValueStorageGetRequest: SwiftProtobuf.Message, SwiftProto
       // allocates stack space for every case branch when no optimizations are
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.key) }()
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._publicKey) }()
       default: break
       }
     }
   }
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.key.isEmpty {
-      try visitor.visitSingularStringField(value: self.key, fieldNumber: 1)
-    }
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._publicKey {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Rpc_SecureKeyValueStorageGetRequest, rhs: Rpc_SecureKeyValueStorageGetRequest) -> Bool {
-    if lhs.key != rhs.key {return false}
+  static func ==(lhs: Rpc_SaveLightningServerPublicKeyRequest, rhs: Rpc_SaveLightningServerPublicKeyRequest) -> Bool {
+    if lhs._publicKey != rhs._publicKey {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
 }
 
-extension Rpc_SecureKeyValueStorageGetResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SecureKeyValueStorageGetResponse"
+extension Rpc_GetLightningServerPublicKeyResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".GetLightningServerPublicKeyResponse"
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "value"),
+    1: .standard(proto: "public_key"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -4654,53 +4802,25 @@ extension Rpc_SecureKeyValueStorageGetResponse: SwiftProtobuf.Message, SwiftProt
       // allocates stack space for every case branch when no optimizations are
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try { try decoder.decodeSingularBytesField(value: &self.value) }()
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._publicKey) }()
       default: break
       }
     }
   }
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.value.isEmpty {
-      try visitor.visitSingularBytesField(value: self.value, fieldNumber: 1)
-    }
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._publicKey {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Rpc_SecureKeyValueStorageGetResponse, rhs: Rpc_SecureKeyValueStorageGetResponse) -> Bool {
-    if lhs.value != rhs.value {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension Rpc_SecureKeyValueStorageDeleteRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".SecureKeyValueStorageDeleteRequest"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "key"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try { try decoder.decodeSingularStringField(value: &self.key) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if !self.key.isEmpty {
-      try visitor.visitSingularStringField(value: self.key, fieldNumber: 1)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: Rpc_SecureKeyValueStorageDeleteRequest, rhs: Rpc_SecureKeyValueStorageDeleteRequest) -> Bool {
-    if lhs.key != rhs.key {return false}
+  static func ==(lhs: Rpc_GetLightningServerPublicKeyResponse, rhs: Rpc_GetLightningServerPublicKeyResponse) -> Bool {
+    if lhs._publicKey != rhs._publicKey {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

@@ -33,15 +33,23 @@ final class ShippingViewController: MUViewController {
     private let topFadeMask = ScrollViewTopFadeMask()
 
     private var hasShownConnecting = false
-    private var hasSetupPill = false
-    private weak var providerPill: SecurityCardProviderPillView?
-    private let pillTapFeedback = UIImpactFeedbackGenerator(style: .medium)
+    private var isNavBarContentShown = false
+    private var pendingPillURL: URL?
+    private lazy var providerPillBarItem = SecurityCardProviderPillBarItem(viewController: self)
 
     override var screenLoggingName: String { "security_cards_shipping" }
 
-    init(provider: SecurityCardProvider) {
+    private let countryCode: String
+    private let cardUuid: String
+
+    init(countryCode: String, cardUuid: String) {
+        self.countryCode = countryCode
+        self.cardUuid = cardUuid
         super.init(nibName: nil, bundle: nil)
-        presenter = ShippingPresenter(delegate: self, provider: provider)
+        presenter = ShippingPresenter(
+            delegate: self,
+            state: .init(countryCode: countryCode, cardUuid: cardUuid)
+        )
     }
 
     @available(*, unavailable)
@@ -65,8 +73,14 @@ final class ShippingViewController: MUViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = L10n.ShippingViewController.title
+        // The title and provider pill are set once the connecting overlay
+        // finishes dismissing (or the load fails), so the connecting state
+        // shows an empty nav bar. The nav bar draws above the overlay, so
+        // earlier content would show through it.
         navigationItem.largeTitleDisplayMode = .always
+        // An empty titleView suppresses the collapsed (small) title, which sits
+        // too close to the provider pill; the large title still renders.
+        navigationItem.titleView = UIView()
         setupHaloView()
         setupScrollView()
         setupHeader()
@@ -116,8 +130,7 @@ final class ShippingViewController: MUViewController {
 
     private func setupScrollView() {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
-        // Lets short content pull the collapsed large title back open.
-        scrollView.alwaysBounceVertical = true
+        scrollView.showsVerticalScrollIndicator = false
         view.addSubview(scrollView)
         // The halo at subview index 0 breaks UIKit's scroll auto-tracking, so link it by hand.
         setContentScrollView(scrollView, for: .top)
@@ -158,6 +171,9 @@ final class ShippingViewController: MUViewController {
         subtitleLabel.numberOfLines = 0
         subtitleLabel.text = L10n.ShippingViewController.subtitle
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
+        // Ties with the CTA's low-priority top spacing otherwise, so the
+        // extra content height could land here instead of above the CTA.
+        subtitleLabel.setContentHuggingPriority(.defaultHigh, for: .vertical)
 
         contentView.addSubview(subtitleLabel)
 
@@ -239,16 +255,6 @@ final class ShippingViewController: MUViewController {
         ])
     }
 
-    private func setupRightPill(url: URL) {
-        guard !hasSetupPill else { return }
-        hasSetupPill = true
-        let pill = SecurityCardProviderPillView(url: url)
-        pill.delegate = self
-        providerPill = pill
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: pill)
-        pillTapFeedback.prepare()
-    }
-
     private func showConnectingOverlay(providerName: String, color: UIColor) {
         guard !hasShownConnecting else { return }
         hasShownConnecting = true
@@ -256,10 +262,21 @@ final class ShippingViewController: MUViewController {
 
         let delay = Double.random(in: Constants.connectingMinDelay...Constants.connectingMaxDelay)
         let workItem = DispatchWorkItem { [weak self] in
-            self?.connectingOverlay.dismiss(completion: {})
+            self?.connectingOverlay.dismiss(completion: {
+                self?.showNavBarContent()
+            })
         }
         connectingDismissWorkItem = workItem
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: workItem)
+    }
+
+    private func showNavBarContent() {
+        isNavBarContentShown = true
+        title = L10n.ShippingViewController.title
+        if let url = pendingPillURL {
+            pendingPillURL = nil
+            providerPillBarItem.setUp(url: url)
+        }
     }
 
     private func setupDismissKeyboardOnTap() {
@@ -303,11 +320,10 @@ final class ShippingViewController: MUViewController {
               .userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double
         else { return }
 
-        let inset = keyboardFrame.height - view.safeAreaInsets.bottom
-        UIView.animate(withDuration: duration) {
-            self.scrollView.contentInset.bottom = inset
-            self.scrollView.verticalScrollIndicatorInsets.bottom = inset
-        }
+        animateBottomInset(
+            to: keyboardFrame.height - view.safeAreaInsets.bottom,
+            duration: duration
+        )
     }
 
     @objc private func keyboardWillHide(_ notification: NSNotification) {
@@ -315,9 +331,17 @@ final class ShippingViewController: MUViewController {
             .userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double
         else { return }
 
+        animateBottomInset(to: 0, duration: duration)
+    }
+
+    private func animateBottomInset(to inset: CGFloat, duration: Double) {
         UIView.animate(withDuration: duration) {
-            self.scrollView.contentInset.bottom = 0
-            self.scrollView.verticalScrollIndicatorInsets.bottom = 0
+            self.scrollView.contentInset.bottom = inset
+            self.scrollView.verticalScrollIndicatorInsets.bottom = inset
+            // An inset change alone doesn't trigger viewDidLayoutSubviews, so
+            // the min-height correction is refreshed by hand.
+            self.updateContentMinHeight()
+            self.view.layoutIfNeeded()
         }
     }
 }
@@ -334,7 +358,13 @@ extension ShippingViewController: ShippingPresenterDelegate {
         ctaButton.backgroundColor = viewModel.providerColor
         formView.configure(viewModel: ShippingFormViewModel(countryName: viewModel.country))
         if let url = viewModel.providerUrl {
-            setupRightPill(url: url)
+            if isNavBarContentShown {
+                providerPillBarItem.setUp(url: url)
+            } else {
+                // Parked until the overlay dismisses: the nav bar draws above
+                // it, so the pill would show over the connecting state.
+                pendingPillURL = url
+            }
         }
         showConnectingOverlay(
             providerName: viewModel.providerName,
@@ -346,25 +376,23 @@ extension ShippingViewController: ShippingPresenterDelegate {
         formView.showErrors(errors)
     }
 
-    func didValidateForm(provider: SecurityCardProvider, values: ShippingFormValues) {
-        let orderSummary = OrderSummaryViewController(provider: provider, shippingValues: values)
-        navigationController?.pushViewController(orderSummary, animated: true)
+    func didFailLoadingDetail() {
+        // No overlay will show, so the nav bar content isn't waiting on its
+        // dismissal.
+        showNavBarContent()
     }
-}
 
-// MARK: - SecurityCardProviderPillViewDelegate
+    func clearFormFields(_ fields: Set<ShippingFormField>) {
+        formView.clearFields(fields)
+    }
 
-extension ShippingViewController: SecurityCardProviderPillViewDelegate {
-
-    func securityCardProviderPillViewDidTap(_ view: SecurityCardProviderPillView) {
-        guard let providerURL = presenter.providerURL, let pill = providerPill else { return }
-        pillTapFeedback.impactOccurred()
-        pillTapFeedback.prepare()
-        let modal = SecurityCardProviderInfoModal(
-            providerURL: providerURL,
-            sourceView: pill
+    func didValidateForm(values: ShippingFormValues) {
+        let orderSummary = OrderSummaryViewController(
+            countryCode: countryCode,
+            cardUuid: cardUuid,
+            shippingValues: values
         )
-        present(modal, animated: true)
+        navigationController?.pushViewController(orderSummary, animated: true)
     }
 }
 

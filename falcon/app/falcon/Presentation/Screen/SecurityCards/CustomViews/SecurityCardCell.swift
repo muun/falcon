@@ -9,7 +9,7 @@
 import UIKit
 
 final class SecurityCardCell: UICollectionViewCell {
-    private let imageView = UIImageView()
+    private let imageView = MuunImageView()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -32,7 +32,14 @@ final class SecurityCardCell: UICollectionViewCell {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(imageName: String) {
-        imageView.image = UIImage(named: imageName)
+    func configure(imageURL: String) {
+        imageView.image = nil
+        imageView.downloadImage(link: imageURL)
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        imageView.cancelDownload()
+        imageView.image = nil
     }
 }

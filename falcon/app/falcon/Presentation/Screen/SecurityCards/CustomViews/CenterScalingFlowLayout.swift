@@ -17,6 +17,13 @@ final class CenterScalingFlowLayout: UICollectionViewFlowLayout {
         static let maxAlpha: CGFloat = 1.0
     }
 
+    /// Largest item height that keeps `peek` points of the previous and next
+    /// items visible within `availableHeight`.
+    func maxItemHeight(forPeek peek: CGFloat, in availableHeight: CGFloat) -> CGFloat {
+        let nearEdgeFactor = 1 - Constants.minScale / 2
+        return (availableHeight / 2 - minimumLineSpacing - peek) / nearEdgeFactor
+    }
+
     override func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool { true }
 
     override func layoutAttributesForElements(in rect: CGRect)

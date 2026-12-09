@@ -12,6 +12,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 
 	"github.com/muun/libwallet/platform/observability/otel"
+	"github.com/muun/libwallet/platform/secret"
 )
 
 const tracerName = "github.com/muun/libwallet"
@@ -115,19 +116,28 @@ func RecordError(ctx context.Context, err error, tags ...any) Trace {
 }
 
 // RecordError attaches an error to the span as an exception event and sets the
-// span status to Error. Extra args are converted to event tags.
+// span status to Error. Extra args are converted to event tags. The error message goes through
+// secret.Scrub.
 func (t Trace) RecordError(err error, tags ...any) Trace {
 	if !t.IsValid() || err == nil {
 		return t
 	}
 
-	if len(tags) > 0 {
-		t.span.RecordError(err, trace.WithAttributes(toAttributes(tags)...))
+	attrs := toAttributes(tags)
+	message := err.Error()
+	scrubbed := secret.Scrub(message)
+	if scrubbed == message {
+		t.span.RecordError(err, trace.WithAttributes(attrs...))
 	} else {
-		t.span.RecordError(err)
+		// span.RecordError takes the message from err, so the same event is built here instead.
+		t.span.AddEvent(semconv.ExceptionEventName, trace.WithAttributes(append(
+			attrs,
+			semconv.ExceptionType(exceptionType(err)),
+			semconv.ExceptionMessage(scrubbed),
+		)...))
 	}
 
-	t.span.SetStatus(codes.Error, err.Error())
+	t.span.SetStatus(codes.Error, scrubbed)
 
 	return t
 }
@@ -148,7 +158,7 @@ func (t Trace) RecordErrorInline(err error, tags ...any) Trace {
 	t.RecordError(err, tags...)
 	t.span.SetAttributes(
 		semconv.ExceptionType(reflect.TypeOf(err).String()),
-		semconv.ExceptionMessage(err.Error()),
+		semconv.ExceptionMessage(secret.Scrub(err.Error())),
 	)
 
 	return t
@@ -197,4 +207,13 @@ func WithSpan1[T any](
 	}
 
 	return ret, err
+}
+
+// exceptionType returns err's type the way span.RecordError reports it.
+func exceptionType(err error) string {
+	errType := reflect.TypeOf(err)
+	if errType.PkgPath() == "" && errType.Name() == "" {
+		return errType.String()
+	}
+	return errType.PkgPath() + "." + errType.Name()
 }

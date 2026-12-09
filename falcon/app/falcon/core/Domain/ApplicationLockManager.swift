@@ -17,6 +17,22 @@ public class ApplicationLockManager {
         case invalid(isUnrecoverableUser: Bool)
         case valid
         case noMoreAttempts
+        // The pin or its attempts counter couldn't be read or updated, so there is no verdict
+        // and no attempt is spent.
+        case unreadable
+    }
+
+    enum Errors: Error, ClassifiedError {
+        // Reported apart from pin failures: securekv raises the same errors for both. securekv
+        // already reports the underlying failure, so callers only leave a breadcrumb.
+        case attemptsLeftUnavailable(cause: Error)
+
+        var classification: ErrorClassification {
+            switch self {
+            case .attemptsLeftUnavailable:
+                return .unexpected
+            }
+        }
     }
 
     private let secureStorage: SecureStorage
@@ -88,35 +104,42 @@ public class ApplicationLockManager {
     }
 
     public func resetNumberOfAttemptsAfterValidAuthMethod() throws {
-        try sessionRepository.store(pinAttemptsLeft: ApplicationLockManager.attempts)
+        try storeAttemptsLeft(ApplicationLockManager.attempts)
     }
 
     private func isValidForUser(pin: String) -> PinCheck {
         do {
-            let isValid = try sessionRepository.getPin() == pin
-
-            if isValid {
-
-                try resetNumberOfAttemptsAfterValidAuthMethod()
-                return .valid
-            } else {
-                let attemptsLeft = self.attemptsLeft() - 1
-
-                if attemptsLeft == 0 {
-                    wipeDataAndLogOut()
-                    return .noMoreAttempts
-                }
-
-                try sessionRepository.store(pinAttemptsLeft: attemptsLeft)
-
-                return .invalid(isUnrecoverableUser: false)
+            // Read before the pin, so no verdict is given without a counter to charge it to.
+            let attemptsLeft = try fetchAttemptsLeft()
+            if attemptsLeft == 0 {
+                // Stored right before the logout of the last failure: that logout didn't finish.
+                Logger.log(.err, "Pin attempts counter is 0: re-running an unfinished logout")
+                wipeDataAndLogOut()
+                return .noMoreAttempts
             }
 
-        } catch {
-            // If we cant check it, false it
-            Logger.log(error: error)
+            if try sessionRepository.verifyPin(pin) {
+                try resetNumberOfAttemptsAfterValidAuthMethod()
+                return .valid
+            }
 
+            if attemptsLeft == 1 {
+                // Best effort: the logout below goes ahead even if this write fails.
+                do {
+                    try storeAttemptsLeft(0)
+                } catch {
+                    Logger.log(.err, "Couldn't store the exhausted pin attempts counter")
+                }
+
+                wipeDataAndLogOut()
+                return .noMoreAttempts
+            }
+
+            try storeAttemptsLeft(attemptsLeft - 1)
             return .invalid(isUnrecoverableUser: false)
+
+        } catch {
+            return unreadable(error)
         }
     }
 
@@ -126,7 +149,7 @@ public class ApplicationLockManager {
      */
     private func isValidForUnrecoverableUser(pin: String) -> PinCheck {
         do {
-            let isValid = try sessionRepository.getPin() == pin
+            let isValid = try sessionRepository.verifyPin(pin)
 
             if isValid {
                 return .valid
@@ -134,24 +157,76 @@ public class ApplicationLockManager {
                 return .invalid(isUnrecoverableUser: true)
             }
         } catch {
-            // If we cant check it, false it
-            Logger.log(error: error)
-            return .invalid(isUnrecoverableUser: true)
+            return unreadable(error)
         }
     }
 
-    public func attemptsLeft() -> Int {
-        do {
-            return try sessionRepository.getPinAttemptsLeft()
-        } catch {
+    private func unreadable(_ error: Error) -> PinCheck {
+        let kind = (error as? MuunError)?.kind
+        if kind is Errors {
+            // Without the counter read or updated there is no verdict, whichever way the pin went.
+            Logger.log(.err, "Pin attempts counter unavailable: no verdict")
+        } else if kind as? SecureKeyValueStoreError == .notFound {
+            // A missing pin means the record vanished between hasPin() saying true and this read.
+            // hasPin() answers false from here on, so the next cold start goes to the pin setup;
+            // until then the lock stays up. Of the securekv failures, log only NotFound: the store
+            // treats it as expected and doesn't log it, while it already reported any other one.
             Logger.log(error: error)
-            return 0
+        }
+        return .unreadable
+    }
+
+    /// Nil when the counter can't be read, so callers show no hint instead of a made-up one.
+    public func attemptsLeft() -> Int? {
+        do {
+            return try fetchAttemptsLeft()
+        } catch {
+            Logger.log(.err, "Pin attempts counter unavailable")
+            return nil
+        }
+    }
+
+    /// Reads the counter, reseeding it to the maximum when it's missing or corrupt. Any other
+    /// failure, including a failed reseed, surfaces as `attemptsLeftUnavailable`.
+    func fetchAttemptsLeft() throws -> Int {
+        let attemptsLeft: Int
+        do {
+            attemptsLeft = try sessionRepository.getPinAttemptsLeft()
+        } catch let error as MuunError
+            where error.kind as? SecureKeyValueStoreError == .notFound {
+            // Expected after wipe(preservePin:), which keeps the pin and drops the counter.
+            Logger.log(.info, "Reseeding a missing pin attempts counter")
+            return try reseedAttemptsLeft()
+        } catch let error as MuunError where error.kind is SessionRepository.Errors {
+            Logger.log(error: error)
+            return try reseedAttemptsLeft()
+        } catch {
+            throw MuunError(Errors.attemptsLeftUnavailable(cause: error))
+        }
+
+        return attemptsLeft
+    }
+
+    private func reseedAttemptsLeft() throws -> Int {
+        try storeAttemptsLeft(ApplicationLockManager.attempts)
+        return ApplicationLockManager.attempts
+    }
+
+    private func storeAttemptsLeft(_ attemptsLeft: Int) throws {
+        do {
+            try sessionRepository.store(pinAttemptsLeft: attemptsLeft)
+        } catch {
+            throw MuunError(Errors.attemptsLeftUnavailable(cause: error))
         }
     }
 
     public func recoverableUserHasAttemptsAlreadySpent() -> Bool {
-        return !userRepository.isUnrecoverableUser()
-            && attemptsLeft() < ApplicationLockManager.attempts
+        // Checked first: reading the counter can reseed it, and unrecoverable users don't use it.
+        guard !userRepository.isUnrecoverableUser(), let attemptsLeft = attemptsLeft() else {
+            return false
+        }
+
+        return attemptsLeft < ApplicationLockManager.attempts
     }
 
     public func getBiometricIdStatus() -> Bool? {
@@ -163,13 +238,14 @@ public class ApplicationLockManager {
     }
 
     public func set(pin: String) {
+        // Saved first, so the keypad matches the chosen pin even if a store below throws.
+        sessionRepository.store(pinLength: pin.count)
+
         do {
             try sessionRepository.store(pin: pin)
-            try sessionRepository.store(pinAttemptsLeft: ApplicationLockManager.attempts)
-
-            sessionRepository.store(pinLength: pin.count)
+            try storeAttemptsLeft(ApplicationLockManager.attempts)
         } catch {
-            Logger.log(error: error)
+            Logger.log(.err, "Couldn't store the pin or its attempts counter")
         }
     }
 
@@ -185,7 +261,6 @@ public class ApplicationLockManager {
         // This should only happens if the user is logged in and doesnt have a pin code
         let isLoggedIn = userRepository.getUser() != nil
         var hasPin: Bool = false
-        // swiftlint:disable force_error_handling
         do {
             hasPin = try sessionRepository.hasPin()
         } catch {

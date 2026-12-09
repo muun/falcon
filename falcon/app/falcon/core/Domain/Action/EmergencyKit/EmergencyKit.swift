@@ -6,7 +6,7 @@
 //  Copyright © 2020 muun. All rights reserved.
 //
 
-import Libwallet
+import Foundation
 
 class EmergencyKit: Resolver {
 
@@ -16,38 +16,12 @@ class EmergencyKit: Resolver {
     static let emergencyKitName = "emergency_kit.pdf"
     private static let walletService: WalletService = resolve()
 
-    static func generate(data: EmergencyKitData, usingGoImplementation: Bool) -> EmergencyKit {
-        let input = LibwalletEKInput()
-        input.firstEncryptedKey = data.userKey
-        input.firstFingerprint = data.userFingerprint
-        input.secondEncryptedKey = data.muunKey
-        input.secondFingerprint = data.muunFingerprint
-        input.rcChecksum = data.rcChecksum
+    static func generate(data: EmergencyKitData) throws -> EmergencyKit {
+        let url = getEmergencyKitTempPath()
+        let timeTracker: TimeTracker = EmergencyKit.resolve()
+        let trace = timeTracker.start(.ekNewPdfGeneration)
 
-        if usingGoImplementation {
-            return generatePDF(input)
-        } else {
-            return generateKitWithHTML(input)
-        }
-    }
-
-    private static func generatePDF(_ input: LibwalletEKInput) -> EmergencyKit {
-        do {
-            let url = getEmergencyKitTempPath()
-
-            // Convert LibwalletEKInput to EmergencyKitData for gRPC call
-            let data = EmergencyKitData(
-                userKey: input.firstEncryptedKey,
-                userFingerprint: input.firstFingerprint,
-                muunKey: input.secondEncryptedKey,
-                muunFingerprint: input.secondFingerprint,
-                rcChecksum: input.rcChecksum
-            )
-
-            let timeTracker: TimeTracker = EmergencyKit.resolve()
-            let trace = timeTracker.start(.ekNewPdfGeneration)
-            defer { trace.finish() }
-
+        return try trace.toMeasure {
             let result = try walletService.generateEmergencyKitPDF(
                 data: data,
                 outputPath: url.absoluteString,
@@ -60,9 +34,6 @@ class EmergencyKit: Resolver {
                 verificationCode: result.verificationCode,
                 version: Int(result.version)
             )
-        } catch {
-            Logger.log(error: error) // find this error using the filename.
-            return generateKitWithHTML(input)
         }
     }
 
@@ -81,46 +52,12 @@ class EmergencyKit: Resolver {
             (.createAndSaveOnDisk, p.createAndSaveOnDiskMs),
             (.totalHeapAllocated, p.totalHeapAllocatedBytes),
             (.totalObjectsAllocated, p.totalObjectsAllocated),
-            (.embedMetadata, p.embedMetadataMs),
             (.totalInsideGo, p.totalInsideGoMs),
             (.kitSizeBytes, p.kitSizeBytes),
-            (.drawIcons, p.drawIconsMs),
+            (.drawIcons, p.drawIconsMs)
         ]
         for (child, value) in children {
             trace.addChild(child.rawValue, value: value)
-        }
-    }
-
-    private static func generateKitWithHTML(_ input: LibwalletEKInput) -> EmergencyKit {
-        let timeTracker: TimeTracker = EmergencyKit.resolve()
-        let trace = timeTracker.start(.ekLegacyPdfGeneration)
-        do {
-            let out = try doWithError({ error in
-                LibwalletGenerateEmergencyKitHTML(input, NSLocale.current.languageCode, error)
-            })
-
-            let srcUrl = PDFGenerator.getURL(
-                html: out.html,
-                fileName: "emergency_kit_no_metadata.pdf"
-            )
-
-            let destUrl = getEmergencyKitTempPath()
-
-            _ = try doWithError({ error in
-                LibwalletAddEmergencyKitMetadata(out.metadata, srcUrl.path, destUrl.path, error)
-            })
-
-            try FileManager.default.removeItem(at: srcUrl)
-
-            let kit = EmergencyKit(
-                url: destUrl,
-                verificationCode: out.verificationCode,
-                version: out.version
-            )
-            trace.finish()
-            return kit
-        } catch {
-            Logger.fatal(error: error)
         }
     }
 

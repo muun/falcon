@@ -3,75 +3,44 @@ import Libwallet
 
 class LibwalletLogHelper: NSObject, App_provided_dataAppLogSinkProtocol {
 
-    func getDefaultLogLevel() -> Int {
-        // This is passed to go code. The magic numbers match the levels in the slog package.
-        #if DEBUG || DOGFOOD
-        return -4 // slog.LevelDebug
+    // The levels of Go's slog package.
+    private enum Constants {
+        static let slogDebug = -4
+        static let slogInfo = 0
+        static let slogWarn = 4
+    }
+
+    func getMinLogLevel() -> Int {
+        // This is passed to go code.
+        #if DEBUG
+        return Constants.slogDebug
         #else
-        return 0 // slog.LevelInfo
+        // Logger.logExplicit keeps only warnings and errors outside DEBUG builds.
+        return Constants.slogWarn
         #endif
     }
 
-    func write(_ msgData: Data?, n: UnsafeMutablePointer<Int>?) throws {
-        n?.pointee = msgData?.count ?? 0
-        guard let msg = msgData else {
-            return
-        }
-        // swiftlint:disable force_error_handling
-        let json = try? JSONSerialization.jsonObject(with: msg, options: []) as? [String: Any]
-
-        let level = logLevel(fromGo: json?["level"] as? String)
-        let message = json?["msg"] as? String
-        let source = json?["source"] as? [String: Any]
-
-        let filename = source?["file"] as? String
-        let line = source?["line"] as? UInt
-        let function = source?["function"] as? String
-
-        let extraData = extractExtraData(from: json)
-
+    func log(_ level: Int, message: String?, file: String?, line: Int, function: String?) throws {
         Logger.logExplicit(
-            level: level,
-            message: format(message: message, extras: extraData),
-            filename: filename ?? "<libwallet>",
-            line: line ?? 0,
+            level: logLevel(fromGo: level),
+            message: message ?? "",
+            filename: file ?? "<libwallet>",
+            line: UInt(clamping: line),
             funcName: function ?? "<unknown>"
         )
     }
 
-    private func logLevel(fromGo level: String?) -> LogLevel {
-        if level == "DEBUG" {
+    private func logLevel(fromGo level: Int) -> LogLevel {
+        switch level {
+        case Constants.slogDebug:
             return LogLevel.debug
-        } else if level == "INFO" {
+        case Constants.slogInfo:
             return LogLevel.info
-        } else if level == "WARN" {
+        case Constants.slogWarn:
             return LogLevel.warn
-        } else {
+        default:
             // When in doubt, call it an error.
             return LogLevel.err
         }
-    }
-
-    private func extractExtraData(from json: [String: Any]?) -> String? {
-        // Return all of the non-default top level attributes from the json log as a string.
-        let knownKeys: Set = ["time", "level", "msg", "source"]
-
-        return json?
-            .filter({ (key: String, _: Any) in
-                return !knownKeys.contains(key)
-            })
-            .map({ (key: String, value: Any) in
-                return "\(key)=\(value)"
-            })
-            .joined(separator: ", ")
-    }
-
-    private func format(message: String?, extras: String?) -> String {
-        let baseMessage = message ?? "[MISSING MESSAGE]"
-        guard let extras = extras, !extras.isEmpty else {
-            return baseMessage
-        }
-
-        return "\(baseMessage) \(extras)"
     }
 }

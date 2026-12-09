@@ -2,37 +2,33 @@
 
 # Do it only for debug configurations
 if [ "${CONFIGURATION}" != "Debug" ]; then
-    return 
+    exit 0
 fi
 
-# Search for all Config.swift files in the project directory
-CONFIG_FILES=$(find "../" -name "Environment.swift")
-
-# Check if any CONFIG_FILE was found
-if [ -z "$CONFIG_FILES" ]; then
-  echo "No Environment.swift files found!"
-  exit 1
-fi
+registered_checkout_ip() {
+  local root
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || return
+  head -n 1 "$root/.muun-stack-address" 2>/dev/null
+}
 
 # Determine the IP address based on the target device
 if [ "${PLATFORM_NAME}" == "iphonesimulator" ]; then
-  IP_ADDRESS="localhost"
+  IP_ADDRESS=$(registered_checkout_ip)
+  if [ -z "$IP_ADDRESS" ] || [ "$IP_ADDRESS" == "127.0.0.1" ]; then
+    IP_ADDRESS="localhost"
+  fi
 else
   IP_ADDRESS=$(ipconfig getifaddr en0)
 fi
 
-# Loop through each found Config.swift file and update it
-for CONFIG_FILE in $CONFIG_FILES; do
-  # Update the return value of getLocalhostByIp to the new IP address
-  awk -v ip="$IP_ADDRESS" '
-  /public static func getLocalhostByIp/ {
-    func_start = 1
-  }
-  func_start && /return/ {
-    sub(/return ".*"/, "return \"" ip "\"")
-    func_start = 0
-  }
-  { print }
-  ' "$CONFIG_FILE" > tmp && mv tmp "$CONFIG_FILE"
-  echo "Updated $CONFIG_FILE with IP address: $IP_ADDRESS"
-done
+RESOURCES_DIR="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+HOST_FILE="$RESOURCES_DIR/muun-local-host.txt"
+
+if [ "$(cat "$HOST_FILE" 2>/dev/null)" == "$IP_ADDRESS" ]; then
+  echo "Kept IP address $IP_ADDRESS in $HOST_FILE"
+  exit 0
+fi
+
+mkdir -p "$RESOURCES_DIR" || exit 1
+echo "$IP_ADDRESS" > "$HOST_FILE" || exit 1
+echo "Wrote IP address $IP_ADDRESS to $HOST_FILE"

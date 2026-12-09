@@ -56,7 +56,7 @@ public class IncomingSwap {
         let result = try toLibwallet().fulfill(
             data.toLibwallet(),
             userKey: userKey.key,
-            muunKey: muunKey.key,
+            cosignerKey: muunKey.key,
             net: Environment.current.network
         )
 

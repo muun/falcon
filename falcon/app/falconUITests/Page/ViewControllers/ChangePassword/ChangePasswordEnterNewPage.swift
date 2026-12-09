@@ -20,10 +20,11 @@ final class ChangePasswordEnterNewPage: UIElementPage<UIElements.Pages.ChangePas
     }
 
     func enterNew(_ password: String) -> FeedbackPage {
-        assert(!agreeChangePasswordCheck.exists())
+        // exists() waits its whole timeout for an element that isn't there.
+        assert(!agreeChangePasswordCheck.element.exists)
 
         firstTextInput.type(text: password)
-        assert(!agreeChangePasswordCheck.exists())
+        assert(!agreeChangePasswordCheck.element.waitToExist(timeout: 1))
 
         secondTextInput.type(text: password)
         assert(agreeChangePasswordCheck.exists())

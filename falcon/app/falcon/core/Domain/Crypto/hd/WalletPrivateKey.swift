@@ -57,7 +57,7 @@ extension WalletPrivateKey {
     }
 
     public func toBase58() -> String {
-        return key.string()
+        return key.base58()
     }
 
     static func fromBase58(_ str: String, on path: String) -> WalletPrivateKey {

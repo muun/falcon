@@ -7,7 +7,9 @@ build_dir="$repo_root/libwallet/.build"
 
 falcon_root="$repo_root/falcon/app"
 
-this_file_sha=$(shasum "$0")
+this_file_sha=$(shasum < "$0")
+# It installs the gobind the bind runs, so a change to it needs a rebuild too.
+bootstrap_gomobile_sha=$(shasum < "$repo_root/tools/bootstrap-gomobile.sh")
 
 # Build patched version of go to prevent alignment errors
 if [[ -x "$repo_root/tools/patch-go.sh" ]]; then
@@ -26,12 +28,19 @@ rm -rf "$build_dir"/ios/iossimulator/src-arm64* 2>/dev/null || echo $no_cache_fo
 
 
 calc_shasum() {
-    go_files=$(find "$1" -xdev -type f -name "*.go" -print \
-            | grep -v "_test.go$" | grep -v "/build/" \
-            | grep -v ".build/" | sort -z)
-    librs_files=$(find "$1/librs" -type f | grep -v "/target" | grep -v "\./\." | grep -v ".bin$" | sort -z)
-    shaeach=$(for file in $go_files $librs_files; do shasum "$file"; done)
-    echo "$shaeach "$this_file_sha" $(shasum $(which go)) $(shasum "$1/go.mod")" | shasum | awk \{'print $1'\}
+    # Every file the bind can read: Go sources, go.mod, go.sum, cgo C sources, embedded assets
+    # and librs. Tests, hidden files, build outputs and anything else git ignores are left out,
+    # and so are tracked files deleted from the working tree. The trailing slash is dropped because
+    # git ls-files matches nothing under a directory pathspec ending in / once there are exclusions.
+    shaeach=$(git ls-files -z --cached --others --exclude-standard --deduplicate -- "${1%/}" \
+            ':!*_test.go' ':!*/testdata/*' ':!*.bin' \
+            ':!*/.*' ':!*/build/*' ':!*/librs/target/*' \
+            | while IFS= read -r -d '' file; do
+                if [[ -f "$file" ]]; then
+                    printf '%s\0' "$file"
+                fi
+            done | LC_ALL=C sort -z | xargs -0 shasum)
+    echo "$shaeach "$this_file_sha" "$bootstrap_gomobile_sha" $(shasum $(which go))" | shasum | awk \{'print $1'\}
 }
 
 if ! which gobind > /dev/null; then
@@ -73,7 +82,7 @@ cd libwallet/
 mkdir -p "$build_dir/ios"
 mkdir -p "$build_dir/pkg"
 
-GOCACHE="$build_dir/ios"
+GOCACHE="${GOCACHE:-$build_dir/ios}"
 
 # Gomobile crashes if these files exist already
 rm -r "$build_dir"/ios/ios/iphoneos/*.framework 2>/dev/null || true
@@ -90,7 +99,7 @@ CGO_LDFLAGS="-lresolv" \
     go run golang.org/x/mobile/cmd/gomobile bind \
     -target=ios,iossimulator -o "$libwallet" \
     -iosversion="15.0" \
-    . ./newop ./app_provided_data ./libwallet_init
+    ./legacy ./legacy/newop ./app_provided_data ./libwallet_init
 
 st=$?
 

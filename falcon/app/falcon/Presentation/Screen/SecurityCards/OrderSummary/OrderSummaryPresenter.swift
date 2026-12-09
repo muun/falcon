@@ -18,10 +18,18 @@ protocol OrderSummaryPresenterDelegate: BasePresenterDelegate {
 
 final class OrderSummaryPresenter<Delegate: OrderSummaryPresenterDelegate>: BasePresenter<Delegate> {
 
-    let provider: SecurityCardProvider
-    private let shippingValues: ShippingFormValues
-    private let priceCurrencyToggle: CardPriceCurrencyToggle
+    struct State {
+        let countryCode: String
+        let cardUuid: String
+        let shippingValues: ShippingFormValues
+    }
+
+    private let fetchDetailAction: FetchSecurityCardDetailAction = resolve()
+    private let state: State
     private var selectedDeliverySpeed: DeliveryOption.Speed
+    private var detail: SecurityCardDetail?
+    /// Created once the detail arrives: the price currency is only known after the fetch.
+    private var priceCurrencyToggle: CardPriceCurrencyToggle?
 
     // TODO: derive options (and surcharges) from provider + country.
     private let deliveryOptions: [DeliveryOption] = [
@@ -29,21 +37,31 @@ final class OrderSummaryPresenter<Delegate: OrderSummaryPresenterDelegate>: Base
         DeliveryOption(speed: .express, surcharge: 15)
     ]
 
-    init(
-        delegate: Delegate,
-        provider: SecurityCardProvider,
-        shippingValues: ShippingFormValues
-    ) {
-        self.provider = provider
-        self.shippingValues = shippingValues
-        self.priceCurrencyToggle = CardPriceCurrencyToggle(currencyCode: provider.currencyCode)
+    init(delegate: Delegate, state: State) {
+        self.state = state
         self.selectedDeliverySpeed = deliveryOptions.first?.speed ?? .standard
         super.init(delegate: delegate)
     }
 
-    /// Static screen: build the view model once, on `viewDidLoad`.
     func load() {
-        delegate.onLoad(buildViewModel())
+        // FIXME: reuses the card detail endpoint; order summary should get its
+        // own dedicated libwallet endpoint (agreed: one endpoint per screen).
+        fetchDetailAction.run(
+            countryCode: state.countryCode,
+            cardUuid: state.cardUuid
+        ) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let detail):
+                self.detail = detail
+                self.priceCurrencyToggle = CardPriceCurrencyToggle(
+                    currencyCode: detail.provider.cardPrice.currencyCode
+                )
+                self.delegate.onLoad(self.buildViewModel())
+            case .failure(let error):
+                self.handleError(error)
+            }
+        }
     }
 
     func didChangeDeliverySpeed(_ speed: DeliveryOption.Speed) {
@@ -52,46 +70,72 @@ final class OrderSummaryPresenter<Delegate: OrderSummaryPresenterDelegate>: Base
     }
 
     func didTapCurrencyToggle() {
-        guard priceCurrencyToggle.toggle() else { return }
+        guard priceCurrencyToggle?.toggle() == true else { return }
         delegate.onChange(selectedSpeed: selectedDeliverySpeed, breakdown: buildBreakdown())
     }
 
-    var providerURL: URL? { provider.siteUrl }
+    var providerName: String {
+        detail?.provider.name ?? ""
+    }
+
+    var countryCode: String {
+        state.countryCode
+    }
+
+    var cardUuid: String {
+        state.cardUuid
+    }
+
+    var currencyCode: String {
+        detail?.provider.cardPrice.currencyCode ?? ""
+    }
 
     // MARK: - Private
+
+    private var providerURL: URL? {
+        detail?.provider.siteURL
+    }
+
+    private var cardPriceAmount: Decimal {
+        detail?.provider.cardPrice.amount ?? 0
+    }
+
+    private var providerColor: UIColor {
+        guard let detail = detail else { return .clear }
+        return UIColor(rgbHex: detail.provider.lightTheme.primaryColorHex)
+    }
 
     private func buildViewModel() -> OrderSummaryViewModel {
         return OrderSummaryViewModel(
             providerColor: providerColor,
-            providerUrl: provider.siteUrl,
-            securityCardImageName: provider.cards.first?.imageName ?? "",
-            shippingDetails: buildShippingDetails(),
+            providerUrl: providerURL,
+            providerName: providerName,
+            securityCardImageURL: detail?.card.imageURL ?? "",
+            shipTo: buildShipTo(),
             breakdown: buildBreakdown(),
             options: buildOptions()
         )
     }
 
-    private var providerColor: UIColor {
-        UIColor(hex: provider.colorHex)
+    /// Mirrors the prototype: name, address, "1000 Bruxelles, Belgium" and email, one per
+    /// line — no state, and the country without its flag (`shippingValues.country` is
+    /// "🇧🇪 Belgium").
+    private func buildShipTo() -> String {
+        let values = state.shippingValues
+        return [
+            values.fullName,
+            values.shippingAddress,
+            "\(values.zipCode) \(values.city), \(countryName(from: values))",
+            values.email
+        ].joined(separator: "\n")
     }
 
-    private func buildShippingDetails() -> OrderSummaryViewModel.ShippingDetailsViewModel {
-        return OrderSummaryViewModel.ShippingDetailsViewModel(
-            name: shippingValues.fullName,
-            email: shippingValues.email,
-            address: formattedAddress(from: shippingValues)
-        )
-    }
-
-    /// Mirrors the prototype: "Mont des Arts 1, 1000 Bruxelles, Belgium" — no state,
-    /// and the country without its flag (`shippingValues.country` is "🇧🇪 Belgium").
-    private func formattedAddress(from values: ShippingFormValues) -> String {
+    private func countryName(from values: ShippingFormValues) -> String {
         let country = values.country
             .split(separator: " ")
             .dropFirst()
             .joined(separator: " ")
-        let countryName = country.isEmpty ? values.country : country
-        return "\(values.shippingAddress), \(values.zipCode) \(values.city), \(countryName)"
+        return country.isEmpty ? values.country : country
     }
 
     // MARK: - Delivery options
@@ -101,15 +145,16 @@ final class OrderSummaryPresenter<Delegate: OrderSummaryPresenterDelegate>: Base
             DeliveryMethodOptionViewModel(
                 speed: option.speed,
                 surcharge: option.surcharge,
-                currencyCode: provider.currencyCode,
+                currencyCode: currencyCode,
                 isSelected: option.speed == selectedDeliverySpeed,
+                isPickable: deliveryOptions.count > 1,
                 providerColor: providerColor
             )
         }
     }
 
     var orderTotal: Decimal {
-        Decimal(provider.price) + selectedSurcharge
+        cardPriceAmount + selectedSurcharge
     }
 
     private var selectedSurcharge: Decimal {
@@ -119,14 +164,23 @@ final class OrderSummaryPresenter<Delegate: OrderSummaryPresenterDelegate>: Base
 
     // MARK: - Breakdown
 
-    // TODO: replace mocked amounts with real calculations from provider pricing.
+    // TODO: replace mocked shipping/taxes with real calculations from provider pricing.
     private func buildBreakdown() -> OrderSummaryViewModel.BreakdownViewModel {
-        let price = Decimal(provider.price)
+        let price = cardPriceAmount
         let shippingAndTaxes = selectedSurcharge // taxes are 0 while mocked
         return OrderSummaryViewModel.BreakdownViewModel(
-            price: priceCurrencyToggle.format(price),
-            shippingAndTaxes: priceCurrencyToggle.format(shippingAndTaxes),
-            total: priceCurrencyToggle.format(price + shippingAndTaxes)
+            price: format(price),
+            shippingAndTaxes: format(shippingAndTaxes),
+            total: format(price + shippingAndTaxes),
+            currencyCode: displayCurrencyCode
         )
+    }
+
+    private var displayCurrencyCode: String {
+        priceCurrencyToggle?.displayCode ?? currencyCode
+    }
+
+    private func format(_ amount: Decimal) -> String {
+        priceCurrencyToggle?.format(amount) ?? ""
     }
 }

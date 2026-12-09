@@ -6,9 +6,11 @@
 //  Copyright © 2026 muun. All rights reserved.
 //
 
+// Each NFC flow gets its own text. Pairing only has a debug screen today,
+// so it shares the challenge's text until it gets a screen of its own.
 enum SecurityCardNfcFlow {
-    case pairing
     case challenge
+    case pairing
 }
 
 struct SecurityCardTextProvider: NfcTextProvider {
@@ -16,11 +18,22 @@ struct SecurityCardTextProvider: NfcTextProvider {
 
     var startMessage: String {
         switch flow {
-        // Use the same text for pair and challenge, change later with final implementation
-        case .pairing, .challenge:
+        case .challenge, .pairing:
             // Localize this text whith final version
             return "Hold your Security Card near the top of the iPhone (by the camera)."
         }
+    }
+
+    /// Shown while libwallet requests a new pairing challenge with the card already near.
+    var refreshingPairingChallenge: String {
+        // Localize this text with final version
+        "Getting a new pairing challenge. Keep holding your card near the iPhone."
+    }
+
+    /// Shown next to the success checkmark as the sheet closes, once the card signed.
+    var challengeSigned: String {
+        // Localize this text with final version
+        "Card signed. You can move it away from the iPhone."
     }
 
     var multipleTagsFound: String {

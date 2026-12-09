@@ -39,6 +39,15 @@ extension AppDelegate {
         _window = UIWindow(frame: UIScreen.main.bounds)
         _window!.backgroundColor = Asset.Colors.background.color
 
+        #if DEBUG
+        if let vc = DebugScreenLauncher.requestedViewController() {
+            navController.setViewControllers([vc], animated: false)
+            _window!.rootViewController = navController
+            _window!.makeKeyAndVisible()
+            return
+        }
+        #endif
+
         var initialVC: UIViewController?
 
         if sessionActions.isLoggedIn() {
@@ -176,6 +185,8 @@ extension AppDelegate {
         LibwalletStorageHelper.cleanupSocket()
 
         let libwalletConfig = App_provided_dataConfig()
+        libwalletConfig.platform = App_provided_dataIOS
+        libwalletConfig.osVersion = processInfoProvider.getOsVersion()
         libwalletConfig.dataDir = Environment.current.libwalletDataDirectory.path
         libwalletConfig.socketPath = Environment.current.libwalletSocketFile.path
         libwalletConfig.featureStatusProvider = featureFlagsSelector
@@ -184,8 +195,13 @@ extension AppDelegate {
         let libwalletNfcBridge = LibwalletNfcBridge(nfcSession: nfcSession)
         libwalletConfig.nfcBridge = libwalletNfcBridge
         libwalletConfig.keyProvider = keyProvider
-        libwalletConfig.secureKeyValueStorage = libwalletSecureKeyValueStorage
+        libwalletConfig.secureKeyValueStore = secureKeyValueStoreBridge
+        libwalletConfig.sessionProvider = sessionProvider
+        libwalletConfig.periodicActionsBridge = periodicActionsBridge
+        libwalletConfig.iosBackgroundActionsBridge = backgroundActionsScheduler
         libwalletConfig.network = Environment.current.network.name()
+        libwalletConfig.honeycombAPIKey = Environment.honeycombApiKey
+        libwalletConfig.honeycombDataset = Environment.honeycombDataset
 
         Libwallet_initInit(libwalletConfig)
     }
@@ -223,3 +239,37 @@ extension AppDelegate {
     }
 
 }
+
+#if DEBUG
+/// DEBUG-only: boot the app straight into a single registered screen, bypassing
+/// login. Triggered by a `debugScreen=<ClassName>` launch argument. Screens render
+/// from sample data in their presenter, with no real session.
+enum DebugScreenLauncher {
+
+    /// One factory per launchable screen, taking the named view state to render.
+    private static let screens: [String: (String) -> UIViewController] = [:]
+
+    /// True when the app was booted directly into a single screen via `debugScreen=`.
+    static var isActive: Bool {
+        launchArgumentValue("debugScreen") != nil
+    }
+
+    static func requestedViewController() -> UIViewController? {
+        guard let name = launchArgumentValue("debugScreen") else { return nil }
+        guard let make = screens[name] else {
+            Logger.log(.warn, "debugScreen=\(name) is not registered in DebugScreenLauncher")
+            return nil
+        }
+
+        let stateName = launchArgumentValue("debugScreenState") ?? "canonical"
+        return make(stateName)
+    }
+
+    private static func launchArgumentValue(_ key: String) -> String? {
+        let prefix = "\(key)="
+        return ProcessInfo().arguments
+            .first { $0.hasPrefix(prefix) }
+            .map { String($0.dropFirst(prefix.count)) }
+    }
+}
+#endif

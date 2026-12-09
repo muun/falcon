@@ -12,8 +12,6 @@ final class BuyDetailsViewController: MUViewController {
 
     private enum Constants {
         static let haloHeightPadding = MuunTheme.Legacy.s40
-        static let ctaButtonHeight: CGFloat = 50
-        static let ctaButtonCornerRadius: CGFloat = 8
         static let ctaButtonImagePadding = MuunTheme.Legacy.s6
     }
 
@@ -28,11 +26,11 @@ final class BuyDetailsViewController: MUViewController {
     private lazy var presenter = instancePresenter(
         BuyDetailsPresenter.init,
         delegate: self,
-        state: .init(provider: provider, card: card)
+        state: .init(countryCode: countryCode, cardUuid: cardUuid)
     )
 
-    private let provider: SecurityCardProvider
-    private let card: SecurityCard
+    private let countryCode: String
+    private let cardUuid: String
     private let initialCardFrame: CGRect?
     private let initialPriceFooterSnapshot: UIView?
     private let initialPriceFooterFrame: CGRect
@@ -41,13 +39,12 @@ final class BuyDetailsViewController: MUViewController {
     private let contentView = UIView()
     private let haloView = SecurityCardGradientHaloView()
     private let descriptionLabel = UILabel()
-    private let cardImageView = UIImageView()
+    private let cardImageView = MuunImageView()
     private lazy var productListView = SecurityCardProductListView(delegate: self)
     private lazy var fullPriceView = SecurityCardFullPriceView(delegate: self)
     private let ctaButton = UIButton(type: .system)
     private let topFadeMask = ScrollViewTopFadeMask()
 
-    private var cardImageHeightConstraint: NSLayoutConstraint?
     private var contentMinHeightConstraint: NSLayoutConstraint!
     private var hasAnimatedEntry = false
 
@@ -56,14 +53,14 @@ final class BuyDetailsViewController: MUViewController {
     }
 
     init(
-        provider: SecurityCardProvider,
-        card: SecurityCard,
+        countryCode: String,
+        cardUuid: String,
         initialCardFrame: CGRect? = nil,
         initialPriceFooterSnapshot: UIView? = nil,
         initialPriceFooterFrame: CGRect = .zero
     ) {
-        self.provider = provider
-        self.card = card
+        self.countryCode = countryCode
+        self.cardUuid = cardUuid
         self.initialCardFrame = initialCardFrame
         self.initialPriceFooterSnapshot = initialPriceFooterSnapshot
         self.initialPriceFooterFrame = initialPriceFooterFrame
@@ -208,6 +205,7 @@ final class BuyDetailsViewController: MUViewController {
     private func setupScrollView() {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.delegate = self
+        scrollView.showsVerticalScrollIndicator = false
         // Lets short content pull the collapsed large title back open.
         scrollView.alwaysBounceVertical = true
         view.addSubview(scrollView)
@@ -302,24 +300,12 @@ final class BuyDetailsViewController: MUViewController {
             cardImageView.trailingAnchor.constraint(
                 equalTo: contentView.trailingAnchor,
                 constant: -MuunTheme.Spacing.xl
+            ),
+            cardImageView.heightAnchor.constraint(
+                equalTo: cardImageView.widthAnchor,
+                multiplier: SecurityCardLayout.heightToWidthRatio
             )
         ])
-    }
-
-    /// Constrains the imageView height to the image's own aspect ratio, so
-    /// .scaleAspectFit leaves no empty top/bottom margins. Called whenever
-    /// the image is (re)set in update(viewModel:).
-    private func applyCardImageAspect() {
-        guard let aspect = cardImageView.image.map({ $0.size.width / $0.size.height }) else {
-            return
-        }
-        cardImageHeightConstraint?.isActive = false
-        let constraint = cardImageView.heightAnchor.constraint(
-            equalTo: cardImageView.widthAnchor,
-            multiplier: 1.0 / aspect
-        )
-        constraint.isActive = true
-        cardImageHeightConstraint = constraint
     }
 
     private func setupProductList() {
@@ -372,18 +358,9 @@ final class BuyDetailsViewController: MUViewController {
     }
 
     private func setupCTAButton() {
-        var config = UIButton.Configuration.filled()
+        var config = SecurityCardsCTA.configuration(style: .primary)
         config.image = UIImage(systemName: "globe")
         config.imagePadding = Constants.ctaButtonImagePadding
-        config.baseForegroundColor = .white
-        config.cornerStyle = .fixed
-        config.background.cornerRadius = Constants.ctaButtonCornerRadius
-        config
-            .titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
-            var outgoing = incoming
-            outgoing.font = Constant.Fonts.system(size: .desc, weight: .semibold)
-            return outgoing
-        }
         ctaButton.configuration = config
         ctaButton.translatesAutoresizingMaskIntoConstraints = false
         ctaButton.addTarget(self, action: #selector(didTapCTA), for: .touchUpInside)
@@ -403,7 +380,7 @@ final class BuyDetailsViewController: MUViewController {
                 constant: -MuunTheme.Spacing.xl
             ),
             ctaButton.heightAnchor.constraint(
-                equalToConstant: Constants.ctaButtonHeight
+                equalToConstant: SecurityCardsCTA.height
             ),
             ctaButton.bottomAnchor.constraint(
                 equalTo: contentView.bottomAnchor,
@@ -416,7 +393,7 @@ final class BuyDetailsViewController: MUViewController {
 
     @objc
     private func didTapCTA() {
-        let vc = ShippingViewController(provider: provider)
+        let vc = ShippingViewController(countryCode: countryCode, cardUuid: cardUuid)
         navigationController?.pushViewController(vc, animated: true)
     }
 }
@@ -425,7 +402,7 @@ final class BuyDetailsViewController: MUViewController {
 
 extension BuyDetailsViewController: SecurityCardProductListViewDelegate {
     func didTapSeeFullSpecs() {
-        let vc = SecurityCardFullSpecsViewController(provider: provider, card: card)
+        let vc = SecurityCardFullSpecsViewController(countryCode: countryCode, cardUuid: cardUuid)
         navigationController?.pushViewController(vc, animated: true)
     }
 }
@@ -450,8 +427,7 @@ extension BuyDetailsViewController: BuyDetailsPresenterDelegate {
         )
         title = viewModel.title
         descriptionLabel.text = viewModel.description
-        cardImageView.image = UIImage(named: viewModel.imageName)
-        applyCardImageAspect()
+        cardImageView.downloadImage(link: viewModel.imageURL)
         productListView.configure(
             material: viewModel.material,
             shipsFrom: viewModel.shipsFrom,

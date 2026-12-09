@@ -3,21 +3,24 @@ package tracing
 import (
 	"encoding/hex"
 	"fmt"
+	"log/slog"
 	"math"
 	"strconv"
 
 	"go.opentelemetry.io/otel/attribute"
 
 	"github.com/muun/libwallet/platform/preconditions"
+	"github.com/muun/libwallet/platform/secret"
 )
 
-// toAttribute converts a key/value into an OTel attribute.KeyValue.
+// toAttribute converts a key/value into an OTel attribute.KeyValue. Text values go through
+// secret.Scrub.
 func toAttribute(key string, value any) attribute.KeyValue {
 	switch v := value.(type) {
 	case nil:
 		return attribute.String(key, "<null>")
 	case string:
-		return attribute.String(key, v)
+		return attribute.String(key, secret.Scrub(v))
 	case bool:
 		return attribute.Bool(key, v)
 	case int:
@@ -52,16 +55,21 @@ func toAttribute(key string, value any) attribute.KeyValue {
 		return attribute.Float64(key, v)
 	case []byte:
 		return attribute.String(key, "\\x"+hex.EncodeToString(v))
+	// MUST come before fmt.Stringer. Secret-bearing types redact through LogValue while their
+	// String may still return the secret; checking String first exports it in span attributes.
+	case slog.LogValuer:
+		return toAttribute(key, slog.AnyValue(v).Resolve().Any())
 	case fmt.Stringer:
-		return attribute.String(key, v.String())
+		return attribute.String(key, secret.Scrub(v.String()))
 	case error:
-		return attribute.String(key, v.Error())
+		return attribute.String(key, secret.Scrub(v.Error()))
 	default:
-		return attribute.String(key, fmt.Sprintf("%v", v))
+		return attribute.String(key, secret.Scrub(fmt.Sprintf("%v", v)))
 	}
 }
 
-// toAttributes converts a variadic key/value list to OTel attributes.
+// toAttributes converts a variadic key/value list to OTel attributes. Text values go through
+// secret.Scrub.
 func toAttributes(args []any) []attribute.KeyValue {
 	attrs := make([]attribute.KeyValue, 0, len(args)/2+1)
 
@@ -73,6 +81,16 @@ func toAttributes(args []any) []attribute.KeyValue {
 			args = args[2:]
 
 		case attribute.KeyValue:
+			switch item.Value.Type() {
+			case attribute.STRING:
+				item = attribute.String(string(item.Key), secret.Scrub(item.Value.AsString()))
+			case attribute.STRINGSLICE:
+				values := item.Value.AsStringSlice()
+				for i, value := range values {
+					values[i] = secret.Scrub(value)
+				}
+				item = attribute.StringSlice(string(item.Key), values)
+			}
 			attrs = append(attrs, item)
 			args = args[1:]
 

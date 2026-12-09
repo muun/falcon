@@ -25,7 +25,7 @@ final class SignInWithRCPage: UIElementPage<UIElements.Pages.SignInWithRCPage> {
 
         XCTAssert(
             Page.app.staticTexts[L10n.SignInWithRCView.s4]
-                .waitForExistence(timeout: 1),
+                .waitToExist(timeout: 1),
             "Error label should be displayed on invalid signature"
         )
     }
@@ -35,7 +35,7 @@ final class SignInWithRCPage: UIElementPage<UIElements.Pages.SignInWithRCPage> {
         recoveryView.set(code: oldRecoveryCode)
         continueButton.mainButtonTap()
 
-        _ = errorLabel.waitForExistence(timeout: 1)
+        _ = errorLabel.waitToExist(timeout: 1)
         XCTAssert(
             errorLabel.label.contains(L10n.SignInWithRCView.s6),
             "Old Recovery Code version error should be displayed on the screen"

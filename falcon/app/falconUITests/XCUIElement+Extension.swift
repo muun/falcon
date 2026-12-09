@@ -22,4 +22,16 @@ extension XCUIElement {
     var focused: Bool {
         return (self.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
     }
+
+    /// waitForExistence checks once a second, even when the element is already there.
+    func waitToExist(timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !exists {
+            if Date() >= deadline {
+                return false
+            }
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        return true
+    }
 }

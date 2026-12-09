@@ -155,7 +155,7 @@ extension MuunInput: LibwalletInputProtocol {
         return _address
     }
 
-    func muunSignature() -> Data? {
+    func cosignerSignature() -> Data? {
         if let sig = _muunSignature {
             return Data(hex: sig.hex)
         }
@@ -194,7 +194,7 @@ extension MuunInput: LibwalletInputProtocol {
         return nil
     }
 
-    func muunPublicNonce() -> Data? {
+    func cosignerPublicNonce() -> Data? {
         return _muunPublicNonce
     }
 
@@ -258,7 +258,7 @@ extension InputSubmarineSwapV2: LibwalletInputSubmarineSwapV2Protocol {
         return Int64(_blocksForExpiration)
     }
 
-    func muunPublicKey() -> Data? {
+    func cosignerPublicKey() -> Data? {
         return _muunPublicKey
     }
 

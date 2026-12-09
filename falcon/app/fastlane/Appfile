@@ -6,14 +6,5 @@ for_platform :ios do
     app_identifier("com.muun.falcon")
   end
 
-  for_lane :stg do
-    app_identifier("com.muun.falcon.stg")
-  end
-
-  for_lane :dev do
-    app_identifier("com.muun.falcon.dev")
-  end
-
-
 end
 

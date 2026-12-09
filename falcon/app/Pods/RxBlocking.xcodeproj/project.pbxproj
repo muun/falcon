@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		026EB720065D4A6CC73016048DA4BD2B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B12A72BA368A201616E69159210B4112 /* Foundation.framework */; };
 		06A25B90CCCE354D91D36C65551DC170 /* DispatchQueue+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5499973AED7CE88C96CC6A6385EA4DAE /* DispatchQueue+Extensions.swift */; };
 		18ADE84326F4EC41D2C5114ABBF85AD8 /* Bag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CCBEC6B421DED7C158644AE3B19420 /* Bag.swift */; };
 		21C7B6E36F68F5F6107ED5761AD5E3B9 /* Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725C7A978363E4817DADD50DC0397FE3 /* Resources.swift */; };
@@ -15,6 +14,7 @@
 		5001423C86A99A2E8109A60C2C6CAA37 /* ObservableConvertibleType+Blocking.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6AC33997682590D5665BAC2A4525FC6 /* ObservableConvertibleType+Blocking.swift */; };
 		9272E263BCB63F94FF1CDB38DA139115 /* Platform.Darwin.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED95D446AABB4B532699F8767A28E269 /* Platform.Darwin.swift */; };
 		A1A26AB75FC796DE9773166C6189B5A5 /* RunLoopLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7DA4E7A302DF17532EEE095361A7917 /* RunLoopLock.swift */; };
+		AFE093E408F145CDC4E35D1D9BCA8AA4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E226ECFD75C19704CF17AA5208118BCE /* Foundation.framework */; };
 		B3EF3D894B217C8F740037B28C9C0B8A /* PriorityQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5F697A2C2DA8249C889E6B97317722 /* PriorityQueue.swift */; };
 		C3D542BFB29AF9B6892484CEE212ECBA /* AtomicInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C27884330A1FA538196F550294AE2CC /* AtomicInt.swift */; };
 		C3EB3C298CDA69C58D6B4418DDC92600 /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF38079F31CFB7AE848327922F6CCF2 /* Queue.swift */; };
@@ -49,13 +49,13 @@
 		86CCBEC6B421DED7C158644AE3B19420 /* Bag.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Bag.swift; path = Platform/DataStructures/Bag.swift; sourceTree = "<group>"; };
 		9EC99A1BD3EA3C38B3BE1C8F083160D2 /* RecursiveLock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RecursiveLock.swift; path = Platform/RecursiveLock.swift; sourceTree = "<group>"; };
 		A7DA4E7A302DF17532EEE095361A7917 /* RunLoopLock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RunLoopLock.swift; path = RxBlocking/RunLoopLock.swift; sourceTree = "<group>"; };
-		B12A72BA368A201616E69159210B4112 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		B570BDA97EA6A724C602F484D8C4BEB8 /* RxBlocking-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "RxBlocking-umbrella.h"; sourceTree = "<group>"; };
 		BA5F697A2C2DA8249C889E6B97317722 /* PriorityQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PriorityQueue.swift; path = Platform/DataStructures/PriorityQueue.swift; sourceTree = "<group>"; };
 		CF76E34C91C784E66ECB9CACE9DE99E9 /* Platform.Linux.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Platform.Linux.swift; path = Platform/Platform.Linux.swift; sourceTree = "<group>"; };
 		D217870C0D60CFDAD3B0F319836A3DB6 /* BlockingObservable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BlockingObservable.swift; path = RxBlocking/BlockingObservable.swift; sourceTree = "<group>"; };
 		D6AC33997682590D5665BAC2A4525FC6 /* ObservableConvertibleType+Blocking.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ObservableConvertibleType+Blocking.swift"; path = "RxBlocking/ObservableConvertibleType+Blocking.swift"; sourceTree = "<group>"; };
 		DFF38079F31CFB7AE848327922F6CCF2 /* Queue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Queue.swift; path = Platform/DataStructures/Queue.swift; sourceTree = "<group>"; };
+		E226ECFD75C19704CF17AA5208118BCE /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		E47174CA15ECC5C232D0347545C651B7 /* RxBlocking.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = RxBlocking.debug.xcconfig; sourceTree = "<group>"; };
 		ED95D446AABB4B532699F8767A28E269 /* Platform.Darwin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Platform.Darwin.swift; path = Platform/Platform.Darwin.swift; sourceTree = "<group>"; };
 		F080C65A8D57962979ECED70FCAEFBCF /* InfiniteSequence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InfiniteSequence.swift; path = Platform/DataStructures/InfiniteSequence.swift; sourceTree = "<group>"; };
@@ -68,7 +68,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				026EB720065D4A6CC73016048DA4BD2B /* Foundation.framework in Frameworks */,
+				AFE093E408F145CDC4E35D1D9BCA8AA4 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -108,10 +108,18 @@
 			path = RxBlocking;
 			sourceTree = "<group>";
 		};
+		333BAF1CFC19A5950238FE2EEDE35598 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E226ECFD75C19704CF17AA5208118BCE /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		3A32B20023DC42F55B3907FFD274CD3C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				D9152BFCA8A161C20936AC21A49CF643 /* iOS */,
+				333BAF1CFC19A5950238FE2EEDE35598 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -122,14 +130,6 @@
 				39EB15E384143AFAB35D7F00778E0C43 /* RxSwift */,
 			);
 			name = Dependencies;
-			sourceTree = "<group>";
-		};
-		D9152BFCA8A161C20936AC21A49CF643 /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				B12A72BA368A201616E69159210B4112 /* Foundation.framework */,
-			);
-			name = iOS;
 			sourceTree = "<group>";
 		};
 		E3765BFAAC8DFEC69C2072E7296299F3 /* Products */ = {
@@ -207,7 +207,7 @@
 			);
 			mainGroup = 29A38AE15C8D37E60330BE7489EB7C5E;
 			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
+			preferredProjectObjectVersion = 100;
 			productRefGroup = E3765BFAAC8DFEC69C2072E7296299F3 /* Products */;
 			projectDirPath = "";
 			projectReferences = (

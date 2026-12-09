@@ -579,6 +579,11 @@ extension ReceiveViewController: ReceiveOnChainViewDelegate {
     }
 
     func didTapOnAddAmount() {
+        guard presenter.canEnterCustomAmount() else {
+            showToast(message: L10n.ReceiveViewController.ratesUnavailable)
+            return
+        }
+
         let customAmount = presenter.getCustomAmount()
         var inputCurrency: MonetaryAmountWithCompleteDataOfCurrency?
         if let customAmount = customAmount {

@@ -26,7 +26,7 @@ class CreateWalletTests: FalconUITests {
         addSection("create new user")
 
         getStartedPage = GetStartedPage()
-        _ = getStartedPage.createWalletButton.element.waitForExistence(timeout: 10)
+        _ = getStartedPage.createWalletButton.element.waitToExist(timeout: 10)
 
         addSection("create pin")
         pinPage = getStartedPage.touchCreateWallet()
@@ -42,14 +42,11 @@ class CreateWalletTests: FalconUITests {
         addSection("errors on create wallet")
 
         getStartedPage = GetStartedPage()
-        _ = getStartedPage.createWalletButton.element.waitForExistence(timeout: 10)
+        _ = getStartedPage.createWalletButton.element.waitToExist(timeout: 10)
 
         pinPage = getStartedPage.touchCreateWallet()
         pinPage.enterPin(genericPin)
-
-        // Give the next pin page time to appear
-        Thread.sleep(forTimeInterval: 1)
-        
+        pinPage.waitForRepeatStage()
         pinPage.enterPin("999999")
         XCTAssert(pinPage.hintLabel.label == L10n.PinViewController.s6)
     }

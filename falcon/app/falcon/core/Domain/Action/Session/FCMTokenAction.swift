@@ -16,6 +16,10 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
     private let sessionActions: SessionActions
     private let timer: MUTimer
     private let failureModeRetryInSeconds: TimeInterval = 30
+    private let syncLock = NSLock()
+    // Guarded by syncLock: AsyncAction marks loading too late to prevent overlapping runs,
+    // and readers of earlier results can reset it.
+    private var isSyncing = false
 
     public init(
         houstonService: HoustonService,
@@ -35,7 +39,8 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
         // if a Token has been retrieved during paranoid mode and it is not synced, sync again.
         if let stringFromStorage = self.preferences.string(forKey: .gcmToken),
            stringFromStorage != syncedToken {
-            self.run(token: stringFromStorage, runFromFailureMode: false)
+            // Don't store the token again: FCM may have already stored a newer one.
+            self.run(token: stringFromStorage, tokenIsFromStorage: true)
         }
     }
 
@@ -53,36 +58,37 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
     /**
      Attempt to sync FCMToken with houston. If the token is not successfully synced it will
      enter in failure mode.
-     Failure mode attempts to send the token again every 15 seconds.
+     Failure mode attempts to send the token again every 30 seconds.
      In case of killing the app with a syncing error the app will sync with the old fcm token
      when waking up. If a new fcm token arrives while we are already syncing, that token will
      be processed by runAgainIfSyncedTokenIsNotTheLastOne.
      */
     public func run(
         token: String,
-        runFromFailureMode: Bool = false
+        tokenIsFromStorage: Bool = false
     ) {
         // This must be run here because the implementation of runSingle() ignores calls if the 
         // asyncAction is already running. Otherwise, incoming tokens will be lost.
 
         // Prevent tokens coming from FCM to be overwritten by tokens from failure mode.
         // Tokens coming from FCM are fresh are FCM is the source of truth.
-        if !runFromFailureMode {
+        if !tokenIsFromStorage {
             self.preferences.set(value: token, forKey: .gcmToken)
+        }
+
+        // Keep the callback's token pending for the current sync's re-check or a retry.
+        if shouldAvoidADirectCallDueToFailureMode(tokenIsFromStorage) {
+            return
+        }
+
+        // The active sync will re-check the stored token on success or schedule a retry on failure.
+        guard tryStartSync() else {
+            return
         }
 
         var syncedToken: String?
         let single = Single.deferred { () -> Single<()> in
             guard self.sessionActions.isLoggedIn() else {
-                return Single.just(())
-            }
-
-            // Firebase token callback runs this action on every startup.
-            // As we already are in failure mode we are ignoring that manual call but keeping
-            // the new token. That way as soon as the failure mode ends the last FCMToken will be
-            // synced
-            // by #runAgainIfSyncedTokenIsNotTheLastOne.
-            if self.shouldAvoidADirectCallDueToFailureMode(runFromFailureMode) {
                 return Single.just(())
             }
 
@@ -93,12 +99,8 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
         }.do(onSuccess: { completion in
             self.preferences.set(value: true, forKey: .gcmTokenSynced)
             self.stopFailureMode()
-            // Avoid race conditions between FCM callbacks and failure mode. 
-            // The dispatch is to make sure we are leaving time to the async action to change the
-            // state into success, otherwise the async action ignores the new run.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                // This value will always be there, it is being saved above.
-                // If this value is not there anymore unit tests will start failing.
+            self.endSyncOncePublished {
+                // nil when this run sent nothing, like a logged out one.
                 syncedToken.map {
                     self.runAgainIfSyncedTokenIsNotTheLastOne(syncedToken: $0)
                 }
@@ -106,14 +108,39 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
         }, onError: { error in
             self.preferences.set(value: false, forKey: .gcmTokenSynced)
             self.enterFailureMode()
+            self.endSyncOncePublished()
         })
 
         runSingle(single)
     }
 
+    private func tryStartSync() -> Bool {
+        return syncLock.withLock {
+            if isSyncing {
+                return false
+            }
+            isSyncing = true
+            return true
+        }
+    }
+
+    /// Releases the sync after result publication, so `next` can start a new run.
+    /// Call from this sync's `do(onSuccess:onError:)`, before its result is published:
+    /// earlier may observe the previous result; later may miss this one after a reader resets it.
+    /// All runs must enter through `run(token:tokenIsFromStorage:)`; bypassing it can make
+    /// `runSingle` ignore a guarded run, leaving `isSyncing` set forever.
+    private func endSyncOncePublished(then next: @escaping () -> Void = {}) {
+        _ = getValue().subscribe(onSuccess: { _ in
+            self.syncLock.withLock { self.isSyncing = false }
+            next()
+        }, onError: { _ in
+            self.syncLock.withLock { self.isSyncing = false }
+        })
+    }
+
     @objc private func runOnFailureMode() {
         if let token = preferences.string(forKey: .gcmToken) {
-            run(token: token, runFromFailureMode: true)
+            run(token: token, tokenIsFromStorage: true)
         } else {
             Logger.log(.err, "TokenSyncing in failure mode but there is no token in preferences")
         }
@@ -133,8 +160,8 @@ public class FCMTokenAction: AsyncAction<()>, Runnable {
         )
     }
 
-    private func shouldAvoidADirectCallDueToFailureMode(_ runFromFailureMode: Bool) -> Bool {
-        return !runFromFailureMode
+    private func shouldAvoidADirectCallDueToFailureMode(_ tokenIsFromStorage: Bool) -> Bool {
+        return !tokenIsFromStorage
         && preferences.has(key: .gcmTokenSynced) // On the first run ever the value is not there.
         && !preferences.bool(forKey: .gcmTokenSynced)
     }
